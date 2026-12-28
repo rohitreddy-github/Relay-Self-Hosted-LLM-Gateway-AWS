@@ -1,0 +1,33 @@
+# dependencies and build output
+node_modules/
+dist/
+build/
+.turbo/
+*.tsbuildinfo
+coverage/
+cdk.out/
+
+# secrets and local state
+.env
+.env.*
+!.env.example
+.local/
+.claude/
+
+# test output
+playwright-report/
+test-results/
+
+# models downloaded for local embeddings
+.models/
+
+# python
+__pycache__/
+.venv/
+
+# editors, OS, logs
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
