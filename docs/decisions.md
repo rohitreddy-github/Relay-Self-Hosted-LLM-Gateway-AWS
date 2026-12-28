@@ -34,3 +34,24 @@ Date: 2026-12-28 · Phase: P0
 Context: the repository already exists as `Relay-Self-Hosted-LLM-Gateway-AWS`.
 Decision: use that name in documentation and in the AWS deploy role, and push `main` at the end of every phase.
 Consequences: CI starts running as soon as the workflow is added in P13.
+
+## D-006: PGlite for database unit tests
+
+Date: 2026-12-29 · Phase: P2
+Context: unit tests need real SQL, pgvector and the actual migrations, without waiting for a container.
+Decision: unit tests run on PGlite, which is PostgreSQL compiled to WebAssembly. Integration tests still use the real PostgreSQL and Redis containers.
+Consequences: schema and query mistakes show up in seconds. Concurrency and performance can only be judged in the integration tests.
+
+## D-007: Provider secrets are limited to `*_API_KEY` names
+
+Date: 2026-12-29 · Phase: P2
+Context: a provider entry names the environment variable that holds its key, and entries can be edited in the dashboard.
+Decision: only names ending in `_API_KEY` resolve.
+Consequences: a provider entry cannot be used to send `SESSION_SECRET` or `DATABASE_URL` to another server.
+
+## D-008: Additions to the data model
+
+Date: 2026-12-29 · Phase: P2
+Context: team limits, per-route cache settings and the timing waterfall need columns that the first table list did not have.
+Decision: `teams` has default limits and budgets, `routes` has `global_cache` and `semantic_threshold`, and `requests` has a `timings` JSON column.
+Consequences: these features need no later migration. `usage_daily.provider_name` is empty instead of null when no provider was called, because key columns cannot be null.
