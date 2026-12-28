@@ -1,4 +1,4 @@
-import Fastify, { type FastifyBaseLogger, type FastifyInstance } from 'fastify';
+import Fastify, { LogController, type FastifyBaseLogger, type FastifyInstance } from 'fastify';
 import { uuidv7 } from 'uuidv7';
 import { RelayError, toRelayError } from './lib/errors.js';
 
@@ -18,7 +18,9 @@ export function buildApp({ logger, readyChecks = {} }: AppOptions): FastifyInsta
     genReqId: () => uuidv7(),
     bodyLimit: BODY_LIMIT_BYTES,
     // Load balancers poll these every few seconds.
-    disableRequestLogging: (request) => HEALTH_PATHS.has(request.url),
+    logController: new LogController({
+      disableRequestLogging: (request) => HEALTH_PATHS.has(request.url),
+    }),
   });
 
   app.setErrorHandler((error, request, reply) => {

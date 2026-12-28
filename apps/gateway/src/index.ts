@@ -1,7 +1,9 @@
 import { pino } from 'pino';
 import { buildApp } from './app.js';
 import { loadConfig, type Config } from './config.js';
+import { connectDb } from './db/client.js';
 import { closeGracefully } from './lib/shutdown.js';
+import { connectRedis } from './redis/client.js';
 
 const SHUTDOWN_TIMEOUT_MS = 20_000;
 
@@ -16,7 +18,16 @@ function readConfig(): Config {
 
 const config = readConfig();
 const logger = pino({ level: config.LOG_LEVEL });
-const app = buildApp({ logger });
+const database = connectDb(config.DATABASE_URL);
+const redis = connectRedis(config.REDIS_URL, logger);
+const app = buildApp({
+  logger,
+  readyChecks: { database: database.ping, redis: () => redis.ping() },
+});
+app.addHook('onClose', async () => {
+  redis.disconnect();
+  await database.close();
+});
 
 let closing = false;
 for (const signal of ['SIGINT', 'SIGTERM'] as const) {
