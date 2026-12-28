@@ -16,7 +16,9 @@
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
     "typecheck": "pnpm --filter @relay/shared build && pnpm -r run typecheck",
-    "test": "pnpm --filter @relay/shared build && pnpm -r run test"
+    "test": "pnpm --filter @relay/shared build && pnpm -r run test",
+    "verify:authorship": "git -c alias.sh=!sh sh scripts/verify-authorship.sh",
+    "prepare": "simple-git-hooks"
   },
   "lint-staged": {
     "*.{ts,tsx,js,mjs}": [
@@ -37,5 +39,9 @@
     "typescript-eslint": "8",
     "vite": "8",
     "vitest": "5"
+  },
+  "simple-git-hooks": {
+    "commit-msg": "sh scripts/hooks/commit-msg.sh \"$1\"",
+    "pre-commit": "sh scripts/hooks/pre-commit.sh"
   }
 }
