@@ -5,6 +5,7 @@ import { RelayError, toRelayError } from '../lib/errors.js';
 import { countPromptTokens, countTokens } from '../lib/tokens.js';
 import { costMicro } from '../pricing/cost.js';
 import type { ProviderRegistry } from '../providers/registry.js';
+import type { AnswerSource, AttemptLog, Router } from '../router/execute.js';
 import type { Authenticator, AuthContext } from './auth.js';
 import type { BudgetGuard, BudgetReservation } from './budgets.js';
 import { replay, type CachedAnswer } from './cache/answer.js';
@@ -16,7 +17,6 @@ import {
   mayUseLocalEmbeddings,
   registerEmbeddingsRoute,
 } from './embeddings.js';
-import { execute, type AnswerSource } from './execute.js';
 import { maskMessages } from './pii/mask.js';
 import { AnswerRestorer, encodeForJson, restoreText } from './pii/restore.js';
 import { mayUseRoute, parseChatRequest, selectRoute, toUnified } from './normalise.js';
@@ -36,6 +36,7 @@ const DEFAULT_COMPLETION_ESTIMATE = 512;
 export interface ChatDependencies {
   authenticator: Authenticator;
   registry: ProviderRegistry;
+  router: Router;
   rateLimiter: RateLimiter;
   budgets: BudgetGuard;
   /** Tells the model to keep placeholders when personal data was masked. */
@@ -88,6 +89,7 @@ export function registerPublicRoutes(app: FastifyInstance, deps: ChatDependencie
     let upstreamWaitMs = () => 0;
     let rateLimit: RateLimitReservation | undefined;
     let budget: BudgetReservation | undefined;
+    const attempts: AttemptLog[] = [];
 
     // Stops the provider call when the client goes away before the answer is complete.
     const clientGone = new AbortController();
@@ -139,12 +141,20 @@ export function registerPublicRoutes(app: FastifyInstance, deps: ChatDependencie
       record.status = 'error';
       const source: AnswerSource = cached
         ? fromCache(cached)
-        : await execute(route, { ...toUnified(body), messages }, clientGone.signal);
+        : await deps.router.execute(
+            route,
+            { ...toUnified(body), messages },
+            {
+              estimate: { promptTokens: promptEstimate, completionTokens: completionEstimate },
+              signal: clientGone.signal,
+              attempts,
+            },
+          );
       upstreamWaitMs = source.waitedMs;
       Object.assign(record, {
         providerName: source.provider,
         upstreamModel: source.upstreamModel,
-        attempts: source.attempts,
+        failover: attempts.length > 0 && attempts[0]?.provider !== source.provider,
         ttftMs: elapsed(),
       });
 
@@ -157,7 +167,7 @@ export function registerPublicRoutes(app: FastifyInstance, deps: ChatDependencie
         ...(record.cacheSimilarity != null && {
           'x-relay-cache-similarity': record.cacheSimilarity.toFixed(3),
         }),
-        'x-relay-attempts': String(source.attempts),
+        'x-relay-attempts': String(attempts.length),
       };
       const meta: ResponseMeta = {
         requestId: request.id,
@@ -274,6 +284,9 @@ export function registerPublicRoutes(app: FastifyInstance, deps: ChatDependencie
       throw error;
     } finally {
       record.latencyMs = elapsed();
+      record.attempts = attempts.length;
+      // Without an answer, the log names the provider that was tried last.
+      record.providerName ??= attempts.at(-1)?.provider ?? null;
       record.upstreamMs = upstreamWaitMs();
       record.overheadMs = record.latencyMs - record.upstreamMs;
       void budget?.settle(record.costMicro ?? 0);
@@ -290,7 +303,6 @@ function fromCache(answer: CachedAnswer): AnswerSource {
   return {
     provider: null,
     upstreamModel: answer.upstreamModel,
-    attempts: 0,
     events: replay(answer),
     waitedMs: () => 0,
     cost: () => 0,

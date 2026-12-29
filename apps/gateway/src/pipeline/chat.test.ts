@@ -186,6 +186,7 @@ describe('provider failures', () => {
     [400, 502, 'upstream_error'],
   ])('turns a provider %i into %i', async (upstream, status, code) => {
     await gateway.control('mock-a', { status: upstream });
+    await gateway.control('mock-b', { status: upstream });
     const response = await chat({ stream: true });
     expect(response.status).toBe(status);
     expect(await errorCode(response)).toBe(code);

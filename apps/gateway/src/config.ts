@@ -34,6 +34,7 @@ const envSchema = z
     EXACT_CACHE_TTL_S: int(1).default(86_400),
     CACHE_MAX_TEMPERATURE: z.coerce.number().min(0).max(2).default(0.3),
     DEFAULT_TTFT_TIMEOUT_MS: int(1).default(4000),
+    CIRCUIT_OPEN_MS: int(1).default(15_000),
     MAX_ATTEMPTS: int(1, 10).default(3),
     TOTAL_RETRY_BUDGET_MS: int(1).default(20_000),
   })

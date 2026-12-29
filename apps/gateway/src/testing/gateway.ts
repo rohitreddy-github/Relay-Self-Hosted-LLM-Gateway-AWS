@@ -16,6 +16,9 @@ import { registerPublicRoutes } from '../pipeline/chat.js';
 import { RateLimiter } from '../pipeline/rate-limits.js';
 import type { RequestRecord } from '../pipeline/record.js';
 import { ProviderRegistry } from '../providers/registry.js';
+import { Circuits } from '../router/circuits.js';
+import { Router } from '../router/execute.js';
+import { LatencyTracker } from '../router/latency.js';
 import { createTestDb } from './db.js';
 
 type MockName = 'mock-a' | 'mock-b';
@@ -26,6 +29,7 @@ export interface TestGateway {
   redis: Redis;
   keys: Record<string, string>;
   registry: ProviderRegistry;
+  circuits: Circuits;
   records: RequestRecord[];
   /** Changes a mock provider's behaviour until `reset` is called. */
   control: (mock: MockName, scenario: object) => Promise<void>;
@@ -38,6 +42,8 @@ export interface TestGateway {
 export interface TestServices {
   createDb?: () => Promise<{ db: Db; close: () => Promise<void> }>;
   createRedis?: () => Redis;
+  /** How long a circuit stays open. */
+  circuitOpenMs?: number;
   /** Without it, the semantic cache never finds anything. */
   embedder?: Embedder;
 }
@@ -71,11 +77,25 @@ export async function startTestGateway(services: TestServices = {}): Promise<Tes
     ttlSeconds: 60,
     maxRowsPerNamespace: 1000,
   });
+  let skippedMs = 0;
+  const circuits = new Circuits({
+    db,
+    redis,
+    logger,
+    openMs: services.circuitOpenMs ?? 15_000,
+    now: () => Date.now() + skippedMs,
+  });
   const records: RequestRecord[] = [];
   const app = buildApp({ logger });
   registerPublicRoutes(app, {
     authenticator,
     registry,
+    router: new Router({
+      circuits,
+      latency: new LatencyTracker(),
+      maxAttempts: 3,
+      budgetMs: 20_000,
+    }),
     rateLimiter: new RateLimiter(redis, logger),
     budgets: new BudgetGuard(redis, logger),
     piiSystemNote: true,
@@ -97,6 +117,7 @@ export async function startTestGateway(services: TestServices = {}): Promise<Tes
     redis,
     keys,
     registry,
+    circuits,
     records,
     control,
     stats: async (mock) => (await mocks[mock].inject('/__stats')).json<MockStats>(),
@@ -107,6 +128,13 @@ export async function startTestGateway(services: TestServices = {}): Promise<Tes
       const cached = await redis.keys('ec:*');
       if (cached.length > 0) await redis.del(cached);
       await db.delete(semanticCacheTable);
+      // Moves the clock forward until open circuits accept trials and old failures are forgotten.
+      for (const mock of Object.keys(mocks)) {
+        skippedMs += 600_000;
+        circuits.get(mock).acquire()?.success();
+        circuits.get(mock).acquire()?.success();
+      }
+      skippedMs += 600_000;
       records.length = 0;
     },
     close: async () => {

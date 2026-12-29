@@ -174,3 +174,31 @@ Date: 2026-12-29 · Phase: P7
 Context: pgvector applies filters after it has picked the nearest neighbours, so entries of a small team could stay hidden behind those of a large one.
 Decision: connections use `hnsw.iterative_scan = strict_order`, which continues the search until enough rows pass the filter. This replaces the planned higher `ef_search`.
 Consequences: needs pgvector 0.8 or newer.
+
+## D-026: A wrong provider key leads to failover
+
+Date: 2026-12-29 · Phase: P8
+Context: the plan was to return HTTP 401 and 403 from a provider to the client, like other 4xx errors.
+Decision: they open the circuit at once, and the request goes on to the next provider.
+Consequences: an expired key at one provider stays invisible to clients. It shows up as an open circuit and in the log.
+
+## D-027: Every gateway decides about its own circuits
+
+Date: 2026-12-29 · Phase: P8
+Context: changes are published in Redis, so other instances could follow them.
+Decision: the messages are only for display. An instance does not open a circuit because of another one.
+Consequences: a gateway with a broken network cannot switch off a provider for all others. Each instance needs a few failures of its own to notice an outage.
+
+## D-028: Last-resort requests do not prolong the pause
+
+Date: 2026-12-29 · Phase: P8
+Context: when all circuits are open, every request tries one of the providers. If each failure doubled the pause, it would reach its maximum within seconds.
+Decision: a failed last-resort request changes nothing. A successful one counts as the first of two successful trials.
+Consequences: recovery is noticed early, and an outage still leads to pauses of the planned length.
+
+## D-029: Failures after the first token count for the circuit
+
+Date: 2026-12-29 · Phase: P8
+Context: a provider that starts every answer and then breaks off would look healthy.
+Decision: an answer that breaks off counts as a failure in addition to its successful start.
+Consequences: a provider that breaks off half of its answers or more is left out after a few requests.

@@ -7,9 +7,9 @@ import { RelayError, toRelayError } from '../lib/errors.js';
 import { countTokens } from '../lib/tokens.js';
 import { costMicro } from '../pricing/cost.js';
 import type { ProviderRegistry, Target } from '../providers/registry.js';
+import { ProviderError } from '../providers/types.js';
 import type { Authenticator, AuthContext } from './auth.js';
 import type { BudgetGuard, BudgetReservation } from './budgets.js';
-import { toClientError } from './execute.js';
 import { parseBody, selectRoute } from './normalise.js';
 import { maskMessages } from './pii/mask.js';
 import type { RateLimiter, RateLimitReservation } from './rate-limits.js';
@@ -170,6 +170,14 @@ async function embedWithProvider(
     clientGone.throwIfAborted();
     throw toClientError(error, target);
   }
+}
+
+function toClientError(error: unknown, target: Target): unknown {
+  if (!(error instanceof ProviderError)) return error;
+  return new RelayError(error.retryable ? 'upstream_unavailable' : 'upstream_error', {
+    message: `${target.provider}: ${error.message}`,
+    cause: error,
+  });
 }
 
 /** One text at a time, so that a large batch leaves room for semantic cache lookups. */

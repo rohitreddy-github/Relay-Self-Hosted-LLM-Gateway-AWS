@@ -15,6 +15,9 @@ import { RateLimiter } from './pipeline/rate-limits.js';
 import { UsageWriter } from './pipeline/usage.js';
 import { ProviderRegistry } from './providers/registry.js';
 import { connectRedis } from './redis/client.js';
+import { Circuits } from './router/circuits.js';
+import { Router } from './router/execute.js';
+import { LatencyTracker } from './router/latency.js';
 
 const SHUTDOWN_TIMEOUT_MS = 20_000;
 
@@ -57,11 +60,19 @@ const app = buildApp({
   },
 });
 const authenticator = new Authenticator(database.db, logger);
+const latency = new LatencyTracker();
+const router = new Router({
+  circuits: new Circuits({ db: database.db, redis, logger, openMs: config.CIRCUIT_OPEN_MS }),
+  latency,
+  maxAttempts: config.MAX_ATTEMPTS,
+  budgetMs: config.TOTAL_RETRY_BUDGET_MS,
+});
 const usage = new UsageWriter(database.db, logger);
 usage.start();
 registerPublicRoutes(app, {
   authenticator,
   registry,
+  router,
   rateLimiter: new RateLimiter(redis, logger),
   budgets: new BudgetGuard(redis, logger),
   piiSystemNote: config.PII_SYSTEM_NOTE,
@@ -74,6 +85,7 @@ registerPublicRoutes(app, {
 app.addHook('onClose', async () => {
   authenticator.close();
   semanticCache.close();
+  latency.close();
   await localEmbedder?.close();
   await registry.close();
   await usage.close();
@@ -99,5 +111,6 @@ for (const signal of ['SIGINT', 'SIGTERM'] as const) {
 
 void authenticator.start(redis);
 semanticCache.start();
+latency.start(redis, logger);
 await Promise.all([registry.start(), localEmbedder?.start()]);
 await app.listen({ port: config.PORT, host: '0.0.0.0' });
