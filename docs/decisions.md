@@ -132,3 +132,24 @@ Date: 2026-12-29 · Phase: P5
 Context: tool call arguments and tool results contain the same kind of data as messages.
 Decision: they are masked like message text. Restored values are escaped, because arguments are JSON inside a string.
 Consequences: tools receive the real values. Tool definitions are not masked, because they are parameters and not messages.
+
+## D-020: Cached answers must fit the token limit of the new request
+
+Date: 2026-12-29 · Phase: P6
+Context: requests with similar `max_tokens` share a cache key, so a cut-off answer could be served to a request that allows a longer one.
+Decision: a cut-off answer is reused only for exactly the same limit. A complete answer is reused if it is short enough for the new limit.
+Consequences: slightly fewer hits, but never a wrongly shortened answer.
+
+## D-021: Cache hits are free for limits and budgets
+
+Date: 2026-12-29 · Phase: P6
+Context: a hit uses no provider tokens and costs nothing.
+Decision: the reserved tokens and money are given back. The request itself still counts towards the requests per minute.
+Consequences: clients that repeat questions reach their token limit later. The response still reports the usage of the original answer.
+
+## D-022: Unmasked requests never use the global cache
+
+Date: 2026-12-29 · Phase: P6
+Context: a key can switch masking off, and a route can share its cache between teams.
+Decision: requests from keys without masking always use the cache of their own team.
+Consequences: personal data cannot reach another team through a shared answer.

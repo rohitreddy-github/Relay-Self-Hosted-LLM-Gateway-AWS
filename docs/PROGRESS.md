@@ -8,8 +8,8 @@
 | P3    | Providers and the basic proxy path          | Done    |
 | P4    | Limits and budgets                          | Done    |
 | P5    | PII masking                                 | Done    |
-| P6    | Exact cache                                 | Next    |
-| P7    | Semantic cache                              | Planned |
+| P6    | Exact cache                                 | Done    |
+| P7    | Semantic cache                              | Next    |
 | P8    | Routing, circuit breakers, failover         | Planned |
 | P9    | Admin API                                   | Planned |
 | P10   | Dashboard                                   | Planned |
