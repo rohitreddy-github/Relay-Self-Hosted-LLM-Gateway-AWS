@@ -95,6 +95,10 @@ describe('ERROR_CODES', () => {
       upstream_interrupted: 502,
       client_closed: 499,
       internal_error: 500,
+      not_signed_in: 401,
+      forbidden: 403,
+      not_found: 404,
+      conflict: 409,
     });
   });
 });
