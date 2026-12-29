@@ -36,10 +36,27 @@ export class ExactCache {
     }
   }
 
+  /** Deletes the entries of a namespace, a route or both. Returns how many there were. */
+  async purge(namespace?: string, routeAlias?: string): Promise<number> {
+    const pattern = `ec:${escapeGlob(namespace) ?? '*'}:${escapeGlob(routeAlias) ?? '*'}:*`;
+    let deleted = 0;
+    let cursor = '0';
+    do {
+      const [next, keys] = await this.redis.scan(cursor, 'MATCH', pattern, 'COUNT', 500);
+      if (keys.length > 0) deleted += await this.redis.unlink(keys);
+      cursor = next;
+    } while (cursor !== '0');
+    return deleted;
+  }
+
   #failed(err: unknown, message: string): void {
     redisFailures.inc({ purpose: 'exact_cache' });
     this.logger.warn({ err }, message);
   }
+}
+
+function escapeGlob(text: string | undefined): string | undefined {
+  return text?.replace(/[*?[\]\\]/g, '\\$&');
 }
 
 function keyOf({ namespace, routeAlias, messages, params }: CacheRequest): string {

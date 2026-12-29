@@ -39,6 +39,10 @@ export class SemanticCache {
 
   constructor(private readonly options: SemanticCacheOptions) {}
 
+  get threshold(): number {
+    return this.options.threshold;
+  }
+
   start(): void {
     this.#timer = setInterval(() => {
       this.cleanUp().catch((err: unknown) =>
@@ -101,6 +105,20 @@ export class SemanticCache {
     } catch (err) {
       logger.warn({ err }, 'semantic cache write failed');
     }
+  }
+
+  /** Deletes the entries of a namespace, a route or both. Returns how many there were. */
+  async purge(namespace?: string, routeAlias?: string): Promise<number> {
+    const deleted = await this.options.db
+      .delete(semanticCache)
+      .where(
+        and(
+          namespace ? eq(semanticCache.namespace, namespace) : undefined,
+          routeAlias ? eq(semanticCache.routeAlias, routeAlias) : undefined,
+        ),
+      )
+      .returning({ id: semanticCache.id });
+    return deleted.length;
   }
 
   /** Removes expired entries, and the least recently used ones of namespaces that are too big. */

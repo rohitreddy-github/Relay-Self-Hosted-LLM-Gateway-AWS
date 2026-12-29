@@ -48,7 +48,7 @@ export interface ChatDependencies {
   /** Requests above this temperature want varied answers, so they skip the caches. */
   cacheMaxTemperature: number;
   /** Receives one record for every authenticated request, after its response has ended. */
-  onFinished: (record: RequestRecord) => void;
+  onFinished: (record: RequestRecord, auth: AuthContext) => void;
 }
 
 export function registerPublicRoutes(app: FastifyInstance, deps: ChatDependencies): void {
@@ -294,7 +294,7 @@ export function registerPublicRoutes(app: FastifyInstance, deps: ChatDependencie
       const cacheHit = (record.cache ?? 'none') !== 'none';
       const usedTokens = (record.promptTokens ?? 0) + (record.completionTokens ?? 0);
       void rateLimit?.settle(cacheHit ? 0 : usedTokens);
-      onFinished(record);
+      onFinished(record, auth);
     }
   });
 }

@@ -1,11 +1,13 @@
 import { pino } from 'pino';
 import { registerAdminRoutes } from './admin/index.js';
+import { LiveFeed } from './admin/live.js';
 import { buildApp } from './app.js';
 import { loadConfig, providerSecret, type Config } from './config.js';
 import { connectDb } from './db/client.js';
 import { LocalEmbedder } from './embeddings/local.js';
 import { defaultModelDir } from './embeddings/model.js';
 import { ProviderEmbedder } from './embeddings/provider.js';
+import { createMetricsServer, observeRequest } from './lib/metrics.js';
 import { closeGracefully } from './lib/shutdown.js';
 import { Authenticator } from './pipeline/auth.js';
 import { BudgetGuard } from './pipeline/budgets.js';
@@ -78,6 +80,9 @@ const router = new Router({
   maxAttempts: config.MAX_ATTEMPTS,
   budgetMs: config.TOTAL_RETRY_BUDGET_MS,
 });
+const exactCache = new ExactCache(redis, logger, config.EXACT_CACHE_TTL_S);
+const live = new LiveFeed(events);
+const metricsServer = createMetricsServer();
 const usage = new UsageWriter(database.db, logger);
 usage.start();
 registerPublicRoutes(app, {
@@ -87,11 +92,15 @@ registerPublicRoutes(app, {
   rateLimiter: new RateLimiter(redis, logger),
   budgets: new BudgetGuard(redis, logger),
   piiSystemNote: config.PII_SYSTEM_NOTE,
-  exactCache: new ExactCache(redis, logger, config.EXACT_CACHE_TTL_S),
+  exactCache,
   semanticCache,
   localEmbedder,
   cacheMaxTemperature: config.CACHE_MAX_TEMPERATURE,
-  onFinished: (record) => usage.add(record),
+  onFinished: (record, auth) => {
+    usage.add(record);
+    live.publish(record, auth);
+    observeRequest(record);
+  },
 });
 registerAdminRoutes(app, {
   db: database.db,
@@ -101,6 +110,9 @@ registerAdminRoutes(app, {
   registry,
   circuits,
   latency,
+  exactCache,
+  semanticCache,
+  live,
   getSecret,
   sessionSecret: config.SESSION_SECRET,
   secureCookie: config.NODE_ENV === 'production' && config.COOKIE_SECURE,
@@ -117,6 +129,7 @@ app.addHook('onClose', async () => {
   await registry.close();
   await usage.close();
   redis.disconnect();
+  metricsServer.close();
   await database.close();
 });
 
@@ -141,4 +154,5 @@ void events.start();
 semanticCache.start();
 latency.start(redis, logger);
 await Promise.all([registry.start(), localEmbedder?.start()]);
+metricsServer.listen(config.METRICS_PORT);
 await app.listen({ port: config.PORT, host: '0.0.0.0' });

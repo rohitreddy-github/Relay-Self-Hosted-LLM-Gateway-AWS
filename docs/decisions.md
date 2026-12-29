@@ -202,3 +202,24 @@ Date: 2026-12-29 · Phase: P8
 Context: a provider that starts every answer and then breaks off would look healthy.
 Decision: an answer that breaks off counts as a failure in addition to its successful start.
 Consequences: a provider that breaks off half of its answers or more is left out after a few requests.
+
+## D-030: Sessions are tied to the password
+
+Date: 2026-12-29 · Phase: P9
+Context: a signed session cookie stays valid until it expires, even after the password has changed.
+Decision: the cookie contains a fingerprint of the password hash, which is compared on every request.
+Consequences: changing the password signs out all other browsers. Each admin request needs one more database query.
+
+## D-031: Trusted proxies are listed by address
+
+Date: 2026-12-29 · Phase: P9
+Context: login attempts are limited per client address, which a proxy passes on in `x-forwarded-for`. Trusting a fixed number of proxies lets clients who reach the gateway directly invent their address.
+Decision: `TRUST_PROXY` lists the addresses or ranges of proxies. By default none is trusted.
+Consequences: behind a load balancer, the setting must contain its address range. Otherwise all clients share one limit.
+
+## D-032: Analytics read the request log
+
+Date: 2026-12-29 · Phase: P9
+Context: percentiles and minute-by-minute charts cannot be calculated from daily totals.
+Decision: the usage endpoints read `requests`. The daily totals are used for budgets and spending.
+Consequences: exact numbers for any filter. For millions of rows, long ranges will become slow and need a table with totals per hour.

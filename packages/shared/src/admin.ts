@@ -176,3 +176,177 @@ export interface PreviewTarget {
   /** False if it is left out because its circuit is open. */
   available: boolean;
 }
+
+const timeRange = {
+  from: z.iso.datetime({ offset: true }).optional(),
+  to: z.iso.datetime({ offset: true }).optional(),
+};
+const optionalId = z.uuid().optional();
+const filterText = z.string().min(1).max(200).optional();
+export const REQUEST_STATUSES = ['ok', 'error', 'rejected'] as const;
+export const CACHE_RESULTS = ['none', 'exact', 'semantic'] as const;
+
+/** Without a range, the last 24 hours. */
+export const summaryQuerySchema = z.object({ ...timeRange, teamId: optionalId, keyId: optionalId });
+export interface UsageSummary {
+  from: string;
+  to: string;
+  requests: number;
+  errors: number;
+  rejected: number;
+  cacheHitsExact: number;
+  cacheHitsSemantic: number;
+  promptTokens: number;
+  completionTokens: number;
+  costMicro: number;
+  savedMicro: number;
+  /** Null without successful requests. */
+  latencyP50Ms: number | null;
+  latencyP95Ms: number | null;
+  overheadP50Ms: number | null;
+  overheadP95Ms: number | null;
+}
+
+export const METRICS = [
+  'requests',
+  'errors',
+  'cost',
+  'saved',
+  'tokens',
+  'latency_p95',
+  'overhead_p95',
+] as const;
+export const INTERVALS = ['minute', 'hour', 'day'] as const;
+export const GROUPS = ['none', 'provider', 'route', 'team', 'key', 'cache'] as const;
+export const timeseriesQuerySchema = summaryQuerySchema.extend({
+  metric: z.enum(METRICS).default('requests'),
+  interval: z.enum(INTERVALS).default('hour'),
+  groupBy: z.enum(GROUPS).default('none'),
+});
+export interface Timeseries {
+  from: string;
+  to: string;
+  interval: (typeof INTERVALS)[number];
+  /** Intervals without requests are left out. Money is in micro-USD, durations are in ms. */
+  points: { time: string; group: string; value: number }[];
+}
+
+export const requestQuerySchema = summaryQuerySchema.extend({
+  route: filterText,
+  provider: filterText,
+  status: z.enum(REQUEST_STATUSES).optional(),
+  cache: z.enum(CACHE_RESULTS).optional(),
+  /** `nextCursor` of the previous page. */
+  cursor: z.uuid().optional(),
+  limit: z.coerce.number().int().min(1).max(200).default(50),
+});
+export interface RequestView {
+  id: string;
+  createdAt: string;
+  keyPrefix: string | null;
+  keyName: string | null;
+  teamName: string | null;
+  routeAlias: string;
+  providerName: string | null;
+  upstreamModel: string | null;
+  status: (typeof REQUEST_STATUSES)[number];
+  errorCode: string | null;
+  httpStatus: number;
+  stream: boolean;
+  cache: (typeof CACHE_RESULTS)[number];
+  cacheSimilarity: number | null;
+  promptTokens: number;
+  completionTokens: number;
+  tokensEstimated: boolean;
+  costMicro: number;
+  savedMicro: number;
+  latencyMs: number;
+  ttftMs: number | null;
+  upstreamMs: number | null;
+  overheadMs: number;
+  /** Milliseconds per stage. */
+  timings: Record<string, number>;
+  attempts: number;
+  failover: boolean;
+  piiMaskedCount: number;
+}
+export interface RequestPage {
+  items: RequestView[];
+  nextCursor: string | null;
+}
+
+export interface HealthEvent {
+  state: CircuitState;
+  reason: string;
+  createdAt: string;
+}
+export interface ProviderHealth {
+  provider: string;
+  enabled: boolean;
+  circuit: CircuitState;
+  /** When an open circuit lets the next request through. */
+  retryAt: string | null;
+  /** Share of failed calls in the last 30 seconds, as seen by this gateway instance. */
+  failureRate: number;
+  /** Requests of the last 5 minutes that this provider ended, and how many failed. */
+  requests5m: number;
+  errors5m: number;
+  models: { upstreamModel: string; averageTtftMs: number | null; samples: number }[];
+  /** Newest first. */
+  events: HealthEvent[];
+}
+
+export const purgeQuerySchema = z.object({
+  /** A team id, or `global`. */
+  namespace: z.union([z.uuid(), z.literal('global')]).optional(),
+  route: filterText,
+});
+export interface PurgeResult {
+  exact: number;
+  semantic: number;
+}
+export interface CacheStats {
+  /** Similarity that routes without a value of their own need for a hit. */
+  defaultThreshold: number;
+  last24h: { requests: number; exact: number; semantic: number; savedMicro: number };
+  /** Entries of the semantic cache. */
+  groups: {
+    namespace: string;
+    /** Null for entries that all teams share. */
+    teamName: string | null;
+    routeAlias: string;
+    entries: number;
+    hits: number;
+  }[];
+  /** Most used questions, with personal data masked. */
+  top: {
+    id: string;
+    queryText: string;
+    routeAlias: string;
+    hits: number;
+    lastHitAt: string | null;
+    expiresAt: string;
+  }[];
+}
+
+/** Sent as `request` event by the live stream. */
+export type LiveRequest = Pick<
+  RequestView,
+  | 'id'
+  | 'createdAt'
+  | 'routeAlias'
+  | 'providerName'
+  | 'cache'
+  | 'status'
+  | 'errorCode'
+  | 'latencyMs'
+  | 'costMicro'
+  | 'savedMicro'
+  | 'attempts'
+> & { keyPrefix: string };
+/** Sent as `circuit` event by the live stream. */
+export interface LiveCircuit {
+  provider: string;
+  state: CircuitState;
+  reason: string;
+}

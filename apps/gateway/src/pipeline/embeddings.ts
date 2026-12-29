@@ -39,7 +39,7 @@ export interface EmbeddingsDependencies {
   budgets: BudgetGuard;
   /** Undefined when the gateway runs without a local model. */
   localEmbedder: Embedder | undefined;
-  onFinished: (record: RequestRecord) => void;
+  onFinished: (record: RequestRecord, auth: AuthContext) => void;
 }
 
 export function registerEmbeddingsRoute(app: FastifyInstance, deps: EmbeddingsDependencies): void {
@@ -130,7 +130,7 @@ export function registerEmbeddingsRoute(app: FastifyInstance, deps: EmbeddingsDe
       record.overheadMs = record.latencyMs - (record.upstreamMs ?? 0);
       void budget?.settle(record.costMicro ?? 0);
       void rateLimit?.settle(record.promptTokens ?? 0);
-      deps.onFinished(record);
+      deps.onFinished(record, auth);
     }
   });
 }

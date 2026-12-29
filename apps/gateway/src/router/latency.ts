@@ -10,6 +10,7 @@ const SAVE_INTERVAL_MS = 5000;
 const REDIS_KEY = 'router:ttft';
 
 const statsSchema = z.object({ averageMs: z.number(), samples: z.number() });
+type TargetName = Pick<Target, 'provider' | 'upstreamModel'>;
 export type LatencyStats = z.infer<typeof statsSchema>;
 
 /**
@@ -31,7 +32,7 @@ export class LatencyTracker {
     this.#changed.add(id);
   }
 
-  get(target: Target): LatencyStats | undefined {
+  get(target: TargetName): LatencyStats | undefined {
     return this.#stats.get(targetId(target));
   }
 
@@ -69,6 +70,6 @@ export class LatencyTracker {
   }
 }
 
-function targetId({ provider, upstreamModel }: Target): string {
+function targetId({ provider, upstreamModel }: TargetName): string {
   return `${provider}/${upstreamModel}`;
 }

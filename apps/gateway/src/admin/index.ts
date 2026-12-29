@@ -3,16 +3,22 @@ import type { FastifyBaseLogger, FastifyInstance } from 'fastify';
 import type { Redis } from 'ioredis';
 import type { Db } from '../db/client.js';
 import { RelayError } from '../lib/errors.js';
+import type { ExactCache } from '../pipeline/cache/exact.js';
+import type { SemanticCache } from '../pipeline/cache/semantic.js';
 import type { ProviderRegistry } from '../providers/registry.js';
 import { CONFIG_CHANNEL, type Events } from '../redis/events.js';
 import type { Circuits } from '../router/circuits.js';
 import type { LatencyTracker } from '../router/latency.js';
 import { registerAccount, registerLogin } from './account.js';
+import { registerCache } from './cache.js';
+import { registerHealth } from './health.js';
 import { registerKeys } from './keys.js';
+import type { LiveFeed } from './live.js';
 import { registerProviders } from './providers.js';
 import { registerRoutes } from './routes.js';
 import { Sessions } from './session.js';
 import { registerTeams } from './teams.js';
+import { registerUsage } from './usage.js';
 
 export interface AdminOptions {
   db: Db;
@@ -22,6 +28,9 @@ export interface AdminOptions {
   registry: ProviderRegistry;
   circuits: Circuits;
   latency: LatencyTracker;
+  exactCache: ExactCache;
+  semanticCache: SemanticCache;
+  live: LiveFeed;
   getSecret: (ref: string) => string | undefined;
   sessionSecret: string;
   secureCookie: boolean;
@@ -76,6 +85,10 @@ export function registerAdminRoutes(app: FastifyInstance, options: AdminOptions)
         registerKeys(secured, deps);
         registerProviders(secured, deps);
         registerRoutes(secured, deps);
+        registerUsage(secured, deps);
+        registerHealth(secured, deps);
+        registerCache(secured, deps);
+        deps.live.register(secured);
         return Promise.resolve();
       });
     },

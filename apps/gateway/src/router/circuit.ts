@@ -1,9 +1,6 @@
-import type { CircuitState } from '@relay/shared';
+import type { CircuitState, LiveCircuit } from '@relay/shared';
 
-export interface CircuitChange {
-  provider: string;
-  state: CircuitState;
-  reason: string;
+export interface CircuitChange extends LiveCircuit {
   /** When an open circuit lets the next request through, in milliseconds since 1970. */
   retryAt: number | null;
 }

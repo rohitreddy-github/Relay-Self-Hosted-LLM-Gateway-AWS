@@ -4,6 +4,7 @@ import type { Redis } from 'ioredis';
 import RedisMock from 'ioredis-mock';
 import { pino } from 'pino';
 import { registerAdminRoutes } from '../admin/index.js';
+import { LiveFeed } from '../admin/live.js';
 import { buildApp } from '../app.js';
 import type { Db } from '../db/client.js';
 import { semanticCache as semanticCacheTable } from '../db/schema.js';
@@ -95,6 +96,8 @@ export async function startTestGateway(services: TestServices = {}): Promise<Tes
   });
   const latency = new LatencyTracker();
   const events = new Events(redis, logger);
+  const exactCache = new ExactCache(redis, logger, 60);
+  const live = new LiveFeed(events);
   const records: RequestRecord[] = [];
   const app = buildApp({ logger });
   registerPublicRoutes(app, {
@@ -109,11 +112,14 @@ export async function startTestGateway(services: TestServices = {}): Promise<Tes
     rateLimiter: new RateLimiter(redis, logger),
     budgets: new BudgetGuard(redis, logger),
     piiSystemNote: true,
-    exactCache: new ExactCache(redis, logger, 60),
+    exactCache,
     semanticCache,
     localEmbedder: services.embedder,
     cacheMaxTemperature: 0.3,
-    onFinished: (record) => records.push(record),
+    onFinished: (record, auth) => {
+      records.push(record);
+      live.publish(record, auth);
+    },
   });
   registerAdminRoutes(app, {
     db,
@@ -123,6 +129,9 @@ export async function startTestGateway(services: TestServices = {}): Promise<Tes
     registry,
     circuits,
     latency,
+    exactCache,
+    semanticCache,
+    live,
     getSecret: (ref) => (ref === 'PRESENT_API_KEY' ? 'dummy' : undefined),
     sessionSecret: 'test-only-secret-test-only-secret',
     secureCookie: false,

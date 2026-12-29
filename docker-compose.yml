@@ -86,6 +86,8 @@ services:
     environment: *gateway-env
     ports:
       - '127.0.0.1:8080:8080'
+      # Prometheus metrics
+      - '127.0.0.1:9464:9464'
     # Longer than the 20 seconds the gateway gives running streams to finish.
     stop_grace_period: 25s
     mem_limit: 768m
