@@ -58,7 +58,44 @@ services:
       - '127.0.0.1:4002:4000'
     mem_limit: 128m
 
-  # The gateway is added in P3 and the dashboard in P10.
+  # Applies migrations and adds demo data. The demo API keys end up in .local/keys.json.
+  setup:
+    build: &gateway-build
+      context: .
+      dockerfile: apps/gateway/Dockerfile
+    image: relay-gateway
+    # Has to write to the mounted folder, which may belong to another user.
+    user: root
+    command: ['sh', '-c', 'node dist/db/cli.js migrate && node dist/db/cli.js seed']
+    environment: &gateway-env
+      NODE_ENV: development
+      DATABASE_URL: postgres://relay:relay@postgres:5432/relay
+      REDIS_URL: redis://redis:6379
+      SESSION_SECRET: change-me-dev-only-32-chars-minimum
+      MOCK_A_URL: http://mock-a:4000/v1
+      MOCK_B_URL: http://mock-b:4000/v1
+    volumes:
+      - ./.local:/.local
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  gateway:
+    build: *gateway-build
+    image: relay-gateway
+    environment: *gateway-env
+    ports:
+      - '127.0.0.1:8080:8080'
+    # Longer than the 20 seconds the gateway gives running streams to finish.
+    stop_grace_period: 25s
+    mem_limit: 768m
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+  # The dashboard is added in P10.
 
 volumes:
   postgres-data:
