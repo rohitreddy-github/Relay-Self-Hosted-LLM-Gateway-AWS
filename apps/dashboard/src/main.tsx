@@ -13,6 +13,12 @@ import './styles/index.css';
 const Overview = lazy(() => import('./features/overview.js'));
 const Requests = lazy(() => import('./features/requests.js'));
 const Playground = lazy(() => import('./features/playground.js'));
+const Keys = lazy(() => import('./features/keys.js'));
+const Teams = lazy(() => import('./features/teams.js'));
+const Providers = lazy(() => import('./features/providers.js'));
+const RoutesPage = lazy(() => import('./features/routes.js'));
+const Cache = lazy(() => import('./features/cache.js'));
+const Settings = lazy(() => import('./features/settings.js'));
 
 const isSignedOut = (error: unknown) => error instanceof ApiError && error.status === 401;
 
@@ -55,6 +61,12 @@ function App() {
         <Route index element={<Overview />} />
         <Route path="requests" element={<Requests />} />
         <Route path="playground" element={<Playground />} />
+        <Route path="keys" element={<Keys />} />
+        <Route path="teams" element={<Teams />} />
+        <Route path="providers" element={<Providers />} />
+        <Route path="routes" element={<RoutesPage />} />
+        <Route path="cache" element={<Cache />} />
+        <Route path="settings" element={<Settings />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
