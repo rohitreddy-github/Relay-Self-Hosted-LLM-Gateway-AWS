@@ -10,7 +10,11 @@ import type { ProviderRegistry, Route } from '../providers/registry.js';
 import type { AuthContext } from './auth.js';
 
 export function parseChatRequest(body: unknown): ChatRequest {
-  const parsed = chatRequestSchema.safeParse(body);
+  return parseBody(chatRequestSchema, body);
+}
+
+export function parseBody<T>(schema: z.ZodType<T>, body: unknown): T {
+  const parsed = schema.safeParse(body);
   if (parsed.success) return parsed.data;
   const [issue] = parsed.error.issues;
   const path = issue?.path.join('.');

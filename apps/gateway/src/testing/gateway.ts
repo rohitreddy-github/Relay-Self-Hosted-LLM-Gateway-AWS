@@ -81,6 +81,7 @@ export async function startTestGateway(services: TestServices = {}): Promise<Tes
     piiSystemNote: true,
     exactCache: new ExactCache(redis, logger, 60),
     semanticCache,
+    localEmbedder: services.embedder,
     cacheMaxTemperature: 0.3,
     onFinished: (record) => records.push(record),
   });

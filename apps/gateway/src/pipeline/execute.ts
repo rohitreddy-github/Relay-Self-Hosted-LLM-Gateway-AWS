@@ -68,7 +68,7 @@ export async function execute(
   };
 }
 
-function toClientError(error: unknown, target: Target): unknown {
+export function toClientError(error: unknown, target: Target): unknown {
   if (!(error instanceof ProviderError)) return error;
   return new RelayError(error.retryable ? 'upstream_unavailable' : 'upstream_error', {
     message: `${target.provider}: ${error.message}`,

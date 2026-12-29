@@ -6,3 +6,4 @@ cdk.out
 .claude
 .local
 apps/gateway/drizzle
+reports

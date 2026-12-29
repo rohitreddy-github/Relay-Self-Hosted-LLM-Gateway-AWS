@@ -9,11 +9,11 @@ export interface ProviderAdapter {
     request: UnifiedChatRequest,
     options: { signal: AbortSignal },
   ): AsyncIterable<UnifiedStreamEvent>;
-  embed?(
+  embed?: (
     input: string[],
     model: string,
     options: { signal: AbortSignal; dimensions?: number },
-  ): Promise<number[][]>;
+  ) => Promise<number[][]>;
 }
 
 export type ProviderErrorKind =

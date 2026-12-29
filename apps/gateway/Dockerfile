@@ -6,7 +6,8 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
 COPY packages/shared/package.json packages/shared/
 COPY apps/mock-llm/package.json apps/mock-llm/
 COPY apps/gateway/package.json apps/gateway/
-RUN pnpm install --frozen-lockfile --ignore-scripts --filter "@relay/gateway..."
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
+  pnpm install --store-dir /pnpm/store --frozen-lockfile --ignore-scripts --filter "@relay/gateway..."
 COPY packages/shared packages/shared
 COPY apps/mock-llm apps/mock-llm
 COPY apps/gateway apps/gateway

@@ -67,6 +67,7 @@ registerPublicRoutes(app, {
   piiSystemNote: config.PII_SYSTEM_NOTE,
   exactCache: new ExactCache(redis, logger, config.EXACT_CACHE_TTL_S),
   semanticCache,
+  localEmbedder,
   cacheMaxTemperature: config.CACHE_MAX_TEMPERATURE,
   onFinished: (record) => usage.add(record),
 });

@@ -5,7 +5,8 @@ WORKDIR /repo
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
 COPY packages/shared/package.json packages/shared/
 COPY apps/mock-llm/package.json apps/mock-llm/
-RUN pnpm install --frozen-lockfile --ignore-scripts
+RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
+  pnpm install --store-dir /pnpm/store --frozen-lockfile --ignore-scripts
 COPY packages/shared packages/shared
 COPY apps/mock-llm apps/mock-llm
 RUN pnpm --filter "@relay/mock-llm..." run build \

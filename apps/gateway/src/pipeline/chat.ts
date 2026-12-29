@@ -1,5 +1,6 @@
 import type { FinishReason } from '@relay/shared';
 import type { FastifyInstance } from 'fastify';
+import type { Embedder } from '../embeddings/local.js';
 import { RelayError, toRelayError } from '../lib/errors.js';
 import { countPromptTokens, countTokens } from '../lib/tokens.js';
 import { costMicro } from '../pricing/cost.js';
@@ -10,6 +11,11 @@ import { replay, type CachedAnswer } from './cache/answer.js';
 import type { ExactCache } from './cache/exact.js';
 import { toCacheRequest } from './cache/request.js';
 import type { SemanticCache } from './cache/semantic.js';
+import {
+  LOCAL_EMBEDDING_MODEL,
+  mayUseLocalEmbeddings,
+  registerEmbeddingsRoute,
+} from './embeddings.js';
 import { execute, type AnswerSource } from './execute.js';
 import { maskMessages } from './pii/mask.js';
 import { AnswerRestorer, encodeForJson, restoreText } from './pii/restore.js';
@@ -36,6 +42,8 @@ export interface ChatDependencies {
   piiSystemNote: boolean;
   exactCache: ExactCache;
   semanticCache: SemanticCache;
+  /** Undefined when the gateway runs without a local model. */
+  localEmbedder: Embedder | undefined;
   /** Requests above this temperature want varied answers, so they skip the caches. */
   cacheMaxTemperature: number;
   /** Receives one record for every authenticated request, after its response has ended. */
@@ -47,14 +55,17 @@ export function registerPublicRoutes(app: FastifyInstance, deps: ChatDependencie
 
   app.get('/v1/models', async (request) => {
     const auth = await authenticator.authenticate(request.headers.authorization);
+    const models = registry
+      .listRoutes()
+      .filter((route) => mayUseRoute(auth, route))
+      .map((route) => route.alias);
+    if (deps.localEmbedder && mayUseLocalEmbeddings(auth)) models.push(LOCAL_EMBEDDING_MODEL);
     return {
       object: 'list',
-      data: registry
-        .listRoutes()
-        .filter((route) => mayUseRoute(auth, route))
-        .map((route) => ({ id: route.alias, object: 'model', created: 0, owned_by: 'relay' })),
+      data: models.map((id) => ({ id, object: 'model', created: 0, owned_by: 'relay' })),
     };
   });
+  registerEmbeddingsRoute(app, deps);
 
   app.post('/v1/chat/completions', async (request, reply) => {
     const startedAt = performance.now() - reply.elapsedTime;
