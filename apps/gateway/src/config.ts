@@ -8,6 +8,12 @@ const DEV_SESSION_SECRET = 'change-me-dev-only-32-chars-minimum';
 const int = (min: number, max = Number.MAX_SAFE_INTEGER) =>
   z.coerce.number().int().min(min).max(max);
 
+const flag = (initial: 'true' | 'false') =>
+  z
+    .enum(['true', 'false'])
+    .default(initial)
+    .transform((value) => value === 'true');
+
 const envSchema = z
   .object({
     NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
@@ -19,11 +25,12 @@ const envSchema = z
     DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
     REDIS_URL: z.url({ protocol: /^rediss?$/ }),
     SESSION_SECRET: z.string().min(32),
+    /** Turn this off only to use the production image over plain HTTP on your own machine. */
+    COOKIE_SECURE: flag('true'),
+    /** Proxies whose `x-forwarded-for` is believed, as IP addresses or ranges with commas. */
+    TRUST_PROXY: z.string().optional(),
     DASHBOARD_ORIGIN: z.url().default('http://localhost:5173'),
-    PII_SYSTEM_NOTE: z
-      .enum(['true', 'false'])
-      .default('true')
-      .transform((value) => value === 'true'),
+    PII_SYSTEM_NOTE: flag('true'),
     EMBEDDINGS_MODE: z.enum(['local', 'provider']).default('local'),
     /** For the provider mode, written as `provider/model`. */
     EMBEDDINGS_MODEL: z.string().includes('/').optional(),

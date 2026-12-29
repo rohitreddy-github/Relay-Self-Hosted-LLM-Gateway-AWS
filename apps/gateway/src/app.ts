@@ -11,13 +11,16 @@ export interface AppOptions {
   logger: FastifyBaseLogger;
   /** Dependencies that must respond before the gateway takes traffic. */
   readyChecks?: Record<string, () => Promise<unknown>>;
+  /** Addresses of proxies whose `x-forwarded-for` is believed. */
+  trustProxy?: string | undefined;
 }
 
-export function buildApp({ logger, readyChecks = {} }: AppOptions): FastifyInstance {
+export function buildApp({ logger, readyChecks = {}, trustProxy }: AppOptions): FastifyInstance {
   const app = Fastify({
     loggerInstance: logger,
     genReqId: () => uuidv7(),
     bodyLimit: BODY_LIMIT_BYTES,
+    trustProxy: trustProxy ?? false,
     // Load balancers poll these every few seconds.
     logController: new LogController({
       disableRequestLogging: (request) => HEALTH_PATHS.has(request.url),

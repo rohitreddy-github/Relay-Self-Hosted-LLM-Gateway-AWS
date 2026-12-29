@@ -1,31 +1,11 @@
-import {
-  chatRequestSchema,
-  UNSUPPORTED_CONTENT,
-  type ChatRequest,
-  type UnifiedChatRequest,
-} from '@relay/shared';
-import type { z } from 'zod';
+import { chatRequestSchema, type ChatRequest, type UnifiedChatRequest } from '@relay/shared';
 import { RelayError } from '../lib/errors.js';
+import { parseBody } from '../lib/validate.js';
 import type { ProviderRegistry, Route } from '../providers/registry.js';
 import type { AuthContext } from './auth.js';
 
 export function parseChatRequest(body: unknown): ChatRequest {
   return parseBody(chatRequestSchema, body);
-}
-
-export function parseBody<T>(schema: z.ZodType<T>, body: unknown): T {
-  const parsed = schema.safeParse(body);
-  if (parsed.success) return parsed.data;
-  const [issue] = parsed.error.issues;
-  const path = issue?.path.join('.');
-  const message = `${path ? `${path}: ` : ''}${issue?.message ?? 'Invalid request'}`;
-  throw new RelayError(isUnsupportedContent(issue) ? UNSUPPORTED_CONTENT : 'invalid_request', {
-    message,
-  });
-}
-
-function isUnsupportedContent(issue: z.core.$ZodIssue | undefined): boolean {
-  return issue?.code === 'custom' && issue.params?.reason === UNSUPPORTED_CONTENT;
 }
 
 /** Direct `provider/model` names skip the configured routes, so a key must list them by name. */

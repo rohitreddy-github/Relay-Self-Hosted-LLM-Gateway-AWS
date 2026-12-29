@@ -51,7 +51,7 @@ export async function seed(db: Db, options: SeedOptions): Promise<Record<string,
   return db.transaction(async (tx) => {
     await tx
       .insert(adminUsers)
-      .values({ email: options.adminEmail, passwordHash })
+      .values({ email: options.adminEmail.toLowerCase(), passwordHash })
       .onConflictDoNothing();
 
     await tx

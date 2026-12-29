@@ -65,6 +65,26 @@ export const ERROR_CODES = {
     type: 'api_error',
     message: 'The client closed the connection.',
   },
+  not_signed_in: {
+    status: 401,
+    type: 'authentication_error',
+    message: 'Sign in first.',
+  },
+  forbidden: {
+    status: 403,
+    type: 'permission_error',
+    message: 'This request is not allowed.',
+  },
+  not_found: {
+    status: 404,
+    type: 'invalid_request_error',
+    message: 'This entry does not exist.',
+  },
+  conflict: {
+    status: 409,
+    type: 'invalid_request_error',
+    message: 'This conflicts with an existing entry.',
+  },
   internal_error: {
     status: 500,
     type: 'api_error',

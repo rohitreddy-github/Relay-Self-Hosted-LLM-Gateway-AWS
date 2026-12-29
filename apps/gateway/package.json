@@ -14,12 +14,14 @@
     "test:int": "vitest run --config vitest.int.config.ts"
   },
   "dependencies": {
+    "@fastify/cookie": "11",
     "@huggingface/transformers": "^4.4.0",
     "@node-rs/argon2": "2",
     "@relay/shared": "workspace:^",
     "drizzle-orm": "0.45",
     "fastify": "5",
     "ioredis": "^6.2.0",
+    "jose": "6",
     "js-tiktoken": "^1.0.21",
     "lru-cache": "11",
     "pino": "10",
