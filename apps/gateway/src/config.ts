@@ -29,7 +29,6 @@ const envSchema = z
     COOKIE_SECURE: flag('true'),
     /** Proxies whose `x-forwarded-for` is believed, as IP addresses or ranges with commas. */
     TRUST_PROXY: z.string().optional(),
-    DASHBOARD_ORIGIN: z.url().default('http://localhost:5173'),
     PII_SYSTEM_NOTE: flag('true'),
     EMBEDDINGS_MODE: z.enum(['local', 'provider']).default('local'),
     /** For the provider mode, written as `provider/model`. */
