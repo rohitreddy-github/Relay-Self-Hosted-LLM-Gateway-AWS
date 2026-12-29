@@ -5,6 +5,7 @@ import { connectDb } from './db/client.js';
 import { closeGracefully } from './lib/shutdown.js';
 import { createAuthenticator } from './pipeline/auth.js';
 import { registerPublicRoutes } from './pipeline/chat.js';
+import { UsageWriter } from './pipeline/usage.js';
 import { ProviderRegistry } from './providers/registry.js';
 import { connectRedis } from './redis/client.js';
 
@@ -32,13 +33,16 @@ const app = buildApp({
   logger,
   readyChecks: { database: database.ping, redis: () => redis.ping() },
 });
+const usage = new UsageWriter(database.db, logger);
+usage.start();
 registerPublicRoutes(app, {
   authenticate: createAuthenticator(database.db),
   registry,
-  onFinished: () => {},
+  onFinished: (record) => usage.add(record),
 });
 app.addHook('onClose', async () => {
   await registry.close();
+  await usage.close();
   redis.disconnect();
   await database.close();
 });

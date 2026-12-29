@@ -236,6 +236,8 @@ describe('request records', () => {
       providerName: 'mock-a',
       promptTokens: 3,
       completionTokens: 7,
+      // 3 tokens at $0.50 and 7 at $1.50 per million.
+      costMicro: 12,
       tokensEstimated: false,
     });
     expect(record.ttftMs).toBeGreaterThanOrEqual(95);

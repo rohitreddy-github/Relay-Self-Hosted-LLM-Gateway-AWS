@@ -2,6 +2,7 @@ import type { FinishReason } from '@relay/shared';
 import type { FastifyInstance } from 'fastify';
 import { RelayError, toRelayError } from '../lib/errors.js';
 import { countPromptTokens, countTokens } from '../lib/tokens.js';
+import { costMicro } from '../pricing/cost.js';
 import type { ProviderRegistry } from '../providers/registry.js';
 import type { Authenticate, AuthContext } from './auth.js';
 import { execute } from './execute.js';
@@ -107,8 +108,12 @@ export function registerPublicRoutes(app: FastifyInstance, deps: ChatDependencie
           promptTokens: countPromptTokens(body.messages),
           completionTokens: countTokens(text + toolCalls.text()),
         };
-        Object.assign(record, { promptTokens, completionTokens, tokensEstimated: !reported });
-        record.price = target;
+        Object.assign(record, {
+          promptTokens,
+          completionTokens,
+          tokensEstimated: !reported,
+          costMicro: costMicro(target, promptTokens, completionTokens),
+        });
         return toUsage(promptTokens, completionTokens);
       };
 
