@@ -11,6 +11,7 @@ import { restoreTheme } from './lib/theme.js';
 import './styles/index.css';
 
 const Overview = lazy(() => import('./features/overview.js'));
+const Requests = lazy(() => import('./features/requests.js'));
 
 const isSignedOut = (error: unknown) => error instanceof ApiError && error.status === 401;
 
@@ -51,6 +52,7 @@ function App() {
     <Routes>
       <Route element={<Shell user={me.data} />}>
         <Route index element={<Overview />} />
+        <Route path="requests" element={<Requests />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
