@@ -3,7 +3,8 @@ import { buildApp } from './app.js';
 import { loadConfig, providerSecret, type Config } from './config.js';
 import { connectDb } from './db/client.js';
 import { closeGracefully } from './lib/shutdown.js';
-import { createAuthenticator } from './pipeline/auth.js';
+import { Authenticator } from './pipeline/auth.js';
+import { BudgetGuard } from './pipeline/budgets.js';
 import { registerPublicRoutes } from './pipeline/chat.js';
 import { RateLimiter } from './pipeline/rate-limits.js';
 import { UsageWriter } from './pipeline/usage.js';
@@ -34,15 +35,18 @@ const app = buildApp({
   logger,
   readyChecks: { database: database.ping, redis: () => redis.ping() },
 });
+const authenticator = new Authenticator(database.db, logger);
 const usage = new UsageWriter(database.db, logger);
 usage.start();
 registerPublicRoutes(app, {
-  authenticate: createAuthenticator(database.db),
+  authenticator,
   registry,
   rateLimiter: new RateLimiter(redis, logger),
+  budgets: new BudgetGuard(redis, logger),
   onFinished: (record) => usage.add(record),
 });
 app.addHook('onClose', async () => {
+  authenticator.close();
   await registry.close();
   await usage.close();
   redis.disconnect();
@@ -65,5 +69,6 @@ for (const signal of ['SIGINT', 'SIGTERM'] as const) {
   });
 }
 
+void authenticator.start(redis);
 await registry.start();
 await app.listen({ port: config.PORT, host: '0.0.0.0' });

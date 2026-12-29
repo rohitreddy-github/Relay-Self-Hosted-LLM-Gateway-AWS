@@ -6,7 +6,8 @@ import { pino } from 'pino';
 import { buildApp } from '../app.js';
 import type { Db } from '../db/client.js';
 import { seed } from '../db/seed.js';
-import { createAuthenticator } from '../pipeline/auth.js';
+import { Authenticator } from '../pipeline/auth.js';
+import { BudgetGuard } from '../pipeline/budgets.js';
 import { registerPublicRoutes } from '../pipeline/chat.js';
 import { RateLimiter } from '../pipeline/rate-limits.js';
 import type { RequestRecord } from '../pipeline/record.js';
@@ -18,6 +19,7 @@ type MockName = 'mock-a' | 'mock-b';
 export interface TestGateway {
   url: string;
   db: Db;
+  redis: Redis;
   keys: Record<string, string>;
   registry: ProviderRegistry;
   records: RequestRecord[];
@@ -53,12 +55,15 @@ export async function startTestGateway(services: TestServices = {}): Promise<Tes
   const logger = pino({ level: 'silent' });
   const registry = new ProviderRegistry({ db, logger, getSecret: () => undefined });
   await registry.start();
+  const authenticator = new Authenticator(db, logger);
+  await authenticator.start(redis);
   const records: RequestRecord[] = [];
   const app = buildApp({ logger });
   registerPublicRoutes(app, {
-    authenticate: createAuthenticator(db),
+    authenticator,
     registry,
     rateLimiter: new RateLimiter(redis, logger),
+    budgets: new BudgetGuard(redis, logger),
     onFinished: (record) => records.push(record),
   });
   const url = await listen(app);
@@ -70,6 +75,7 @@ export async function startTestGateway(services: TestServices = {}): Promise<Tes
   return {
     url,
     db,
+    redis,
     keys,
     registry,
     records,
@@ -85,6 +91,7 @@ export async function startTestGateway(services: TestServices = {}): Promise<Tes
       await app.close();
       await registry.close();
       await Promise.all(Object.values(mocks).map((mock) => mock.close()));
+      authenticator.close();
       redis.disconnect();
       await closeDb();
     },

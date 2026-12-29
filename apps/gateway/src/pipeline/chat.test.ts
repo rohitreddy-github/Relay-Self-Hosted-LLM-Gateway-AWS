@@ -4,6 +4,7 @@ import OpenAI from 'openai';
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { apiKeys } from '../db/schema.js';
 import { hashApiKey } from '../lib/api-key.js';
+import { announceKeyChange } from './auth.js';
 import { startTestGateway, type TestGateway } from '../testing/gateway.js';
 
 let gateway: TestGateway;
@@ -133,6 +134,7 @@ describe('rejections', () => {
   it('a revoked key', async () => {
     const where = eq(apiKeys.keyHash, hashApiKey(gateway.keys.research!));
     await gateway.db.update(apiKeys).set({ status: 'revoked' }).where(where);
+    await announceKeyChange(gateway.redis);
     expect((await chat({}, { key: gateway.keys.research! })).status).toBe(401);
   });
 
@@ -159,11 +161,13 @@ describe('rejections', () => {
 
   it('a route the key may not use, which is also hidden from the model list', async () => {
     const key = gateway.keys.support!;
-    const allow = (allowedRoutes: string[]) =>
-      gateway.db
+    const allow = async (allowedRoutes: string[]) => {
+      await gateway.db
         .update(apiKeys)
         .set({ allowedRoutes })
         .where(eq(apiKeys.keyHash, hashApiKey(key)));
+      await announceKeyChange(gateway.redis);
+    };
     await allow(['relay/cheap', 'mock-b/mock-model']);
     expect(await errorCode(await chat({}, { key }))).toBe('route_not_allowed');
     const direct = await chat({ model: 'mock-b/mock-model' }, { key });

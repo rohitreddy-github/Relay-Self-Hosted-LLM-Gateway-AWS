@@ -4,7 +4,8 @@ import { RelayError, toRelayError } from '../lib/errors.js';
 import { countPromptTokens, countTokens } from '../lib/tokens.js';
 import { costMicro } from '../pricing/cost.js';
 import type { ProviderRegistry } from '../providers/registry.js';
-import type { Authenticate, AuthContext } from './auth.js';
+import type { Authenticator, AuthContext } from './auth.js';
+import type { BudgetGuard, BudgetReservation } from './budgets.js';
 import { execute } from './execute.js';
 import { mayUseRoute, parseChatRequest, selectRoute, toUnified } from './normalise.js';
 import {
@@ -21,18 +22,19 @@ import type { RequestRecord } from './record.js';
 const DEFAULT_COMPLETION_ESTIMATE = 512;
 
 export interface ChatDependencies {
-  authenticate: Authenticate;
+  authenticator: Authenticator;
   registry: ProviderRegistry;
   rateLimiter: RateLimiter;
+  budgets: BudgetGuard;
   /** Receives one record for every authenticated request, after its response has ended. */
   onFinished: (record: RequestRecord) => void;
 }
 
 export function registerPublicRoutes(app: FastifyInstance, deps: ChatDependencies): void {
-  const { authenticate, registry, rateLimiter, onFinished } = deps;
+  const { authenticator, registry, rateLimiter, budgets, onFinished } = deps;
 
   app.get('/v1/models', async (request) => {
-    const auth = await authenticate(request.headers.authorization);
+    const auth = await authenticator.authenticate(request.headers.authorization);
     return {
       object: 'list',
       data: registry
@@ -45,7 +47,7 @@ export function registerPublicRoutes(app: FastifyInstance, deps: ChatDependencie
   app.post('/v1/chat/completions', async (request, reply) => {
     const startedAt = performance.now() - reply.elapsedTime;
     const elapsed = () => performance.now() - startedAt;
-    const auth: AuthContext = await authenticate(request.headers.authorization);
+    const auth: AuthContext = await authenticator.authenticate(request.headers.authorization);
 
     const record: RequestRecord = {
       id: request.id,
@@ -62,6 +64,7 @@ export function registerPublicRoutes(app: FastifyInstance, deps: ChatDependencie
     };
     let upstreamWaitMs = () => 0;
     let rateLimit: RateLimitReservation | undefined;
+    let budget: BudgetReservation | undefined;
 
     // Stops the provider call when the client goes away before the answer is complete.
     const clientGone = new AbortController();
@@ -75,11 +78,14 @@ export function registerPublicRoutes(app: FastifyInstance, deps: ChatDependencie
       const route = selectRoute(registry, auth, body.model);
       record.routeAlias = route.alias;
 
-      const estimatedTokens =
-        countPromptTokens(body.messages) +
-        (body.max_completion_tokens ?? body.max_tokens ?? DEFAULT_COMPLETION_ESTIMATE);
-      rateLimit = await rateLimiter.reserve(auth, estimatedTokens);
+      const promptEstimate = countPromptTokens(body.messages);
+      const completionEstimate =
+        body.max_completion_tokens ?? body.max_tokens ?? DEFAULT_COMPLETION_ESTIMATE;
+      rateLimit = await rateLimiter.reserve(auth, promptEstimate + completionEstimate);
       reply.headers(rateLimit.headers);
+      // Any target may end up answering, so the most expensive one has to fit.
+      const costs = route.targets.map((t) => costMicro(t, promptEstimate, completionEstimate));
+      budget = await budgets.reserve(auth, Math.max(0, ...costs));
       record.timings.limits = elapsed() - record.timings.auth!;
 
       record.status = 'error';
@@ -183,6 +189,7 @@ export function registerPublicRoutes(app: FastifyInstance, deps: ChatDependencie
       record.latencyMs = elapsed();
       record.upstreamMs = upstreamWaitMs();
       record.overheadMs = record.latencyMs - record.upstreamMs;
+      void budget?.settle(record.costMicro ?? 0);
       void rateLimit?.settle((record.promptTokens ?? 0) + (record.completionTokens ?? 0));
       onFinished(record);
     }
