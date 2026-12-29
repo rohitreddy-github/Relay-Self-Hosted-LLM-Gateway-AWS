@@ -1,0 +1,29 @@
+server {
+  listen 8080;
+  root /usr/share/nginx/html;
+
+  add_header X-Content-Type-Options nosniff always;
+  add_header Referrer-Policy same-origin always;
+  add_header Content-Security-Policy "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'" always;
+
+  location / {
+    try_files $uri /index.html;
+  }
+
+  # File names contain a hash of the content, so they never change.
+  location /assets/ {
+    expires 1y;
+  }
+
+  # Same origin as the pages, like behind the load balancer. Session cookies need that.
+  location ~ ^/(admin|v1)/ {
+    proxy_pass ${GATEWAY_URL};
+    proxy_http_version 1.1;
+    proxy_set_header Connection "";
+    proxy_set_header Host $host;
+    # Answers and live traffic must arrive piece by piece.
+    proxy_buffering off;
+    proxy_read_timeout 1h;
+    client_max_body_size 4m;
+  }
+}

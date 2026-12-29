@@ -97,7 +97,19 @@ services:
       redis:
         condition: service_healthy
 
-  # The dashboard is added in P10.
+  dashboard:
+    build:
+      context: .
+      dockerfile: apps/dashboard/Dockerfile
+    image: relay-dashboard
+    environment:
+      GATEWAY_URL: http://gateway:8080
+    ports:
+      - '127.0.0.1:5173:8080'
+    mem_limit: 64m
+    depends_on:
+      gateway:
+        condition: service_healthy
 
 volumes:
   postgres-data:
