@@ -55,3 +55,31 @@ Date: 2026-12-29 · Phase: P2
 Context: team limits, per-route cache settings and the timing waterfall need columns that the first table list did not have.
 Decision: `teams` has default limits and budgets, `routes` has `global_cache` and `semantic_threshold`, and `requests` has a `timings` JSON column.
 Consequences: these features need no later migration. `usage_daily.provider_name` is empty instead of null when no provider was called, because key columns cannot be null.
+
+## D-009: Relay always streams from providers
+
+Date: 2026-12-29 · Phase: P3
+Context: failover and hedging depend on the time to the first token, also for clients that want the whole answer at once.
+Decision: adapters implement only `chatStream`. For clients that do not stream, Relay collects the events and sends one response.
+Consequences: one code path per provider. Models that cannot stream are not supported.
+
+## D-010: Tool calls only on OpenAI-compatible providers
+
+Date: 2026-12-29 · Phase: P3
+Context: tool calls only need basic forwarding, and Gemini and Anthropic use different formats for them.
+Decision: those two adapters refuse requests with tools, with an error that lets another target answer.
+Consequences: routes for tool calls need at least one OpenAI-compatible target.
+
+## D-011: Direct model names must be allowed by name
+
+Date: 2026-12-29 · Phase: P3
+Context: `provider/model` names bypass the configured routes and their strategy.
+Decision: a key can use such a name only if its `allowed_routes` lists it. An empty list allows all routes but no direct names.
+Consequences: failover rules cannot be bypassed by accident.
+
+## D-012: Usage rows are written once
+
+Date: 2026-12-29 · Phase: P3
+Context: a batch can be saved while its confirmation gets lost, and it is then sent again.
+Decision: a batch inserts requests and daily totals in one transaction, and only rows that were new count towards the totals.
+Consequences: retries are safe. Records can still be lost if the database stays down for more than 10,000 requests or the process is killed.
