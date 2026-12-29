@@ -5,6 +5,7 @@ import { connectDb } from './db/client.js';
 import { closeGracefully } from './lib/shutdown.js';
 import { Authenticator } from './pipeline/auth.js';
 import { BudgetGuard } from './pipeline/budgets.js';
+import { ExactCache } from './pipeline/cache/exact.js';
 import { registerPublicRoutes } from './pipeline/chat.js';
 import { RateLimiter } from './pipeline/rate-limits.js';
 import { UsageWriter } from './pipeline/usage.js';
@@ -44,6 +45,8 @@ registerPublicRoutes(app, {
   rateLimiter: new RateLimiter(redis, logger),
   budgets: new BudgetGuard(redis, logger),
   piiSystemNote: config.PII_SYSTEM_NOTE,
+  exactCache: new ExactCache(redis, logger, config.EXACT_CACHE_TTL_S),
+  cacheMaxTemperature: config.CACHE_MAX_TEMPERATURE,
   onFinished: (record) => usage.add(record),
 });
 app.addHook('onClose', async () => {

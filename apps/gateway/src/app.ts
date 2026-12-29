@@ -1,6 +1,7 @@
 import Fastify, { LogController, type FastifyBaseLogger, type FastifyInstance } from 'fastify';
 import { uuidv7 } from 'uuidv7';
 import { RelayError, toRelayError } from './lib/errors.js';
+import { withTimeout } from './lib/time.js';
 
 const READY_CHECK_TIMEOUT_MS = 2000;
 const BODY_LIMIT_BYTES = 4 * 1024 * 1024;
@@ -61,16 +62,4 @@ export function buildApp({ logger, readyChecks = {} }: AppOptions): FastifyInsta
   });
 
   return app;
-}
-
-async function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
-  let timer: NodeJS.Timeout | undefined;
-  const timeout = new Promise<never>((_, reject) => {
-    timer = setTimeout(() => reject(new Error(`No answer within ${ms} ms`)), ms);
-  });
-  try {
-    return await Promise.race([promise, timeout]);
-  } finally {
-    clearTimeout(timer);
-  }
 }

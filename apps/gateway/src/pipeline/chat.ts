@@ -6,7 +6,10 @@ import { costMicro } from '../pricing/cost.js';
 import type { ProviderRegistry } from '../providers/registry.js';
 import type { Authenticator, AuthContext } from './auth.js';
 import type { BudgetGuard, BudgetReservation } from './budgets.js';
-import { execute } from './execute.js';
+import { replay, type CachedAnswer } from './cache/answer.js';
+import type { ExactCache } from './cache/exact.js';
+import { toCacheRequest } from './cache/request.js';
+import { execute, type AnswerSource } from './execute.js';
 import { maskMessages } from './pii/mask.js';
 import { AnswerRestorer, encodeForJson, restoreText } from './pii/restore.js';
 import { mayUseRoute, parseChatRequest, selectRoute, toUnified } from './normalise.js';
@@ -30,6 +33,9 @@ export interface ChatDependencies {
   budgets: BudgetGuard;
   /** Tells the model to keep placeholders when personal data was masked. */
   piiSystemNote: boolean;
+  exactCache: ExactCache;
+  /** Requests above this temperature want varied answers, so they skip the caches. */
+  cacheMaxTemperature: number;
   /** Receives one record for every authenticated request, after its response has ended. */
   onFinished: (record: RequestRecord) => void;
 }
@@ -99,24 +105,33 @@ export function registerPublicRoutes(app: FastifyInstance, deps: ChatDependencie
       record.piiMaskedCount = pii.size;
       record.timings.pii = elapsed() - piiStartedAt;
 
+      const cacheStartedAt = elapsed();
+      const cacheRequest = toCacheRequest(body, messages, route, auth, {
+        maxTemperature: deps.cacheMaxTemperature,
+      });
+      const cached = cacheRequest && (await deps.exactCache.find(cacheRequest));
+      if (cached) Object.assign(record, { cache: 'exact', savedMicro: cached.costMicro });
+      record.timings.cache = elapsed() - cacheStartedAt;
+
       record.status = 'error';
-      const call = await execute(route, { ...toUnified(body), messages }, clientGone.signal);
-      upstreamWaitMs = call.waitedMs;
-      const { target } = call;
+      const source: AnswerSource = cached
+        ? fromCache(cached)
+        : await execute(route, { ...toUnified(body), messages }, clientGone.signal);
+      upstreamWaitMs = source.waitedMs;
       Object.assign(record, {
-        providerName: target.provider,
-        upstreamModel: target.upstreamModel,
-        attempts: call.attempts,
+        providerName: source.provider,
+        upstreamModel: source.upstreamModel,
+        attempts: source.attempts,
         ttftMs: elapsed(),
       });
 
       const headers = {
         ...rateLimit.headers,
         'x-relay-request-id': request.id,
-        'x-relay-provider': target.provider,
-        'x-relay-upstream-model': target.upstreamModel,
-        'x-relay-cache': 'none',
-        'x-relay-attempts': String(call.attempts),
+        'x-relay-provider': source.provider ?? 'cache',
+        'x-relay-upstream-model': source.upstreamModel,
+        'x-relay-cache': record.cache ?? 'none',
+        'x-relay-attempts': String(source.attempts),
       };
       const meta: ResponseMeta = {
         requestId: request.id,
@@ -150,13 +165,13 @@ export function registerPublicRoutes(app: FastifyInstance, deps: ChatDependencie
           promptTokens,
           completionTokens,
           tokensEstimated: !reported,
-          costMicro: costMicro(target, promptTokens, completionTokens),
+          costMicro: source.cost(promptTokens, completionTokens),
         });
         return toUsage(promptTokens, completionTokens);
       };
 
       try {
-        for await (const event of call.events) {
+        for await (const event of source.events) {
           if (event.type === 'delta') {
             text += event.text;
             const visible = restorer.text(event.text);
@@ -203,6 +218,17 @@ export function registerPublicRoutes(app: FastifyInstance, deps: ChatDependencie
         );
       }
       record.status = 'ok';
+      if (cacheRequest && !cached && text && (finish === 'stop' || finish === 'length')) {
+        void deps.exactCache.store(cacheRequest, {
+          text,
+          finish,
+          maxTokens: cacheRequest.maxTokens,
+          promptTokens: usage.prompt_tokens,
+          completionTokens: usage.completion_tokens,
+          costMicro: record.costMicro ?? 0,
+          upstreamModel: source.upstreamModel,
+        });
+      }
       return await reply;
     } catch (error) {
       const relayError = toRelayError(error);
@@ -223,10 +249,24 @@ export function registerPublicRoutes(app: FastifyInstance, deps: ChatDependencie
       record.upstreamMs = upstreamWaitMs();
       record.overheadMs = record.latencyMs - record.upstreamMs;
       void budget?.settle(record.costMicro ?? 0);
-      void rateLimit?.settle((record.promptTokens ?? 0) + (record.completionTokens ?? 0));
+      // Cached answers use no provider tokens, so they do not count against the limit.
+      const cacheHit = (record.cache ?? 'none') !== 'none';
+      const usedTokens = (record.promptTokens ?? 0) + (record.completionTokens ?? 0);
+      void rateLimit?.settle(cacheHit ? 0 : usedTokens);
       onFinished(record);
     }
   });
+}
+
+function fromCache(answer: CachedAnswer): AnswerSource {
+  return {
+    provider: null,
+    upstreamModel: answer.upstreamModel,
+    attempts: 0,
+    events: replay(answer),
+    waitedMs: () => 0,
+    cost: () => 0,
+  };
 }
 
 function recordError(record: RequestRecord, error: RelayError): void {

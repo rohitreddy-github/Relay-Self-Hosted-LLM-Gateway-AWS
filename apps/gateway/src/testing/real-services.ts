@@ -17,4 +17,6 @@ export async function createRealDb(): Promise<{ db: Db; close: () => Promise<voi
   return database;
 }
 
-export const createRealRedis = () => new Redis(inject('redisUrl'));
+/** Every test worker uses its own Redis database. */
+export const createRealRedis = () =>
+  new Redis(inject('redisUrl'), { db: Number(process.env.VITEST_POOL_ID ?? 0) });

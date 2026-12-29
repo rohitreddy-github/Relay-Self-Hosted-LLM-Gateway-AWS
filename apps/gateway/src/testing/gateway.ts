@@ -8,6 +8,7 @@ import type { Db } from '../db/client.js';
 import { seed } from '../db/seed.js';
 import { Authenticator } from '../pipeline/auth.js';
 import { BudgetGuard } from '../pipeline/budgets.js';
+import { ExactCache } from '../pipeline/cache/exact.js';
 import { registerPublicRoutes } from '../pipeline/chat.js';
 import { RateLimiter } from '../pipeline/rate-limits.js';
 import type { RequestRecord } from '../pipeline/record.js';
@@ -65,6 +66,8 @@ export async function startTestGateway(services: TestServices = {}): Promise<Tes
     rateLimiter: new RateLimiter(redis, logger),
     budgets: new BudgetGuard(redis, logger),
     piiSystemNote: true,
+    exactCache: new ExactCache(redis, logger, 60),
+    cacheMaxTemperature: 0.3,
     onFinished: (record) => records.push(record),
   });
   const url = await listen(app);
@@ -86,6 +89,8 @@ export async function startTestGateway(services: TestServices = {}): Promise<Tes
     reset: async () => {
       for (const mock of Object.values(mocks))
         await mock.inject({ method: 'POST', url: '/__reset' });
+      const cached = await redis.keys('ec:*');
+      if (cached.length > 0) await redis.del(cached);
       records.length = 0;
     },
     close: async () => {

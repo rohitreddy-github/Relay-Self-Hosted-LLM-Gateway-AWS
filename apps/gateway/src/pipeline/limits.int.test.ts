@@ -98,6 +98,8 @@ describe('gateway with real services', () => {
         model: 'relay/fast',
         messages: [{ role: 'user', content: 'What is Relay?' }],
         max_tokens: 10,
+        // Keeps the answers out of the cache, so that every request reaches the provider.
+        seed: 1,
         ...extra,
       }),
     });

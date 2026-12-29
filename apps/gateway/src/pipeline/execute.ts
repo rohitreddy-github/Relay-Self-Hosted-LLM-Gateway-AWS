@@ -1,15 +1,25 @@
 import type { UnifiedChatRequest, UnifiedStreamEvent } from '@relay/shared';
 import { RelayError } from '../lib/errors.js';
+import { costMicro } from '../pricing/cost.js';
 import type { Route, Target } from '../providers/registry.js';
 import { ProviderError } from '../providers/types.js';
 
-/** A provider call that has produced its first event, so its provider is final. */
-export interface OpenCall {
-  target: Target;
+/** Where an answer comes from: a provider or a cache. */
+export interface AnswerSource {
+  /** Null when no provider was needed. */
+  provider: string | null;
+  upstreamModel: string;
   attempts: number;
   events: AsyncIterable<UnifiedStreamEvent>;
-  /** Milliseconds spent waiting for the provider so far. */
+  /** Milliseconds spent waiting for a provider so far. */
   waitedMs: () => number;
+  /** What the answer costs in micro-USD. */
+  cost: (promptTokens: number, completionTokens: number) => number;
+}
+
+/** A provider call that has produced its first event, so its provider is final. */
+export interface OpenCall extends AnswerSource {
+  provider: string;
 }
 
 export async function execute(
@@ -48,7 +58,14 @@ export async function execute(
       await iterator.return?.(undefined);
     }
   }
-  return { target, attempts: 1, events: events(), waitedMs: () => waited };
+  return {
+    provider: target.provider,
+    upstreamModel: target.upstreamModel,
+    attempts: 1,
+    events: events(),
+    waitedMs: () => waited,
+    cost: (prompt, completion) => costMicro(target, prompt, completion),
+  };
 }
 
 function toClientError(error: unknown, target: Target): unknown {
