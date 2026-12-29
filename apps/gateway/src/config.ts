@@ -22,6 +22,8 @@ const envSchema = z
       .default('true')
       .transform((value) => value === 'true'),
     EMBEDDINGS_MODE: z.enum(['local', 'provider']).default('local'),
+    /** For the provider mode, written as `provider/model`. */
+    EMBEDDINGS_MODEL: z.string().includes('/').optional(),
     EMBED_WORKERS: int(1, 16).default(2),
     SEMANTIC_THRESHOLD: z.coerce.number().min(0).max(1).default(0.95),
     SEMANTIC_CACHE_TTL_S: int(1).default(604_800),
@@ -35,6 +37,10 @@ const envSchema = z
   .refine((env) => env.NODE_ENV !== 'production' || env.SESSION_SECRET !== DEV_SESSION_SECRET, {
     path: ['SESSION_SECRET'],
     message: 'must not be the development default in production',
+  })
+  .refine((env) => env.EMBEDDINGS_MODE === 'local' || env.EMBEDDINGS_MODEL, {
+    path: ['EMBEDDINGS_MODEL'],
+    message: 'is required when EMBEDDINGS_MODE is provider',
   });
 
 export type Config = z.infer<typeof envSchema>;

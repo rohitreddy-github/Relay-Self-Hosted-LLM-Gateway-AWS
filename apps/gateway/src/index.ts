@@ -2,10 +2,14 @@ import { pino } from 'pino';
 import { buildApp } from './app.js';
 import { loadConfig, providerSecret, type Config } from './config.js';
 import { connectDb } from './db/client.js';
+import { LocalEmbedder } from './embeddings/local.js';
+import { defaultModelDir } from './embeddings/model.js';
+import { ProviderEmbedder } from './embeddings/provider.js';
 import { closeGracefully } from './lib/shutdown.js';
 import { Authenticator } from './pipeline/auth.js';
 import { BudgetGuard } from './pipeline/budgets.js';
 import { ExactCache } from './pipeline/cache/exact.js';
+import { SemanticCache } from './pipeline/cache/semantic.js';
 import { registerPublicRoutes } from './pipeline/chat.js';
 import { RateLimiter } from './pipeline/rate-limits.js';
 import { UsageWriter } from './pipeline/usage.js';
@@ -32,9 +36,25 @@ const registry = new ProviderRegistry({
   logger,
   getSecret: (ref) => providerSecret(process.env, ref),
 });
+const localEmbedder =
+  config.EMBEDDINGS_MODE === 'local'
+    ? new LocalEmbedder({ workers: config.EMBED_WORKERS, modelDir: defaultModelDir(), logger })
+    : undefined;
+const semanticCache = new SemanticCache({
+  db: database.db,
+  embedder: localEmbedder ?? new ProviderEmbedder(registry, config.EMBEDDINGS_MODEL ?? ''),
+  logger,
+  threshold: config.SEMANTIC_THRESHOLD,
+  ttlSeconds: config.SEMANTIC_CACHE_TTL_S,
+  maxRowsPerNamespace: config.SEMANTIC_CACHE_MAX_ROWS,
+});
 const app = buildApp({
   logger,
-  readyChecks: { database: database.ping, redis: () => redis.ping() },
+  readyChecks: {
+    database: database.ping,
+    redis: () => redis.ping(),
+    ...(localEmbedder && { embeddings: () => localEmbedder.embed('ready') }),
+  },
 });
 const authenticator = new Authenticator(database.db, logger);
 const usage = new UsageWriter(database.db, logger);
@@ -46,11 +66,14 @@ registerPublicRoutes(app, {
   budgets: new BudgetGuard(redis, logger),
   piiSystemNote: config.PII_SYSTEM_NOTE,
   exactCache: new ExactCache(redis, logger, config.EXACT_CACHE_TTL_S),
+  semanticCache,
   cacheMaxTemperature: config.CACHE_MAX_TEMPERATURE,
   onFinished: (record) => usage.add(record),
 });
 app.addHook('onClose', async () => {
   authenticator.close();
+  semanticCache.close();
+  await localEmbedder?.close();
   await registry.close();
   await usage.close();
   redis.disconnect();
@@ -74,5 +97,6 @@ for (const signal of ['SIGINT', 'SIGTERM'] as const) {
 }
 
 void authenticator.start(redis);
-await registry.start();
+semanticCache.start();
+await Promise.all([registry.start(), localEmbedder?.start()]);
 await app.listen({ port: config.PORT, host: '0.0.0.0' });

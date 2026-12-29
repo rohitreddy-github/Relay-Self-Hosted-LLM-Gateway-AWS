@@ -49,10 +49,10 @@ export function openAiCompatible(options: HttpOptions & { apiKey?: string }): Pr
       yield* readEvents(body);
     },
 
-    async embed(input, model, { signal }) {
+    async embed(input, model, { signal, dimensions }) {
       const body = await postJson(
         { ...options, path: '/embeddings', headers, signal },
-        { model, input },
+        { model, input, dimensions },
       );
       const parsed = embeddingsSchema.safeParse(await readJson(body));
       if (!parsed.success || parsed.data.data.length !== input.length) {

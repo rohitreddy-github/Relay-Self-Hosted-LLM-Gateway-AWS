@@ -5,10 +5,13 @@ import RedisMock from 'ioredis-mock';
 import { pino } from 'pino';
 import { buildApp } from '../app.js';
 import type { Db } from '../db/client.js';
+import { semanticCache as semanticCacheTable } from '../db/schema.js';
 import { seed } from '../db/seed.js';
+import type { Embedder } from '../embeddings/local.js';
 import { Authenticator } from '../pipeline/auth.js';
 import { BudgetGuard } from '../pipeline/budgets.js';
 import { ExactCache } from '../pipeline/cache/exact.js';
+import { SemanticCache } from '../pipeline/cache/semantic.js';
 import { registerPublicRoutes } from '../pipeline/chat.js';
 import { RateLimiter } from '../pipeline/rate-limits.js';
 import type { RequestRecord } from '../pipeline/record.js';
@@ -35,6 +38,8 @@ export interface TestGateway {
 export interface TestServices {
   createDb?: () => Promise<{ db: Db; close: () => Promise<void> }>;
   createRedis?: () => Redis;
+  /** Without it, the semantic cache never finds anything. */
+  embedder?: Embedder;
 }
 
 /** A gateway on a real port with an in-process database and two mock providers. */
@@ -58,6 +63,14 @@ export async function startTestGateway(services: TestServices = {}): Promise<Tes
   await registry.start();
   const authenticator = new Authenticator(db, logger);
   await authenticator.start(redis);
+  const semanticCache = new SemanticCache({
+    db,
+    embedder: services.embedder ?? { embed: () => Promise.reject(new Error('no embedder')) },
+    logger,
+    threshold: 0.9,
+    ttlSeconds: 60,
+    maxRowsPerNamespace: 1000,
+  });
   const records: RequestRecord[] = [];
   const app = buildApp({ logger });
   registerPublicRoutes(app, {
@@ -67,6 +80,7 @@ export async function startTestGateway(services: TestServices = {}): Promise<Tes
     budgets: new BudgetGuard(redis, logger),
     piiSystemNote: true,
     exactCache: new ExactCache(redis, logger, 60),
+    semanticCache,
     cacheMaxTemperature: 0.3,
     onFinished: (record) => records.push(record),
   });
@@ -91,6 +105,7 @@ export async function startTestGateway(services: TestServices = {}): Promise<Tes
         await mock.inject({ method: 'POST', url: '/__reset' });
       const cached = await redis.keys('ec:*');
       if (cached.length > 0) await redis.del(cached);
+      await db.delete(semanticCacheTable);
       records.length = 0;
     },
     close: async () => {

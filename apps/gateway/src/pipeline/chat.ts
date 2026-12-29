@@ -9,6 +9,7 @@ import type { BudgetGuard, BudgetReservation } from './budgets.js';
 import { replay, type CachedAnswer } from './cache/answer.js';
 import type { ExactCache } from './cache/exact.js';
 import { toCacheRequest } from './cache/request.js';
+import type { SemanticCache } from './cache/semantic.js';
 import { execute, type AnswerSource } from './execute.js';
 import { maskMessages } from './pii/mask.js';
 import { AnswerRestorer, encodeForJson, restoreText } from './pii/restore.js';
@@ -34,6 +35,7 @@ export interface ChatDependencies {
   /** Tells the model to keep placeholders when personal data was masked. */
   piiSystemNote: boolean;
   exactCache: ExactCache;
+  semanticCache: SemanticCache;
   /** Requests above this temperature want varied answers, so they skip the caches. */
   cacheMaxTemperature: number;
   /** Receives one record for every authenticated request, after its response has ended. */
@@ -109,8 +111,18 @@ export function registerPublicRoutes(app: FastifyInstance, deps: ChatDependencie
       const cacheRequest = toCacheRequest(body, messages, route, auth, {
         maxTemperature: deps.cacheMaxTemperature,
       });
-      const cached = cacheRequest && (await deps.exactCache.find(cacheRequest));
-      if (cached) Object.assign(record, { cache: 'exact', savedMicro: cached.costMicro });
+      let cached = cacheRequest && (await deps.exactCache.find(cacheRequest));
+      if (cached) record.cache = 'exact';
+      const useSemantic = cacheRequest && auth.key.cacheMode === 'semantic';
+      if (useSemantic && !cached) {
+        const hit = await deps.semanticCache.find(cacheRequest, route.semanticThreshold);
+        if (hit) {
+          cached = hit.answer;
+          record.cache = 'semantic';
+          record.cacheSimilarity = hit.similarity;
+        }
+      }
+      if (cached) record.savedMicro = cached.costMicro;
       record.timings.cache = elapsed() - cacheStartedAt;
 
       record.status = 'error';
@@ -131,6 +143,9 @@ export function registerPublicRoutes(app: FastifyInstance, deps: ChatDependencie
         'x-relay-provider': source.provider ?? 'cache',
         'x-relay-upstream-model': source.upstreamModel,
         'x-relay-cache': record.cache ?? 'none',
+        ...(record.cacheSimilarity != null && {
+          'x-relay-cache-similarity': record.cacheSimilarity.toFixed(3),
+        }),
         'x-relay-attempts': String(source.attempts),
       };
       const meta: ResponseMeta = {
@@ -219,7 +234,7 @@ export function registerPublicRoutes(app: FastifyInstance, deps: ChatDependencie
       }
       record.status = 'ok';
       if (cacheRequest && !cached && text && (finish === 'stop' || finish === 'length')) {
-        void deps.exactCache.store(cacheRequest, {
+        const answer: CachedAnswer = {
           text,
           finish,
           maxTokens: cacheRequest.maxTokens,
@@ -227,7 +242,9 @@ export function registerPublicRoutes(app: FastifyInstance, deps: ChatDependencie
           completionTokens: usage.completion_tokens,
           costMicro: record.costMicro ?? 0,
           upstreamModel: source.upstreamModel,
-        });
+        };
+        void deps.exactCache.store(cacheRequest, answer);
+        if (useSemantic) void deps.semanticCache.store(cacheRequest, answer);
       }
       return await reply;
     } catch (error) {

@@ -12,14 +12,17 @@ COPY apps/mock-llm apps/mock-llm
 COPY apps/gateway apps/gateway
 RUN pnpm --filter "@relay/gateway..." run build \
   && pnpm --filter @relay/gateway deploy --prod --ignore-scripts /app
+# The model becomes part of the image, so a running container never downloads anything.
+RUN EMBED_MODEL_DIR=/models node /app/dist/embeddings/download.js
 
 FROM node:22-slim
-ENV NODE_ENV=production
+ENV NODE_ENV=production EMBED_MODEL_DIR=/models
 WORKDIR /app
 COPY --from=build /app/package.json ./
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/drizzle ./drizzle
 COPY --from=build /app/dist ./dist
+COPY --from=build /models /models
 USER node
 EXPOSE 8080
 HEALTHCHECK --interval=5s --timeout=3s --retries=10 \

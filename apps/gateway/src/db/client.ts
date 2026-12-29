@@ -16,6 +16,9 @@ export function connectDb(url: string, options: { maxConnections?: number } = {}
     max: options.maxConnections ?? 10,
     connect_timeout: 5,
     onnotice: () => {},
+    // Without this, a vector search that filters by team can miss entries, because pgvector
+    // applies the filter only after it has picked the nearest neighbours.
+    connection: { 'hnsw.iterative_scan': 'strict_order' },
   });
   const db = drizzle(client, dbOptions);
   return {

@@ -20,3 +20,9 @@ export const piiUnresolved = new Counter({
   help: 'Placeholders in answers that did not belong to the request',
   registers: [metricsRegistry],
 });
+
+export const semanticSkipped = new Counter({
+  name: 'relay_semantic_cache_skipped_total',
+  help: 'Semantic cache lookups that failed or took too long',
+  registers: [metricsRegistry],
+});
