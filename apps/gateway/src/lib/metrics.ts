@@ -26,3 +26,17 @@ export const semanticSkipped = new Counter({
   help: 'Semantic cache lookups that failed or took too long',
   registers: [metricsRegistry],
 });
+
+export const circuitChanges = new Counter({
+  name: 'relay_circuit_changes_total',
+  help: 'Changes of provider circuits, by new state',
+  labelNames: ['provider', 'state'],
+  registers: [metricsRegistry],
+});
+
+export const upstreamAttempts = new Counter({
+  name: 'relay_upstream_attempts_total',
+  help: 'Provider calls, by result',
+  labelNames: ['provider', 'result'],
+  registers: [metricsRegistry],
+});
