@@ -1,0 +1,601 @@
+{"meta": "synthetic, written for this evaluation", "pairs": 600}
+{"id": 1, "split": "dev", "kind": "paraphrase", "category": "general knowledge", "a": "What is the capital of France?", "b": "Which city is France's capital?"}
+{"id": 2, "split": "dev", "kind": "near-miss", "category": "general knowledge", "change": "entity", "a": "What is the capital of France?", "b": "What is the capital of Germany?"}
+{"id": 3, "split": "test", "kind": "paraphrase", "category": "general knowledge", "a": "Who wrote Hamlet?", "b": "Who is the author of Hamlet?"}
+{"id": 4, "split": "test", "kind": "near-miss", "category": "general knowledge", "change": "entity", "a": "Who wrote Hamlet?", "b": "Who wrote Macbeth?"}
+{"id": 5, "split": "dev", "kind": "paraphrase", "category": "general knowledge", "a": "How tall is Mount Everest?", "b": "What is the height of Mount Everest?"}
+{"id": 6, "split": "dev", "kind": "near-miss", "category": "general knowledge", "change": "entity", "a": "How tall is Mount Everest?", "b": "How tall is Mount Kilimanjaro?"}
+{"id": 7, "split": "test", "kind": "paraphrase", "category": "general knowledge", "a": "What currency does Japan use?", "b": "Which currency is used in Japan?"}
+{"id": 8, "split": "test", "kind": "near-miss", "category": "general knowledge", "change": "entity", "a": "What currency does Japan use?", "b": "What currency does China use?"}
+{"id": 9, "split": "dev", "kind": "paraphrase", "category": "general knowledge", "a": "What language do people speak in Brazil?", "b": "Which language is spoken in Brazil?"}
+{"id": 10, "split": "dev", "kind": "near-miss", "category": "general knowledge", "change": "entity", "a": "What language do people speak in Brazil?", "b": "What language do people speak in Mexico?"}
+{"id": 11, "split": "test", "kind": "paraphrase", "category": "general knowledge", "a": "How far is the Moon from the Earth?", "b": "What is the distance between the Earth and the Moon?"}
+{"id": 12, "split": "test", "kind": "near-miss", "category": "general knowledge", "change": "entity", "a": "How far is the Moon from the Earth?", "b": "How far is the Sun from the Earth?"}
+{"id": 13, "split": "dev", "kind": "paraphrase", "category": "general knowledge", "a": "Who won the FIFA World Cup in 2018?", "b": "Which team won the 2018 FIFA World Cup?"}
+{"id": 14, "split": "dev", "kind": "near-miss", "category": "general knowledge", "change": "date", "a": "Who won the FIFA World Cup in 2018?", "b": "Who won the FIFA World Cup in 2014?"}
+{"id": 15, "split": "test", "kind": "paraphrase", "category": "general knowledge", "a": "Where were the Summer Olympics held in 2012?", "b": "Which city hosted the 2012 Summer Olympics?"}
+{"id": 16, "split": "test", "kind": "near-miss", "category": "general knowledge", "change": "date", "a": "Where were the Summer Olympics held in 2012?", "b": "Where were the Summer Olympics held in 2016?"}
+{"id": 17, "split": "dev", "kind": "paraphrase", "category": "general knowledge", "a": "When did World War II end?", "b": "In which year did World War II end?"}
+{"id": 18, "split": "dev", "kind": "near-miss", "category": "general knowledge", "change": "entity", "a": "When did World War II end?", "b": "When did World War I end?"}
+{"id": 19, "split": "test", "kind": "paraphrase", "category": "general knowledge", "a": "When did World War II end?", "b": "What year was the end of World War II?"}
+{"id": 20, "split": "test", "kind": "near-miss", "category": "general knowledge", "change": "antonym", "a": "When did World War II end?", "b": "When did World War II start?"}
+{"id": 21, "split": "dev", "kind": "paraphrase", "category": "general knowledge", "a": "Who painted the Mona Lisa?", "b": "Which artist painted the Mona Lisa?"}
+{"id": 22, "split": "dev", "kind": "near-miss", "category": "general knowledge", "change": "entity", "a": "Who painted the Mona Lisa?", "b": "Who painted the Starry Night?"}
+{"id": 23, "split": "test", "kind": "paraphrase", "category": "general knowledge", "a": "What is the largest planet in the solar system?", "b": "Which planet is the biggest in our solar system?"}
+{"id": 24, "split": "test", "kind": "near-miss", "category": "general knowledge", "change": "entity", "a": "What is the largest planet in the solar system?", "b": "What is the smallest planet in the solar system?"}
+{"id": 25, "split": "dev", "kind": "paraphrase", "category": "general knowledge", "a": "What is the longest river in Africa?", "b": "Which river in Africa is the longest?"}
+{"id": 26, "split": "dev", "kind": "near-miss", "category": "general knowledge", "change": "entity", "a": "What is the longest river in Africa?", "b": "What is the longest river in Asia?"}
+{"id": 27, "split": "test", "kind": "paraphrase", "category": "general knowledge", "a": "How many moons does Mars have?", "b": "What is the number of moons of Mars?"}
+{"id": 28, "split": "test", "kind": "near-miss", "category": "general knowledge", "change": "entity", "a": "How many moons does Mars have?", "b": "How many moons does Jupiter have?"}
+{"id": 29, "split": "dev", "kind": "paraphrase", "category": "general knowledge", "a": "How do vaccines work?", "b": "Can you explain how vaccines work?"}
+{"id": 30, "split": "dev", "kind": "near-miss", "category": "general knowledge", "change": "word", "a": "How do vaccines work?", "b": "How do antibiotics work?"}
+{"id": 31, "split": "test", "kind": "paraphrase", "category": "general knowledge", "a": "Why is the sky blue?", "b": "What makes the sky look blue?"}
+{"id": 32, "split": "test", "kind": "near-miss", "category": "general knowledge", "change": "word", "a": "Why is the sky blue?", "b": "Why is the sea salty?"}
+{"id": 33, "split": "dev", "kind": "paraphrase", "category": "general knowledge", "a": "What causes earthquakes?", "b": "Why do earthquakes happen?"}
+{"id": 34, "split": "dev", "kind": "near-miss", "category": "general knowledge", "change": "word", "a": "What causes earthquakes?", "b": "What causes hurricanes?"}
+{"id": 35, "split": "test", "kind": "paraphrase", "category": "general knowledge", "a": "What is photosynthesis?", "b": "Can you explain photosynthesis?"}
+{"id": 36, "split": "test", "kind": "near-miss", "category": "general knowledge", "change": "word", "a": "What is photosynthesis?", "b": "What is cellular respiration?"}
+{"id": 37, "split": "dev", "kind": "paraphrase", "category": "general knowledge", "a": "Who invented the telephone?", "b": "Who was the inventor of the telephone?"}
+{"id": 38, "split": "dev", "kind": "near-miss", "category": "general knowledge", "change": "entity", "a": "Who invented the telephone?", "b": "Who invented the light bulb?"}
+{"id": 39, "split": "test", "kind": "paraphrase", "category": "general knowledge", "a": "What is the population of Canada?", "b": "How many people live in Canada?"}
+{"id": 40, "split": "test", "kind": "near-miss", "category": "general knowledge", "change": "entity", "a": "What is the population of Canada?", "b": "What is the population of Australia?"}
+{"id": 41, "split": "dev", "kind": "paraphrase", "category": "general knowledge", "a": "What is the boiling point of water in Celsius?", "b": "At what temperature in Celsius does water boil?"}
+{"id": 42, "split": "dev", "kind": "near-miss", "category": "general knowledge", "change": "unit", "a": "What is the boiling point of water in Celsius?", "b": "What is the boiling point of water in Fahrenheit?"}
+{"id": 43, "split": "test", "kind": "paraphrase", "category": "general knowledge", "a": "What is the boiling point of water?", "b": "At what temperature does water boil?"}
+{"id": 44, "split": "test", "kind": "near-miss", "category": "general knowledge", "change": "antonym", "a": "What is the boiling point of water?", "b": "What is the freezing point of water?"}
+{"id": 45, "split": "dev", "kind": "paraphrase", "category": "general knowledge", "a": "Which mammals lay eggs?", "b": "What mammals are able to lay eggs?"}
+{"id": 46, "split": "dev", "kind": "near-miss", "category": "general knowledge", "change": "negation", "a": "Which mammals lay eggs?", "b": "Which mammals do not lay eggs?"}
+{"id": 47, "split": "test", "kind": "paraphrase", "category": "general knowledge", "a": "Which countries are in the European Union?", "b": "What countries belong to the European Union?"}
+{"id": 48, "split": "test", "kind": "near-miss", "category": "general knowledge", "change": "negation", "a": "Which countries are in the European Union?", "b": "Which European countries are not in the European Union?"}
+{"id": 49, "split": "dev", "kind": "paraphrase", "category": "general knowledge", "a": "What are the health benefits of green tea?", "b": "How is green tea good for your health?"}
+{"id": 50, "split": "dev", "kind": "near-miss", "category": "general knowledge", "change": "word", "a": "What are the health benefits of green tea?", "b": "What are the health risks of green tea?"}
+{"id": 51, "split": "test", "kind": "paraphrase", "category": "general knowledge", "a": "What are the first 10 elements of the periodic table?", "b": "List the first ten elements in the periodic table"}
+{"id": 52, "split": "test", "kind": "near-miss", "category": "general knowledge", "change": "number", "a": "What are the first 10 elements of the periodic table?", "b": "What are the first 20 elements of the periodic table?"}
+{"id": 53, "split": "dev", "kind": "paraphrase", "category": "general knowledge", "a": "What is the plot of The Matrix?", "b": "Can you summarise the story of The Matrix?"}
+{"id": 54, "split": "dev", "kind": "near-miss", "category": "general knowledge", "change": "entity", "a": "What is the plot of The Matrix?", "b": "What is the plot of Inception?"}
+{"id": 55, "split": "test", "kind": "paraphrase", "category": "general knowledge", "a": "Who is the CEO of Microsoft?", "b": "Who runs Microsoft as CEO?"}
+{"id": 56, "split": "test", "kind": "near-miss", "category": "general knowledge", "change": "entity", "a": "Who is the CEO of Microsoft?", "b": "Who is the CEO of Apple?"}
+{"id": 57, "split": "dev", "kind": "paraphrase", "category": "general knowledge", "a": "What time zone is New York in?", "b": "Which time zone does New York use?"}
+{"id": 58, "split": "dev", "kind": "near-miss", "category": "general knowledge", "change": "entity", "a": "What time zone is New York in?", "b": "What time zone is London in?"}
+{"id": 59, "split": "test", "kind": "paraphrase", "category": "general knowledge", "a": "How long should I boil an egg?", "b": "What is the right time to boil an egg?"}
+{"id": 60, "split": "test", "kind": "near-miss", "category": "general knowledge", "change": "word", "a": "How long should I boil an egg?", "b": "How long should I fry an egg?"}
+{"id": 61, "split": "dev", "kind": "paraphrase", "category": "general knowledge", "a": "How do I remove a coffee stain from a shirt?", "b": "What is the best way to get coffee stains out of a shirt?"}
+{"id": 62, "split": "dev", "kind": "near-miss", "category": "general knowledge", "change": "word", "a": "How do I remove a coffee stain from a shirt?", "b": "How do I remove an ink stain from a shirt?"}
+{"id": 63, "split": "test", "kind": "paraphrase", "category": "general knowledge", "a": "How many calories should a 30 year old man eat per day?", "b": "What is the daily calorie need of a 30-year-old man?"}
+{"id": 64, "split": "test", "kind": "near-miss", "category": "general knowledge", "change": "number", "a": "How many calories should a 30 year old man eat per day?", "b": "How many calories should a 60 year old man eat per day?"}
+{"id": 65, "split": "dev", "kind": "paraphrase", "category": "general knowledge", "a": "What is the tallest building in the world?", "b": "Which building is the tallest in the world?"}
+{"id": 66, "split": "dev", "kind": "near-miss", "category": "general knowledge", "change": "entity", "a": "What is the tallest building in the world?", "b": "What is the oldest building in the world?"}
+{"id": 67, "split": "test", "kind": "paraphrase", "category": "general knowledge", "a": "What does a cardiologist do?", "b": "What is the job of a cardiologist?"}
+{"id": 68, "split": "test", "kind": "near-miss", "category": "general knowledge", "change": "word", "a": "What does a cardiologist do?", "b": "What does a neurologist do?"}
+{"id": 69, "split": "dev", "kind": "paraphrase", "category": "general knowledge", "a": "What is the difference between a virus and a bacterium?", "b": "How do viruses and bacteria differ?"}
+{"id": 70, "split": "dev", "kind": "near-miss", "category": "general knowledge", "change": "word", "a": "What is the difference between a virus and a bacterium?", "b": "What is the difference between a virus and a fungus?"}
+{"id": 71, "split": "test", "kind": "paraphrase", "category": "general knowledge", "a": "What is Stephen Hawking famous for?", "b": "Why is Stephen Hawking famous?"}
+{"id": 72, "split": "test", "kind": "near-miss", "category": "general knowledge", "change": "entity", "a": "What is Stephen Hawking famous for?", "b": "What is Albert Einstein famous for?"}
+{"id": 73, "split": "dev", "kind": "paraphrase", "category": "general knowledge", "a": "Is Pluto a planet?", "b": "Does Pluto count as a planet?"}
+{"id": 74, "split": "dev", "kind": "near-miss", "category": "general knowledge", "change": "entity", "a": "Is Pluto a planet?", "b": "Is Neptune a planet?"}
+{"id": 75, "split": "test", "kind": "paraphrase", "category": "general knowledge", "a": "How do airplanes fly?", "b": "What makes an airplane fly?"}
+{"id": 76, "split": "test", "kind": "near-miss", "category": "general knowledge", "change": "word", "a": "How do airplanes fly?", "b": "How do helicopters fly?"}
+{"id": 77, "split": "dev", "kind": "paraphrase", "category": "general knowledge", "a": "What foods are high in protein?", "b": "Which foods contain a lot of protein?"}
+{"id": 78, "split": "dev", "kind": "near-miss", "category": "general knowledge", "change": "negation", "a": "What foods are high in protein?", "b": "What foods are high in protein without meat?"}
+{"id": 79, "split": "test", "kind": "paraphrase", "category": "general knowledge", "a": "What are the advantages of nuclear energy?", "b": "What are the benefits of nuclear energy?"}
+{"id": 80, "split": "test", "kind": "near-miss", "category": "general knowledge", "change": "antonym", "a": "What are the advantages of nuclear energy?", "b": "What are the disadvantages of nuclear energy?"}
+{"id": 81, "split": "dev", "kind": "paraphrase", "category": "general knowledge", "a": "What is inflation in economics?", "b": "Explain what inflation means in economics"}
+{"id": 82, "split": "dev", "kind": "near-miss", "category": "general knowledge", "change": "word", "a": "What is inflation in economics?", "b": "What is deflation in economics?"}
+{"id": 83, "split": "test", "kind": "paraphrase", "category": "general knowledge", "a": "What is the national animal of Scotland?", "b": "Which animal is Scotland's national animal?"}
+{"id": 84, "split": "test", "kind": "near-miss", "category": "general knowledge", "change": "entity", "a": "What is the national animal of Scotland?", "b": "What is the national animal of Wales?"}
+{"id": 85, "split": "dev", "kind": "paraphrase", "category": "coding", "a": "How do I reverse a list in Python?", "b": "What is the way to reverse a list in Python?"}
+{"id": 86, "split": "dev", "kind": "near-miss", "category": "coding", "change": "language", "a": "How do I reverse a list in Python?", "b": "How do I reverse a list in Java?"}
+{"id": 87, "split": "test", "kind": "paraphrase", "category": "coding", "a": "How do I read a file line by line in Python?", "b": "Read a file line by line using Python"}
+{"id": 88, "split": "test", "kind": "near-miss", "category": "coding", "change": "language", "a": "How do I read a file line by line in Python?", "b": "How do I read a file line by line in Go?"}
+{"id": 89, "split": "dev", "kind": "paraphrase", "category": "coding", "a": "How do I sort an array of objects in JavaScript?", "b": "Sort an array of objects with JavaScript"}
+{"id": 90, "split": "dev", "kind": "near-miss", "category": "coding", "change": "language", "a": "How do I sort an array of objects in JavaScript?", "b": "How do I sort an array of objects in PHP?"}
+{"id": 91, "split": "test", "kind": "paraphrase", "category": "coding", "a": "How do I read a text file in C++?", "b": "What is the way to read a text file in C++?"}
+{"id": 92, "split": "test", "kind": "near-miss", "category": "coding", "change": "language", "a": "How do I read a text file in C++?", "b": "How do I read a text file in C#?"}
+{"id": 93, "split": "dev", "kind": "paraphrase", "category": "coding", "a": "How do I create a class in Ruby?", "b": "What is the syntax for creating a class in Ruby?"}
+{"id": 94, "split": "dev", "kind": "near-miss", "category": "coding", "change": "language", "a": "How do I create a class in Ruby?", "b": "How do I create a class in Kotlin?"}
+{"id": 95, "split": "test", "kind": "paraphrase", "category": "coding", "a": "How do I undo the last commit in git?", "b": "How can I revert my last git commit?"}
+{"id": 96, "split": "test", "kind": "near-miss", "category": "coding", "change": "word", "a": "How do I undo the last commit in git?", "b": "How do I undo the last merge in git?"}
+{"id": 97, "split": "dev", "kind": "paraphrase", "category": "coding", "a": "How do I delete a branch in git?", "b": "What is the git command to delete a branch?"}
+{"id": 98, "split": "dev", "kind": "near-miss", "category": "coding", "change": "word", "a": "How do I delete a branch in git?", "b": "How do I rename a branch in git?"}
+{"id": 99, "split": "test", "kind": "paraphrase", "category": "coding", "a": "How do I delete a local branch in git?", "b": "What command deletes a local git branch?"}
+{"id": 100, "split": "test", "kind": "near-miss", "category": "coding", "change": "word", "a": "How do I delete a local branch in git?", "b": "How do I delete a remote branch in git?"}
+{"id": 101, "split": "dev", "kind": "paraphrase", "category": "coding", "a": "How do I add a column to a table in SQL?", "b": "What is the SQL command to add a column to a table?"}
+{"id": 102, "split": "dev", "kind": "near-miss", "category": "coding", "change": "word", "a": "How do I add a column to a table in SQL?", "b": "How do I drop a column from a table in SQL?"}
+{"id": 103, "split": "test", "kind": "paraphrase", "category": "coding", "a": "What does a left join do in SQL?", "b": "Explain the left join in SQL"}
+{"id": 104, "split": "test", "kind": "near-miss", "category": "coding", "change": "word", "a": "What does a left join do in SQL?", "b": "What does a right join do in SQL?"}
+{"id": 105, "split": "dev", "kind": "paraphrase", "category": "coding", "a": "What does useEffect do in React?", "b": "Explain the useEffect hook in React"}
+{"id": 106, "split": "dev", "kind": "near-miss", "category": "coding", "change": "identifier", "a": "What does useEffect do in React?", "b": "What does useState do in React?"}
+{"id": 107, "split": "test", "kind": "paraphrase", "category": "coding", "a": "What does parseInt do in JavaScript?", "b": "How does the JavaScript function parseInt work?"}
+{"id": 108, "split": "test", "kind": "near-miss", "category": "coding", "change": "identifier", "a": "What does parseInt do in JavaScript?", "b": "What does parseFloat do in JavaScript?"}
+{"id": 109, "split": "dev", "kind": "paraphrase", "category": "coding", "a": "What is the file package.json for?", "b": "What is the purpose of package.json?"}
+{"id": 110, "split": "dev", "kind": "near-miss", "category": "coding", "change": "identifier", "a": "What is the file package.json for?", "b": "What is the file tsconfig.json for?"}
+{"id": 111, "split": "test", "kind": "paraphrase", "category": "coding", "a": "How do I use map() on an array?", "b": "How does map() work on arrays?"}
+{"id": 112, "split": "test", "kind": "near-miss", "category": "coding", "change": "identifier", "a": "How do I use map() on an array?", "b": "How do I use filter() on an array?"}
+{"id": 113, "split": "dev", "kind": "paraphrase", "category": "coding", "a": "What is new in Python 3.12?", "b": "Which features were added in Python 3.12?"}
+{"id": 114, "split": "dev", "kind": "near-miss", "category": "coding", "change": "number", "a": "What is new in Python 3.12?", "b": "What is new in Python 3.10?"}
+{"id": 115, "split": "test", "kind": "paraphrase", "category": "coding", "a": "How do I install Node.js 20?", "b": "What are the steps to install Node.js 20?"}
+{"id": 116, "split": "test", "kind": "near-miss", "category": "coding", "change": "number", "a": "How do I install Node.js 20?", "b": "How do I install Node.js 18?"}
+{"id": 117, "split": "dev", "kind": "paraphrase", "category": "coding", "a": "What does HTTP status code 404 mean?", "b": "What is the meaning of a 404 HTTP status code?"}
+{"id": 118, "split": "dev", "kind": "near-miss", "category": "coding", "change": "number", "a": "What does HTTP status code 404 mean?", "b": "What does HTTP status code 403 mean?"}
+{"id": 119, "split": "test", "kind": "paraphrase", "category": "coding", "a": "What does error 500 mean on a web server?", "b": "What is a 500 error on a web server?"}
+{"id": 120, "split": "test", "kind": "near-miss", "category": "coding", "change": "number", "a": "What does error 500 mean on a web server?", "b": "What does error 502 mean on a web server?"}
+{"id": 121, "split": "dev", "kind": "paraphrase", "category": "coding", "a": "How do I sort a list in Python with a lambda?", "b": "Sort a Python list with a lambda"}
+{"id": 122, "split": "dev", "kind": "near-miss", "category": "coding", "change": "negation", "a": "How do I sort a list in Python with a lambda?", "b": "How do I sort a list in Python without a lambda?"}
+{"id": 123, "split": "test", "kind": "paraphrase", "category": "coding", "a": "How do I check if a string is empty in Python?", "b": "What is the way to test whether a string is empty in Python?"}
+{"id": 124, "split": "test", "kind": "near-miss", "category": "coding", "change": "negation", "a": "How do I check if a string is empty in Python?", "b": "How do I check if a string is not empty in Python?"}
+{"id": 125, "split": "dev", "kind": "paraphrase", "category": "coding", "a": "What is the difference between a process and a thread?", "b": "How do processes and threads differ?"}
+{"id": 126, "split": "dev", "kind": "near-miss", "category": "coding", "change": "word", "a": "What is the difference between a process and a thread?", "b": "What is the difference between a process and a program?"}
+{"id": 127, "split": "test", "kind": "paraphrase", "category": "coding", "a": "What is a binary search tree?", "b": "Can you explain binary search trees?"}
+{"id": 128, "split": "test", "kind": "near-miss", "category": "coding", "change": "word", "a": "What is a binary search tree?", "b": "What is a red-black tree?"}
+{"id": 129, "split": "dev", "kind": "paraphrase", "category": "coding", "a": "What is the time complexity of merge sort?", "b": "How fast is merge sort in big O notation?"}
+{"id": 130, "split": "dev", "kind": "near-miss", "category": "coding", "change": "word", "a": "What is the time complexity of merge sort?", "b": "What is the time complexity of bubble sort?"}
+{"id": 131, "split": "test", "kind": "paraphrase", "category": "coding", "a": "What is the time complexity of binary search?", "b": "What is the big O of binary search?"}
+{"id": 132, "split": "test", "kind": "near-miss", "category": "coding", "change": "word", "a": "What is the time complexity of binary search?", "b": "What is the space complexity of binary search?"}
+{"id": 133, "split": "dev", "kind": "paraphrase", "category": "coding", "a": "How do I center a div horizontally in CSS?", "b": "What is the CSS to center a div horizontally?"}
+{"id": 134, "split": "dev", "kind": "near-miss", "category": "coding", "change": "word", "a": "How do I center a div horizontally in CSS?", "b": "How do I center a div vertically in CSS?"}
+{"id": 135, "split": "test", "kind": "paraphrase", "category": "coding", "a": "How do I deploy a container to AWS?", "b": "What is the way to deploy a container on AWS?"}
+{"id": 136, "split": "test", "kind": "near-miss", "category": "coding", "change": "entity", "a": "How do I deploy a container to AWS?", "b": "How do I deploy a container to Azure?"}
+{"id": 137, "split": "dev", "kind": "paraphrase", "category": "coding", "a": "How do I create an index in PostgreSQL?", "b": "Create an index in PostgreSQL"}
+{"id": 138, "split": "dev", "kind": "near-miss", "category": "coding", "change": "entity", "a": "How do I create an index in PostgreSQL?", "b": "How do I create an index in MongoDB?"}
+{"id": 139, "split": "test", "kind": "paraphrase", "category": "coding", "a": "How do I install Docker on Ubuntu?", "b": "What are the steps to install Docker on Ubuntu?"}
+{"id": 140, "split": "test", "kind": "near-miss", "category": "coding", "change": "entity", "a": "How do I install Docker on Ubuntu?", "b": "How do I install Docker on Windows?"}
+{"id": 141, "split": "dev", "kind": "paraphrase", "category": "coding", "a": "How do I convert a string to an integer in Python?", "b": "Turn a string into an integer in Python"}
+{"id": 142, "split": "dev", "kind": "near-miss", "category": "coding", "change": "word", "a": "How do I convert a string to an integer in Python?", "b": "How do I convert an integer to a string in Python?"}
+{"id": 143, "split": "test", "kind": "paraphrase", "category": "coding", "a": "How do I encode a string as base64 in Python?", "b": "What is the way to base64 encode a string in Python?"}
+{"id": 144, "split": "test", "kind": "near-miss", "category": "coding", "change": "word", "a": "How do I encode a string as base64 in Python?", "b": "How do I decode a string from base64 in Python?"}
+{"id": 145, "split": "dev", "kind": "paraphrase", "category": "coding", "a": "How do I start a background process in Linux?", "b": "Run a process in the background on Linux"}
+{"id": 146, "split": "dev", "kind": "near-miss", "category": "coding", "change": "word", "a": "How do I start a background process in Linux?", "b": "How do I stop a background process in Linux?"}
+{"id": 147, "split": "test", "kind": "paraphrase", "category": "coding", "a": "How do I list all files in a directory in Linux?", "b": "Which Linux command shows all files in a directory?"}
+{"id": 148, "split": "test", "kind": "near-miss", "category": "coding", "change": "word", "a": "How do I list all files in a directory in Linux?", "b": "How do I delete all files in a directory in Linux?"}
+{"id": 149, "split": "dev", "kind": "paraphrase", "category": "coding", "a": "What is the difference between TCP and UDP?", "b": "How do TCP and UDP differ?"}
+{"id": 150, "split": "dev", "kind": "near-miss", "category": "coding", "change": "word", "a": "What is the difference between TCP and UDP?", "b": "What is the difference between TCP and IP?"}
+{"id": 151, "split": "test", "kind": "paraphrase", "category": "coding", "a": "How do I write a unit test in Java with JUnit?", "b": "Write a Java unit test using JUnit"}
+{"id": 152, "split": "test", "kind": "near-miss", "category": "coding", "change": "word", "a": "How do I write a unit test in Java with JUnit?", "b": "How do I write a unit test in Java with TestNG?"}
+{"id": 153, "split": "dev", "kind": "paraphrase", "category": "coding", "a": "What is dependency injection?", "b": "Can you explain dependency injection?"}
+{"id": 154, "split": "dev", "kind": "near-miss", "category": "coding", "change": "word", "a": "What is dependency injection?", "b": "What is dependency inversion?"}
+{"id": 155, "split": "test", "kind": "paraphrase", "category": "coding", "a": "How do I enable CORS in Express?", "b": "What is the way to allow CORS in an Express app?"}
+{"id": 156, "split": "test", "kind": "near-miss", "category": "coding", "change": "word", "a": "How do I enable CORS in Express?", "b": "How do I disable CORS in Express?"}
+{"id": 157, "split": "dev", "kind": "paraphrase", "category": "coding", "a": "How do I make an HTTP GET request in Python?", "b": "Send a GET request over HTTP with Python"}
+{"id": 158, "split": "dev", "kind": "near-miss", "category": "coding", "change": "word", "a": "How do I make an HTTP GET request in Python?", "b": "How do I make an HTTP POST request in Python?"}
+{"id": 159, "split": "test", "kind": "paraphrase", "category": "coding", "a": "What is the difference between var and let in JavaScript?", "b": "How do var and let differ in JavaScript?"}
+{"id": 160, "split": "test", "kind": "near-miss", "category": "coding", "change": "word", "a": "What is the difference between var and let in JavaScript?", "b": "What is the difference between const and let in JavaScript?"}
+{"id": 161, "split": "dev", "kind": "paraphrase", "category": "coding", "a": "What is an abstract class in Java?", "b": "Explain abstract classes in Java"}
+{"id": 162, "split": "dev", "kind": "near-miss", "category": "coding", "change": "word", "a": "What is an abstract class in Java?", "b": "What is an interface in Java?"}
+{"id": 163, "split": "test", "kind": "paraphrase", "category": "coding", "a": "How do I find the maximum value in a Python list?", "b": "Get the largest value of a list in Python"}
+{"id": 164, "split": "test", "kind": "near-miss", "category": "coding", "change": "word", "a": "How do I find the maximum value in a Python list?", "b": "How do I find the minimum value in a Python list?"}
+{"id": 165, "split": "dev", "kind": "paraphrase", "category": "coding", "a": "How do I remove duplicates from a list in Python?", "b": "What is the way to delete duplicates in a Python list?"}
+{"id": 166, "split": "dev", "kind": "near-miss", "category": "coding", "change": "word", "a": "How do I remove duplicates from a list in Python?", "b": "How do I find duplicates in a list in Python?"}
+{"id": 167, "split": "test", "kind": "paraphrase", "category": "coding", "a": "How do I append to a file in Bash?", "b": "Add text to the end of a file with Bash"}
+{"id": 168, "split": "test", "kind": "near-miss", "category": "coding", "change": "word", "a": "How do I append to a file in Bash?", "b": "How do I overwrite a file in Bash?"}
+{"id": 169, "split": "dev", "kind": "paraphrase", "category": "coding", "a": "What is a foreign key in a database?", "b": "Explain foreign keys in databases"}
+{"id": 170, "split": "dev", "kind": "near-miss", "category": "coding", "change": "word", "a": "What is a foreign key in a database?", "b": "What is a primary key in a database?"}
+{"id": 171, "split": "test", "kind": "paraphrase", "category": "coding", "a": "What does the flag --force do in npm?", "b": "What is the npm flag --force for?"}
+{"id": 172, "split": "test", "kind": "near-miss", "category": "coding", "change": "identifier", "a": "What does the flag --force do in npm?", "b": "What does the flag --legacy-peer-deps do in npm?"}
+{"id": 173, "split": "dev", "kind": "paraphrase", "category": "coding", "a": "How do I squash commits in git?", "b": "What is the way to combine several git commits into one?"}
+{"id": 174, "split": "dev", "kind": "near-miss", "category": "coding", "change": "word", "a": "How do I squash commits in git?", "b": "How do I split commits in git?"}
+{"id": 175, "split": "test", "kind": "paraphrase", "category": "math", "a": "What is 15% of 200?", "b": "How much is 15 percent of 200?"}
+{"id": 176, "split": "test", "kind": "near-miss", "category": "math", "change": "number", "a": "What is 15% of 200?", "b": "What is 25% of 200?"}
+{"id": 177, "split": "dev", "kind": "paraphrase", "category": "math", "a": "What is 12 times 8?", "b": "How much is 12 multiplied by 8?"}
+{"id": 178, "split": "dev", "kind": "near-miss", "category": "math", "change": "number", "a": "What is 12 times 8?", "b": "What is 12 times 9?"}
+{"id": 179, "split": "test", "kind": "paraphrase", "category": "math", "a": "What is the square root of 144?", "b": "What number is the square root of 144?"}
+{"id": 180, "split": "test", "kind": "near-miss", "category": "math", "change": "number", "a": "What is the square root of 144?", "b": "What is the square root of 169?"}
+{"id": 181, "split": "dev", "kind": "paraphrase", "category": "math", "a": "Solve x + 5 = 12", "b": "What is x if x + 5 = 12?"}
+{"id": 182, "split": "dev", "kind": "near-miss", "category": "math", "change": "number", "a": "Solve x + 5 = 12", "b": "Solve x + 5 = 15"}
+{"id": 183, "split": "test", "kind": "paraphrase", "category": "math", "a": "What is 2 to the power of 10?", "b": "How much is 2 to the 10th power?"}
+{"id": 184, "split": "test", "kind": "near-miss", "category": "math", "change": "number", "a": "What is 2 to the power of 10?", "b": "What is 2 to the power of 12?"}
+{"id": 185, "split": "dev", "kind": "paraphrase", "category": "math", "a": "What is 7 factorial?", "b": "How much is the factorial of 7?"}
+{"id": 186, "split": "dev", "kind": "near-miss", "category": "math", "change": "number", "a": "What is 7 factorial?", "b": "What is 9 factorial?"}
+{"id": 187, "split": "test", "kind": "paraphrase", "category": "math", "a": "How many degrees are in a triangle with angles of 40 and 60?", "b": "A triangle has angles of 40 and 60 degrees, what is the third angle?"}
+{"id": 188, "split": "test", "kind": "near-miss", "category": "math", "change": "number", "a": "How many degrees are in a triangle with angles of 40 and 60?", "b": "A triangle has angles of 40 and 70 degrees, what is the third angle?"}
+{"id": 189, "split": "dev", "kind": "paraphrase", "category": "math", "a": "What is the area of a circle?", "b": "How do I calculate the area of a circle?"}
+{"id": 190, "split": "dev", "kind": "near-miss", "category": "math", "change": "word", "a": "What is the area of a circle?", "b": "What is the circumference of a circle?"}
+{"id": 191, "split": "test", "kind": "paraphrase", "category": "math", "a": "What is the formula for the volume of a sphere?", "b": "How do you calculate the volume of a sphere?"}
+{"id": 192, "split": "test", "kind": "near-miss", "category": "math", "change": "word", "a": "What is the formula for the volume of a sphere?", "b": "What is the formula for the volume of a cone?"}
+{"id": 193, "split": "dev", "kind": "paraphrase", "category": "math", "a": "What is the derivative of sin x?", "b": "How do I differentiate sin x?"}
+{"id": 194, "split": "dev", "kind": "near-miss", "category": "math", "change": "word", "a": "What is the derivative of sin x?", "b": "What is the derivative of cos x?"}
+{"id": 195, "split": "test", "kind": "paraphrase", "category": "math", "a": "What is the derivative of x squared?", "b": "Differentiate x squared"}
+{"id": 196, "split": "test", "kind": "near-miss", "category": "math", "change": "antonym", "a": "What is the derivative of x squared?", "b": "What is the integral of x squared?"}
+{"id": 197, "split": "dev", "kind": "paraphrase", "category": "math", "a": "How many metres are in a mile?", "b": "How long is a mile in metres?"}
+{"id": 198, "split": "dev", "kind": "near-miss", "category": "math", "change": "unit", "a": "How many metres are in a mile?", "b": "How many feet are in a mile?"}
+{"id": 199, "split": "test", "kind": "paraphrase", "category": "math", "a": "Convert 10 kilometres to miles", "b": "How many miles are 10 kilometres?"}
+{"id": 200, "split": "test", "kind": "near-miss", "category": "math", "change": "unit", "a": "Convert 10 kilometres to miles", "b": "Convert 10 miles to kilometres"}
+{"id": 201, "split": "dev", "kind": "paraphrase", "category": "math", "a": "Convert 70 kilograms to pounds", "b": "How many pounds are 70 kilograms?"}
+{"id": 202, "split": "dev", "kind": "near-miss", "category": "math", "change": "unit", "a": "Convert 70 kilograms to pounds", "b": "Convert 70 pounds to kilograms"}
+{"id": 203, "split": "test", "kind": "paraphrase", "category": "math", "a": "How many ounces are in a kilogram?", "b": "What is a kilogram in ounces?"}
+{"id": 204, "split": "test", "kind": "near-miss", "category": "math", "change": "unit", "a": "How many ounces are in a kilogram?", "b": "How many ounces are in a pound?"}
+{"id": 205, "split": "dev", "kind": "paraphrase", "category": "math", "a": "Convert 100 Fahrenheit to Celsius", "b": "What is 100 degrees Fahrenheit in Celsius?"}
+{"id": 206, "split": "dev", "kind": "near-miss", "category": "math", "change": "number", "a": "Convert 100 Fahrenheit to Celsius", "b": "Convert 80 Fahrenheit to Celsius"}
+{"id": 207, "split": "test", "kind": "paraphrase", "category": "math", "a": "What is the sum of the numbers from 1 to 100?", "b": "Add up all numbers from 1 to 100"}
+{"id": 208, "split": "test", "kind": "near-miss", "category": "math", "change": "number", "a": "What is the sum of the numbers from 1 to 100?", "b": "What is the sum of the numbers from 1 to 50?"}
+{"id": 209, "split": "dev", "kind": "paraphrase", "category": "math", "a": "What is a prime number?", "b": "Can you explain what prime numbers are?"}
+{"id": 210, "split": "dev", "kind": "near-miss", "category": "math", "change": "word", "a": "What is a prime number?", "b": "What is a perfect number?"}
+{"id": 211, "split": "test", "kind": "paraphrase", "category": "math", "a": "What is the median of a data set?", "b": "How is the median of a data set defined?"}
+{"id": 212, "split": "test", "kind": "near-miss", "category": "math", "change": "word", "a": "What is the median of a data set?", "b": "What is the mean of a data set?"}
+{"id": 213, "split": "dev", "kind": "paraphrase", "category": "math", "a": "What is the difference between mean and median?", "b": "How do the mean and the median differ?"}
+{"id": 214, "split": "dev", "kind": "near-miss", "category": "math", "change": "word", "a": "What is the difference between mean and median?", "b": "What is the difference between mean and mode?"}
+{"id": 215, "split": "test", "kind": "paraphrase", "category": "math", "a": "What is standard deviation?", "b": "Explain the standard deviation"}
+{"id": 216, "split": "test", "kind": "near-miss", "category": "math", "change": "word", "a": "What is standard deviation?", "b": "What is standard error?"}
+{"id": 217, "split": "dev", "kind": "paraphrase", "category": "math", "a": "What is the probability of rolling two sixes with 2 dice?", "b": "How likely is it to roll two sixes with 2 dice?"}
+{"id": 218, "split": "dev", "kind": "near-miss", "category": "math", "change": "number", "a": "What is the probability of rolling two sixes with 2 dice?", "b": "What is the probability of rolling two sixes with 3 dice?"}
+{"id": 219, "split": "test", "kind": "paraphrase", "category": "math", "a": "What is the greatest common divisor of 12 and 18?", "b": "Find the greatest common divisor of 12 and 18"}
+{"id": 220, "split": "test", "kind": "near-miss", "category": "math", "change": "word", "a": "What is the greatest common divisor of 12 and 18?", "b": "What is the least common multiple of 12 and 18?"}
+{"id": 221, "split": "dev", "kind": "paraphrase", "category": "math", "a": "What is the Pythagorean theorem?", "b": "Can you explain the Pythagorean theorem?"}
+{"id": 222, "split": "dev", "kind": "near-miss", "category": "math", "change": "word", "a": "What is the Pythagorean theorem?", "b": "What is the binomial theorem?"}
+{"id": 223, "split": "test", "kind": "paraphrase", "category": "math", "a": "What is the compound interest on 1000 at 5% for 3 years?", "b": "Compute compound interest for 1000 at 5% over 3 years"}
+{"id": 224, "split": "test", "kind": "near-miss", "category": "math", "change": "number", "a": "What is the compound interest on 1000 at 5% for 3 years?", "b": "What is the compound interest on 1000 at 5% for 5 years?"}
+{"id": 225, "split": "dev", "kind": "paraphrase", "category": "math", "a": "What is the compound interest formula?", "b": "How do I calculate compound interest?"}
+{"id": 226, "split": "dev", "kind": "near-miss", "category": "math", "change": "word", "a": "What is the compound interest formula?", "b": "What is the simple interest formula?"}
+{"id": 227, "split": "test", "kind": "paraphrase", "category": "math", "a": "Round 3.14159 to 2 decimal places", "b": "What is 3.14159 rounded to 2 decimal places?"}
+{"id": 228, "split": "test", "kind": "near-miss", "category": "math", "change": "number", "a": "Round 3.14159 to 2 decimal places", "b": "Round 3.14159 to 3 decimal places"}
+{"id": 229, "split": "dev", "kind": "paraphrase", "category": "math", "a": "Is 91 a prime number?", "b": "Is the number 91 prime?"}
+{"id": 230, "split": "dev", "kind": "near-miss", "category": "math", "change": "number", "a": "Is 91 a prime number?", "b": "Is 97 a prime number?"}
+{"id": 231, "split": "test", "kind": "paraphrase", "category": "math", "a": "What is the slope of a line?", "b": "How is the slope of a line defined?"}
+{"id": 232, "split": "test", "kind": "near-miss", "category": "math", "change": "word", "a": "What is the slope of a line?", "b": "What is the intercept of a line?"}
+{"id": 233, "split": "dev", "kind": "paraphrase", "category": "math", "a": "What is 3/4 as a decimal?", "b": "Write 3/4 as a decimal number"}
+{"id": 234, "split": "dev", "kind": "near-miss", "category": "math", "change": "number", "a": "What is 3/4 as a decimal?", "b": "What is 3/8 as a decimal?"}
+{"id": 235, "split": "test", "kind": "paraphrase", "category": "math", "a": "How do I multiply two matrices?", "b": "What is the way to multiply matrices?"}
+{"id": 236, "split": "test", "kind": "near-miss", "category": "math", "change": "word", "a": "How do I multiply two matrices?", "b": "How do I add two matrices?"}
+{"id": 237, "split": "dev", "kind": "paraphrase", "category": "math", "a": "What is an even number?", "b": "How are even numbers defined?"}
+{"id": 238, "split": "dev", "kind": "near-miss", "category": "math", "change": "word", "a": "What is an even number?", "b": "What is an odd number?"}
+{"id": 239, "split": "test", "kind": "paraphrase", "category": "math", "a": "How do I convert a decimal to a fraction?", "b": "What is the method for turning a decimal into a fraction?"}
+{"id": 240, "split": "test", "kind": "near-miss", "category": "math", "change": "antonym", "a": "How do I convert a decimal to a fraction?", "b": "How do I convert a fraction to a decimal?"}
+{"id": 241, "split": "dev", "kind": "paraphrase", "category": "math", "a": "What is the 10th Fibonacci number?", "b": "Which number is 10th in the Fibonacci sequence?"}
+{"id": 242, "split": "dev", "kind": "near-miss", "category": "math", "change": "number", "a": "What is the 10th Fibonacci number?", "b": "What is the 12th Fibonacci number?"}
+{"id": 243, "split": "test", "kind": "paraphrase", "category": "math", "a": "What is the perimeter of a rectangle?", "b": "How do I calculate the perimeter of a rectangle?"}
+{"id": 244, "split": "test", "kind": "near-miss", "category": "math", "change": "word", "a": "What is the perimeter of a rectangle?", "b": "What is the area of a rectangle?"}
+{"id": 245, "split": "dev", "kind": "paraphrase", "category": "math", "a": "If a shirt costs 40 dollars with 20% off, what was the original price?", "b": "A shirt is 40 dollars after a 20% discount, what did it cost before?"}
+{"id": 246, "split": "dev", "kind": "near-miss", "category": "math", "change": "number", "a": "If a shirt costs 40 dollars with 20% off, what was the original price?", "b": "If a shirt costs 40 dollars with 50% off, what was the original price?"}
+{"id": 247, "split": "test", "kind": "paraphrase", "category": "math", "a": "What is a logarithm?", "b": "Explain what logarithms are"}
+{"id": 248, "split": "test", "kind": "near-miss", "category": "math", "change": "word", "a": "What is a logarithm?", "b": "What is an exponent?"}
+{"id": 249, "split": "dev", "kind": "paraphrase", "category": "math", "a": "How many seconds are in 2 hours?", "b": "What is 2 hours in seconds?"}
+{"id": 250, "split": "dev", "kind": "near-miss", "category": "math", "change": "number", "a": "How many seconds are in 2 hours?", "b": "How many seconds are in 3 hours?"}
+{"id": 251, "split": "test", "kind": "paraphrase", "category": "math", "a": "How many seconds are in a day?", "b": "What is the number of seconds in a day?"}
+{"id": 252, "split": "test", "kind": "near-miss", "category": "math", "change": "unit", "a": "How many seconds are in a day?", "b": "How many minutes are in a day?"}
+{"id": 253, "split": "dev", "kind": "paraphrase", "category": "math", "a": "What is the law of cosines?", "b": "Can you explain the law of cosines?"}
+{"id": 254, "split": "dev", "kind": "near-miss", "category": "math", "change": "word", "a": "What is the law of cosines?", "b": "What is the law of sines?"}
+{"id": 255, "split": "test", "kind": "paraphrase", "category": "customer support", "a": "How do I reset my password?", "b": "I forgot my password, how can I reset it?"}
+{"id": 256, "split": "test", "kind": "near-miss", "category": "customer support", "change": "word", "a": "How do I reset my password?", "b": "How do I reset my username?"}
+{"id": 257, "split": "dev", "kind": "paraphrase", "category": "customer support", "a": "How do I change my email address?", "b": "What are the steps to update my email address?"}
+{"id": 258, "split": "dev", "kind": "near-miss", "category": "customer support", "change": "word", "a": "How do I change my email address?", "b": "How do I change my phone number?"}
+{"id": 259, "split": "test", "kind": "paraphrase", "category": "customer support", "a": "How do I cancel my subscription?", "b": "What is the way to cancel my subscription?"}
+{"id": 260, "split": "test", "kind": "near-miss", "category": "customer support", "change": "antonym", "a": "How do I cancel my subscription?", "b": "How do I renew my subscription?"}
+{"id": 261, "split": "dev", "kind": "paraphrase", "category": "customer support", "a": "Where is my order?", "b": "Can you tell me where my order is?"}
+{"id": 262, "split": "dev", "kind": "near-miss", "category": "customer support", "change": "word", "a": "Where is my order?", "b": "Where is my refund?"}
+{"id": 263, "split": "test", "kind": "paraphrase", "category": "customer support", "a": "How do I track my order?", "b": "Where can I see the tracking of my order?"}
+{"id": 264, "split": "test", "kind": "near-miss", "category": "customer support", "change": "word", "a": "How do I track my order?", "b": "How do I return my order?"}
+{"id": 265, "split": "dev", "kind": "paraphrase", "category": "customer support", "a": "How do I return an item?", "b": "What is the process for returning an item?"}
+{"id": 266, "split": "dev", "kind": "near-miss", "category": "customer support", "change": "word", "a": "How do I return an item?", "b": "How do I exchange an item?"}
+{"id": 267, "split": "test", "kind": "paraphrase", "category": "customer support", "a": "Can I return an item after 30 days?", "b": "Is it possible to return an item after 30 days?"}
+{"id": 268, "split": "test", "kind": "near-miss", "category": "customer support", "change": "number", "a": "Can I return an item after 30 days?", "b": "Can I return an item after 60 days?"}
+{"id": 269, "split": "dev", "kind": "paraphrase", "category": "customer support", "a": "How do I enable two-factor authentication?", "b": "What is the way to turn on two-factor authentication?"}
+{"id": 270, "split": "dev", "kind": "near-miss", "category": "customer support", "change": "antonym", "a": "How do I enable two-factor authentication?", "b": "How do I disable two-factor authentication?"}
+{"id": 271, "split": "test", "kind": "paraphrase", "category": "customer support", "a": "How do I turn on notifications?", "b": "How can I enable notifications?"}
+{"id": 272, "split": "test", "kind": "near-miss", "category": "customer support", "change": "antonym", "a": "How do I turn on notifications?", "b": "How do I turn off notifications?"}
+{"id": 273, "split": "dev", "kind": "paraphrase", "category": "customer support", "a": "How do I upgrade my plan?", "b": "What do I do to upgrade my plan?"}
+{"id": 274, "split": "dev", "kind": "near-miss", "category": "customer support", "change": "antonym", "a": "How do I upgrade my plan?", "b": "How do I downgrade my plan?"}
+{"id": 275, "split": "test", "kind": "paraphrase", "category": "customer support", "a": "How do I delete my account?", "b": "I want to delete my account, how do I do that?"}
+{"id": 276, "split": "test", "kind": "near-miss", "category": "customer support", "change": "word", "a": "How do I delete my account?", "b": "How do I create an account?"}
+{"id": 277, "split": "dev", "kind": "paraphrase", "category": "customer support", "a": "How do I download my invoice?", "b": "Where can I download my invoice?"}
+{"id": 278, "split": "dev", "kind": "near-miss", "category": "customer support", "change": "word", "a": "How do I download my invoice?", "b": "How do I pay my invoice?"}
+{"id": 279, "split": "test", "kind": "paraphrase", "category": "customer support", "a": "What payment methods do you accept?", "b": "Which payment methods are accepted?"}
+{"id": 280, "split": "test", "kind": "near-miss", "category": "customer support", "change": "word", "a": "What payment methods do you accept?", "b": "What delivery methods do you offer?"}
+{"id": 281, "split": "dev", "kind": "paraphrase", "category": "customer support", "a": "How do I add a new user to my team?", "b": "What is the way to add someone to my team?"}
+{"id": 282, "split": "dev", "kind": "near-miss", "category": "customer support", "change": "word", "a": "How do I add a new user to my team?", "b": "How do I remove a user from my team?"}
+{"id": 283, "split": "test", "kind": "paraphrase", "category": "customer support", "a": "Why was my card declined?", "b": "What is the reason my card was declined?"}
+{"id": 284, "split": "test", "kind": "near-miss", "category": "customer support", "change": "word", "a": "Why was my card declined?", "b": "Why was my card charged twice?"}
+{"id": 285, "split": "dev", "kind": "paraphrase", "category": "customer support", "a": "How long does delivery take for order 48213?", "b": "When will order 48213 be delivered?"}
+{"id": 286, "split": "dev", "kind": "near-miss", "category": "customer support", "change": "number", "a": "How long does delivery take for order 48213?", "b": "How long does delivery take for order 48231?"}
+{"id": 287, "split": "test", "kind": "paraphrase", "category": "customer support", "a": "Do you ship to Canada?", "b": "Is shipping to Canada possible?"}
+{"id": 288, "split": "test", "kind": "near-miss", "category": "customer support", "change": "entity", "a": "Do you ship to Canada?", "b": "Do you ship to Norway?"}
+{"id": 289, "split": "dev", "kind": "paraphrase", "category": "customer support", "a": "How do I contact customer support?", "b": "What is the way to reach customer support?"}
+{"id": 290, "split": "dev", "kind": "near-miss", "category": "customer support", "change": "word", "a": "How do I contact customer support?", "b": "How do I contact the sales team?"}
+{"id": 291, "split": "test", "kind": "paraphrase", "category": "customer support", "a": "The app shows error 1042, what should I do?", "b": "What do I do when the app shows error 1042?"}
+{"id": 292, "split": "test", "kind": "near-miss", "category": "customer support", "change": "number", "a": "The app shows error 1042, what should I do?", "b": "The app shows error 1024, what should I do?"}
+{"id": 293, "split": "dev", "kind": "paraphrase", "category": "customer support", "a": "How do I install the app on Android?", "b": "What are the steps to install the app on Android?"}
+{"id": 294, "split": "dev", "kind": "near-miss", "category": "customer support", "change": "entity", "a": "How do I install the app on Android?", "b": "How do I install the app on iPhone?"}
+{"id": 295, "split": "test", "kind": "paraphrase", "category": "customer support", "a": "How do I change the language of the app?", "b": "Where can I switch the app language?"}
+{"id": 296, "split": "test", "kind": "near-miss", "category": "customer support", "change": "word", "a": "How do I change the language of the app?", "b": "How do I change the theme of the app?"}
+{"id": 297, "split": "dev", "kind": "paraphrase", "category": "customer support", "a": "Why can I log in to my account?", "b": "How come I can log in to my account?"}
+{"id": 298, "split": "dev", "kind": "near-miss", "category": "customer support", "change": "negation", "a": "Why can I log in to my account?", "b": "Why can I not log in to my account?"}
+{"id": 299, "split": "test", "kind": "paraphrase", "category": "customer support", "a": "What are your opening hours?", "b": "When are you open?"}
+{"id": 300, "split": "test", "kind": "near-miss", "category": "customer support", "change": "word", "a": "What are your opening hours?", "b": "What are your holiday hours?"}
+{"id": 301, "split": "dev", "kind": "paraphrase", "category": "customer support", "a": "How do I export my data?", "b": "What is the way to export my data?"}
+{"id": 302, "split": "dev", "kind": "near-miss", "category": "customer support", "change": "word", "a": "How do I export my data?", "b": "How do I import my data?"}
+{"id": 303, "split": "test", "kind": "paraphrase", "category": "customer support", "a": "How do I use a discount code?", "b": "Where do I enter a discount code?"}
+{"id": 304, "split": "test", "kind": "near-miss", "category": "customer support", "change": "word", "a": "How do I use a discount code?", "b": "How do I get a discount code?"}
+{"id": 305, "split": "dev", "kind": "paraphrase", "category": "customer support", "a": "How do I upgrade from version 2 to version 3?", "b": "What are the steps for upgrading from version 2 to 3?"}
+{"id": 306, "split": "dev", "kind": "near-miss", "category": "customer support", "change": "number", "a": "How do I upgrade from version 2 to version 3?", "b": "How do I upgrade from version 3 to version 4?"}
+{"id": 307, "split": "test", "kind": "paraphrase", "category": "customer support", "a": "What does the 10 GB plan cost?", "b": "How much is the 10 GB plan?"}
+{"id": 308, "split": "test", "kind": "near-miss", "category": "customer support", "change": "number", "a": "What does the 10 GB plan cost?", "b": "What does the 50 GB plan cost?"}
+{"id": 309, "split": "dev", "kind": "paraphrase", "category": "customer support", "a": "What is the price of the basic plan?", "b": "How much does the basic plan cost?"}
+{"id": 310, "split": "dev", "kind": "near-miss", "category": "customer support", "change": "word", "a": "What is the price of the basic plan?", "b": "What is the price of the premium plan?"}
+{"id": 311, "split": "test", "kind": "paraphrase", "category": "customer support", "a": "What is included in the free plan?", "b": "Which features does the free plan have?"}
+{"id": 312, "split": "test", "kind": "near-miss", "category": "customer support", "change": "word", "a": "What is included in the free plan?", "b": "What is included in the business plan?"}
+{"id": 313, "split": "dev", "kind": "paraphrase", "category": "customer support", "a": "How do I block a user?", "b": "What is the way to block a user?"}
+{"id": 314, "split": "dev", "kind": "near-miss", "category": "customer support", "change": "antonym", "a": "How do I block a user?", "b": "How do I unblock a user?"}
+{"id": 315, "split": "test", "kind": "paraphrase", "category": "customer support", "a": "How do I change my shipping address?", "b": "Can I update the shipping address?"}
+{"id": 316, "split": "test", "kind": "near-miss", "category": "customer support", "change": "word", "a": "How do I change my shipping address?", "b": "How do I change my billing address?"}
+{"id": 317, "split": "dev", "kind": "paraphrase", "category": "customer support", "a": "My package arrived damaged, what should I do?", "b": "What can I do if my package arrived damaged?"}
+{"id": 318, "split": "dev", "kind": "near-miss", "category": "customer support", "change": "word", "a": "My package arrived damaged, what should I do?", "b": "My package arrived late, what should I do?"}
+{"id": 319, "split": "test", "kind": "paraphrase", "category": "customer support", "a": "How do I update my credit card?", "b": "Where can I change my credit card details?"}
+{"id": 320, "split": "test", "kind": "near-miss", "category": "customer support", "change": "word", "a": "How do I update my credit card?", "b": "How do I remove my credit card?"}
+{"id": 321, "split": "dev", "kind": "paraphrase", "category": "customer support", "a": "Is my data encrypted?", "b": "Do you encrypt my data?"}
+{"id": 322, "split": "dev", "kind": "near-miss", "category": "customer support", "change": "word", "a": "Is my data encrypted?", "b": "Is my data backed up?"}
+{"id": 323, "split": "test", "kind": "paraphrase", "category": "customer support", "a": "How do I report a bug?", "b": "Where can I report a bug?"}
+{"id": 324, "split": "test", "kind": "near-miss", "category": "customer support", "change": "word", "a": "How do I report a bug?", "b": "How do I request a feature?"}
+{"id": 325, "split": "dev", "kind": "paraphrase", "category": "customer support", "a": "How do I connect my account to Slack?", "b": "What is the way to link my account with Slack?"}
+{"id": 326, "split": "dev", "kind": "near-miss", "category": "customer support", "change": "entity", "a": "How do I connect my account to Slack?", "b": "How do I connect my account to Discord?"}
+{"id": 327, "split": "test", "kind": "paraphrase", "category": "customer support", "a": "How do I log in on a new device?", "b": "What is the way to sign in on a new device?"}
+{"id": 328, "split": "test", "kind": "near-miss", "category": "customer support", "change": "antonym", "a": "How do I log in on a new device?", "b": "How do I log out on a new device?"}
+{"id": 329, "split": "dev", "kind": "paraphrase", "category": "customer support", "a": "How do I get a refund for the 3 month plan?", "b": "Can I get my money back for the 3 month plan?"}
+{"id": 330, "split": "dev", "kind": "near-miss", "category": "customer support", "change": "number", "a": "How do I get a refund for the 3 month plan?", "b": "How do I get a refund for the 6 month plan?"}
+{"id": 331, "split": "test", "kind": "paraphrase", "category": "customer support", "a": "What is your refund policy?", "b": "Can you explain your refund policy?"}
+{"id": 332, "split": "test", "kind": "near-miss", "category": "customer support", "change": "word", "a": "What is your refund policy?", "b": "What is your privacy policy?"}
+{"id": 333, "split": "dev", "kind": "paraphrase", "category": "customer support", "a": "Can I export all my projects?", "b": "Is it possible to export all my projects?"}
+{"id": 334, "split": "dev", "kind": "near-miss", "category": "customer support", "change": "exclusion", "a": "Can I export all my projects?", "b": "Can I export all my projects except the archived ones?"}
+{"id": 335, "split": "test", "kind": "paraphrase", "category": "chit-chat", "a": "How are you?", "b": "How are you doing?"}
+{"id": 336, "split": "test", "kind": "near-miss", "category": "chit-chat", "change": "word", "a": "How are you?", "b": "How old are you?"}
+{"id": 337, "split": "dev", "kind": "paraphrase", "category": "chit-chat", "a": "Tell me a joke", "b": "Can you tell me a joke?"}
+{"id": 338, "split": "dev", "kind": "near-miss", "category": "chit-chat", "change": "word", "a": "Tell me a joke", "b": "Tell me a story"}
+{"id": 339, "split": "test", "kind": "paraphrase", "category": "chit-chat", "a": "What can you do?", "b": "What things can you help me with?"}
+{"id": 340, "split": "test", "kind": "near-miss", "category": "chit-chat", "change": "word", "a": "What can you do?", "b": "What can you not do?"}
+{"id": 341, "split": "dev", "kind": "paraphrase", "category": "chit-chat", "a": "What is your name?", "b": "Can you tell me your name?"}
+{"id": 342, "split": "dev", "kind": "near-miss", "category": "chit-chat", "change": "word", "a": "What is your name?", "b": "What is your favourite colour?"}
+{"id": 343, "split": "test", "kind": "paraphrase", "category": "chit-chat", "a": "Good morning", "b": "Good morning to you"}
+{"id": 344, "split": "test", "kind": "near-miss", "category": "chit-chat", "change": "word", "a": "Good morning", "b": "Good night"}
+{"id": 345, "split": "dev", "kind": "paraphrase", "category": "chit-chat", "a": "Give me an idea for a birthday gift for my mother", "b": "What could I give my mother for her birthday?"}
+{"id": 346, "split": "dev", "kind": "near-miss", "category": "chit-chat", "change": "word", "a": "Give me an idea for a birthday gift for my mother", "b": "Give me an idea for a birthday gift for my father"}
+{"id": 347, "split": "test", "kind": "paraphrase", "category": "chit-chat", "a": "Recommend a good book", "b": "Which good book do you recommend?"}
+{"id": 348, "split": "test", "kind": "near-miss", "category": "chit-chat", "change": "word", "a": "Recommend a good book", "b": "Recommend a good film"}
+{"id": 349, "split": "dev", "kind": "paraphrase", "category": "chit-chat", "a": "What should I cook for dinner tonight?", "b": "Any ideas for what to cook tonight for dinner?"}
+{"id": 350, "split": "dev", "kind": "near-miss", "category": "chit-chat", "change": "word", "a": "What should I cook for dinner tonight?", "b": "What should I cook for breakfast tomorrow?"}
+{"id": 351, "split": "test", "kind": "paraphrase", "category": "chit-chat", "a": "I feel sad today", "b": "I am feeling sad today"}
+{"id": 352, "split": "test", "kind": "near-miss", "category": "chit-chat", "change": "word", "a": "I feel sad today", "b": "I feel happy today"}
+{"id": 353, "split": "dev", "kind": "paraphrase", "category": "chit-chat", "a": "How can I sleep better at night?", "b": "What helps to sleep better at night?"}
+{"id": 354, "split": "dev", "kind": "near-miss", "category": "chit-chat", "change": "word", "a": "How can I sleep better at night?", "b": "How can I wake up earlier in the morning?"}
+{"id": 355, "split": "test", "kind": "paraphrase", "category": "chit-chat", "a": "Give me a fun fact about cats", "b": "Tell me a fun fact about cats"}
+{"id": 356, "split": "test", "kind": "near-miss", "category": "chit-chat", "change": "word", "a": "Give me a fun fact about cats", "b": "Give me a fun fact about dogs"}
+{"id": 357, "split": "dev", "kind": "paraphrase", "category": "chit-chat", "a": "Write a short poem about the sea", "b": "Can you write a short poem about the sea?"}
+{"id": 358, "split": "dev", "kind": "near-miss", "category": "chit-chat", "change": "word", "a": "Write a short poem about the sea", "b": "Write a short poem about the mountains"}
+{"id": 359, "split": "test", "kind": "paraphrase", "category": "chit-chat", "a": "Suggest 5 names for my dog", "b": "What are 5 good names for my dog?"}
+{"id": 360, "split": "test", "kind": "near-miss", "category": "chit-chat", "change": "number", "a": "Suggest 5 names for my dog", "b": "Suggest 10 names for my dog"}
+{"id": 361, "split": "dev", "kind": "paraphrase", "category": "chit-chat", "a": "How do I make new friends?", "b": "What is a good way to make new friends?"}
+{"id": 362, "split": "dev", "kind": "near-miss", "category": "chit-chat", "change": "word", "a": "How do I make new friends?", "b": "How do I keep old friends?"}
+{"id": 363, "split": "test", "kind": "paraphrase", "category": "chit-chat", "a": "What is a good hobby to start?", "b": "Which hobby would be good to start?"}
+{"id": 364, "split": "test", "kind": "near-miss", "category": "chit-chat", "change": "word", "a": "What is a good hobby to start?", "b": "What is a good language to learn?"}
+{"id": 365, "split": "dev", "kind": "paraphrase", "category": "chit-chat", "a": "Thank you for your help", "b": "Thanks for your help"}
+{"id": 366, "split": "dev", "kind": "near-miss", "category": "chit-chat", "change": "word", "a": "Thank you for your help", "b": "I need your help"}
+{"id": 367, "split": "test", "kind": "paraphrase", "category": "chit-chat", "a": "How do I stop procrastinating?", "b": "What can I do to stop procrastinating?"}
+{"id": 368, "split": "test", "kind": "near-miss", "category": "chit-chat", "change": "word", "a": "How do I stop procrastinating?", "b": "How do I stop overthinking?"}
+{"id": 369, "split": "dev", "kind": "paraphrase", "category": "chit-chat", "a": "Write a birthday message for my friend", "b": "Can you write a birthday message for my friend?"}
+{"id": 370, "split": "dev", "kind": "near-miss", "category": "chit-chat", "change": "word", "a": "Write a birthday message for my friend", "b": "Write a wedding message for my friend"}
+{"id": 371, "split": "test", "kind": "paraphrase", "category": "chit-chat", "a": "How do I say no politely?", "b": "What is a polite way to say no?"}
+{"id": 372, "split": "test", "kind": "near-miss", "category": "chit-chat", "change": "word", "a": "How do I say no politely?", "b": "How do I say sorry politely?"}
+{"id": 373, "split": "dev", "kind": "paraphrase", "category": "chit-chat", "a": "What is the meaning of life?", "b": "Can you tell me the meaning of life?"}
+{"id": 374, "split": "dev", "kind": "near-miss", "category": "chit-chat", "change": "word", "a": "What is the meaning of life?", "b": "What is the meaning of love?"}
+{"id": 375, "split": "test", "kind": "paraphrase", "category": "chit-chat", "a": "Plan a 3 day trip to Rome", "b": "Can you plan a trip to Rome for 3 days?"}
+{"id": 376, "split": "test", "kind": "near-miss", "category": "chit-chat", "change": "number", "a": "Plan a 3 day trip to Rome", "b": "Plan a 5 day trip to Rome"}
+{"id": 377, "split": "dev", "kind": "paraphrase", "category": "chit-chat", "a": "Plan a weekend in Paris", "b": "Can you plan a weekend in Paris for me?"}
+{"id": 378, "split": "dev", "kind": "near-miss", "category": "chit-chat", "change": "entity", "a": "Plan a weekend in Paris", "b": "Plan a weekend in Lisbon"}
+{"id": 379, "split": "test", "kind": "paraphrase", "category": "chit-chat", "a": "Suggest a pizza topping", "b": "What is a good pizza topping?"}
+{"id": 380, "split": "test", "kind": "near-miss", "category": "chit-chat", "change": "exclusion", "a": "Suggest a pizza topping", "b": "Suggest a pizza topping without cheese"}
+{"id": 381, "split": "dev", "kind": "paraphrase", "category": "chit-chat", "a": "How do I prepare for a job interview?", "b": "What is the best way to prepare for a job interview?"}
+{"id": 382, "split": "dev", "kind": "near-miss", "category": "chit-chat", "change": "word", "a": "How do I prepare for a job interview?", "b": "How do I prepare for a school exam?"}
+{"id": 383, "split": "test", "kind": "paraphrase", "category": "chit-chat", "a": "Give me a workout for my legs", "b": "Can you give me a leg workout?"}
+{"id": 384, "split": "test", "kind": "near-miss", "category": "chit-chat", "change": "word", "a": "Give me a workout for my legs", "b": "Give me a workout for my arms"}
+{"id": 385, "split": "dev", "kind": "paraphrase", "category": "chit-chat", "a": "What should I wear to a wedding?", "b": "Which clothes should I wear to a wedding?"}
+{"id": 386, "split": "dev", "kind": "near-miss", "category": "chit-chat", "change": "word", "a": "What should I wear to a wedding?", "b": "What should I wear to a funeral?"}
+{"id": 387, "split": "test", "kind": "paraphrase", "category": "chit-chat", "a": "Tell me something interesting about space", "b": "What is something interesting about space?"}
+{"id": 388, "split": "test", "kind": "near-miss", "category": "chit-chat", "change": "word", "a": "Tell me something interesting about space", "b": "Tell me something interesting about the ocean"}
+{"id": 389, "split": "dev", "kind": "paraphrase", "category": "chit-chat", "a": "How do I start a conversation?", "b": "What is a good way to start a conversation?"}
+{"id": 390, "split": "dev", "kind": "near-miss", "category": "chit-chat", "change": "word", "a": "How do I start a conversation?", "b": "How do I end a conversation?"}
+{"id": 391, "split": "test", "kind": "paraphrase", "category": "chit-chat", "a": "How can I gain weight?", "b": "What helps to gain weight?"}
+{"id": 392, "split": "test", "kind": "near-miss", "category": "chit-chat", "change": "antonym", "a": "How can I gain weight?", "b": "How can I lose weight?"}
+{"id": 393, "split": "dev", "kind": "paraphrase", "category": "chit-chat", "a": "Play a word game with me", "b": "Can we play a word game?"}
+{"id": 394, "split": "dev", "kind": "near-miss", "category": "chit-chat", "change": "word", "a": "Play a word game with me", "b": "Play a number game with me"}
+{"id": 395, "split": "test", "kind": "paraphrase", "category": "chit-chat", "a": "Write a tagline for my coffee shop", "b": "Can you write a tagline for my coffee shop?"}
+{"id": 396, "split": "test", "kind": "near-miss", "category": "chit-chat", "change": "word", "a": "Write a tagline for my coffee shop", "b": "Write a tagline for my book shop"}
+{"id": 397, "split": "dev", "kind": "paraphrase", "category": "chit-chat", "a": "How do I train my dog to sit?", "b": "What is the way to teach my dog to sit?"}
+{"id": 398, "split": "dev", "kind": "near-miss", "category": "chit-chat", "change": "word", "a": "How do I train my dog to sit?", "b": "How do I train my dog to stay?"}
+{"id": 399, "split": "test", "kind": "paraphrase", "category": "chit-chat", "a": "What is a good present for a teacher?", "b": "Which present is good for a teacher?"}
+{"id": 400, "split": "test", "kind": "near-miss", "category": "chit-chat", "change": "word", "a": "What is a good present for a teacher?", "b": "What is a good present for a doctor?"}
+{"id": 401, "split": "dev", "kind": "paraphrase", "category": "chit-chat", "a": "How do I write a cover letter?", "b": "What is the way to write a cover letter?"}
+{"id": 402, "split": "dev", "kind": "near-miss", "category": "chit-chat", "change": "word", "a": "How do I write a cover letter?", "b": "How do I write a resignation letter?"}
+{"id": 403, "split": "test", "kind": "paraphrase", "category": "chit-chat", "a": "Motivate me to go to the gym", "b": "Can you motivate me to go to the gym?"}
+{"id": 404, "split": "test", "kind": "near-miss", "category": "chit-chat", "change": "word", "a": "Motivate me to go to the gym", "b": "Motivate me to clean my room"}
+{"id": 405, "split": "dev", "kind": "paraphrase", "category": "chit-chat", "a": "Should I get a cat?", "b": "Do you think I should get a cat?"}
+{"id": 406, "split": "dev", "kind": "near-miss", "category": "chit-chat", "change": "word", "a": "Should I get a cat?", "b": "Should I get a car?"}
+{"id": 407, "split": "test", "kind": "paraphrase", "category": "chit-chat", "a": "Tell me a story in 100 words", "b": "Can you tell me a story in 100 words?"}
+{"id": 408, "split": "test", "kind": "near-miss", "category": "chit-chat", "change": "number", "a": "Tell me a story in 100 words", "b": "Tell me a story in 500 words"}
+{"id": 409, "split": "dev", "kind": "paraphrase", "category": "chit-chat", "a": "How do I calm down when I am angry?", "b": "What helps to calm down when I am angry?"}
+{"id": 410, "split": "dev", "kind": "near-miss", "category": "chit-chat", "change": "word", "a": "How do I calm down when I am angry?", "b": "How do I calm down when I am nervous?"}
+{"id": 411, "split": "test", "kind": "paraphrase", "category": "chit-chat", "a": "What is the best way to learn the guitar?", "b": "How do I best learn the guitar?"}
+{"id": 412, "split": "test", "kind": "near-miss", "category": "chit-chat", "change": "word", "a": "What is the best way to learn the guitar?", "b": "What is the best way to learn the piano?"}
+{"id": 413, "split": "dev", "kind": "paraphrase", "category": "chit-chat", "a": "Do you like music?", "b": "Are you a fan of music?"}
+{"id": 414, "split": "dev", "kind": "near-miss", "category": "chit-chat", "change": "word", "a": "Do you like music?", "b": "Do you like sports?"}
+{"id": 415, "split": "test", "kind": "paraphrase", "category": "Indian context", "a": "What is the capital of Karnataka?", "b": "Which city is the capital of Karnataka?"}
+{"id": 416, "split": "test", "kind": "near-miss", "category": "Indian context", "change": "entity", "a": "What is the capital of Karnataka?", "b": "What is the capital of Kerala?"}
+{"id": 417, "split": "dev", "kind": "paraphrase", "category": "Indian context", "a": "Who was the first prime minister of India?", "b": "Who served as India's first prime minister?"}
+{"id": 418, "split": "dev", "kind": "near-miss", "category": "Indian context", "change": "entity", "a": "Who was the first prime minister of India?", "b": "Who was the first president of India?"}
+{"id": 419, "split": "test", "kind": "paraphrase", "category": "Indian context", "a": "How do I apply for a PAN card?", "b": "What is the process to get a PAN card?"}
+{"id": 420, "split": "test", "kind": "near-miss", "category": "Indian context", "change": "word", "a": "How do I apply for a PAN card?", "b": "How do I apply for an Aadhaar card?"}
+{"id": 421, "split": "dev", "kind": "paraphrase", "category": "Indian context", "a": "How do I link Aadhaar with PAN?", "b": "What is the way to link my Aadhaar to my PAN?"}
+{"id": 422, "split": "dev", "kind": "near-miss", "category": "Indian context", "change": "word", "a": "How do I link Aadhaar with PAN?", "b": "How do I link Aadhaar with my bank account?"}
+{"id": 423, "split": "test", "kind": "paraphrase", "category": "Indian context", "a": "How do I travel from Bengaluru to Mysuru?", "b": "What is the best way to get from Bengaluru to Mysuru?"}
+{"id": 424, "split": "test", "kind": "near-miss", "category": "Indian context", "change": "entity", "a": "How do I travel from Bengaluru to Mysuru?", "b": "How do I travel from Bengaluru to Chennai?"}
+{"id": 425, "split": "dev", "kind": "paraphrase", "category": "Indian context", "a": "Which trains go from Delhi to Mumbai?", "b": "What trains run from Delhi to Mumbai?"}
+{"id": 426, "split": "dev", "kind": "near-miss", "category": "Indian context", "change": "direction", "a": "Which trains go from Delhi to Mumbai?", "b": "Which trains go from Mumbai to Delhi?"}
+{"id": 427, "split": "test", "kind": "paraphrase", "category": "Indian context", "a": "What is the GST rate on mobile phones?", "b": "How much GST is charged on mobile phones?"}
+{"id": 428, "split": "test", "kind": "near-miss", "category": "Indian context", "change": "word", "a": "What is the GST rate on mobile phones?", "b": "What is the GST rate on gold jewellery?"}
+{"id": 429, "split": "dev", "kind": "paraphrase", "category": "Indian context", "a": "How do I file an income tax return in India?", "b": "What are the steps to file income tax returns in India?"}
+{"id": 430, "split": "dev", "kind": "near-miss", "category": "Indian context", "change": "word", "a": "How do I file an income tax return in India?", "b": "How do I check my income tax refund in India?"}
+{"id": 431, "split": "test", "kind": "paraphrase", "category": "Indian context", "a": "What is the old tax regime in India?", "b": "Can you explain India's old tax regime?"}
+{"id": 432, "split": "test", "kind": "near-miss", "category": "Indian context", "change": "antonym", "a": "What is the old tax regime in India?", "b": "What is the new tax regime in India?"}
+{"id": 433, "split": "dev", "kind": "paraphrase", "category": "Indian context", "a": "What is the tax on an income of 12 lakh rupees?", "b": "How much tax do I pay on 12 lakh rupees of income?"}
+{"id": 434, "split": "dev", "kind": "near-miss", "category": "Indian context", "change": "number", "a": "What is the tax on an income of 12 lakh rupees?", "b": "What is the tax on an income of 15 lakh rupees?"}
+{"id": 435, "split": "test", "kind": "paraphrase", "category": "Indian context", "a": "How many zeros are in 1 crore?", "b": "What is the number of zeros in 1 crore?"}
+{"id": 436, "split": "test", "kind": "near-miss", "category": "Indian context", "change": "number", "a": "How many zeros are in 1 crore?", "b": "How many zeros are in 1 lakh?"}
+{"id": 437, "split": "dev", "kind": "paraphrase", "category": "Indian context", "a": "How do I make masala dosa at home?", "b": "What is the recipe for homemade masala dosa?"}
+{"id": 438, "split": "dev", "kind": "near-miss", "category": "Indian context", "change": "word", "a": "How do I make masala dosa at home?", "b": "How do I make rava idli at home?"}
+{"id": 439, "split": "test", "kind": "paraphrase", "category": "Indian context", "a": "How do I make paneer butter masala?", "b": "What is the recipe for paneer butter masala?"}
+{"id": 440, "split": "test", "kind": "near-miss", "category": "Indian context", "change": "word", "a": "How do I make paneer butter masala?", "b": "How do I make palak paneer?"}
+{"id": 441, "split": "dev", "kind": "paraphrase", "category": "Indian context", "a": "How do I make biryani with onions?", "b": "What is the recipe for biryani with onions?"}
+{"id": 442, "split": "dev", "kind": "near-miss", "category": "Indian context", "change": "negation", "a": "How do I make biryani with onions?", "b": "How do I make biryani without onions?"}
+{"id": 443, "split": "test", "kind": "paraphrase", "category": "Indian context", "a": "When is Diwali in 2026?", "b": "On which date is Diwali in 2026?"}
+{"id": 444, "split": "test", "kind": "near-miss", "category": "Indian context", "change": "date", "a": "When is Diwali in 2026?", "b": "When is Diwali in 2027?"}
+{"id": 445, "split": "dev", "kind": "paraphrase", "category": "Indian context", "a": "When is Diwali this year?", "b": "On which date is Diwali this year?"}
+{"id": 446, "split": "dev", "kind": "near-miss", "category": "Indian context", "change": "word", "a": "When is Diwali this year?", "b": "When is Holi this year?"}
+{"id": 447, "split": "test", "kind": "paraphrase", "category": "Indian context", "a": "Why is Diwali celebrated?", "b": "What is the reason for celebrating Diwali?"}
+{"id": 448, "split": "test", "kind": "near-miss", "category": "Indian context", "change": "word", "a": "Why is Diwali celebrated?", "b": "Why is Pongal celebrated?"}
+{"id": 449, "split": "dev", "kind": "paraphrase", "category": "Indian context", "a": "Who won the IPL in 2023?", "b": "Which team won the 2023 IPL?"}
+{"id": 450, "split": "dev", "kind": "near-miss", "category": "Indian context", "change": "entity", "a": "Who won the IPL in 2023?", "b": "Who won the IPL in 2022?"}
+{"id": 451, "split": "test", "kind": "paraphrase", "category": "Indian context", "a": "How many centuries did Sachin Tendulkar score?", "b": "What is the number of centuries by Sachin Tendulkar?"}
+{"id": 452, "split": "test", "kind": "near-miss", "category": "Indian context", "change": "entity", "a": "How many centuries did Sachin Tendulkar score?", "b": "How many centuries did Virat Kohli score?"}
+{"id": 453, "split": "dev", "kind": "paraphrase", "category": "Indian context", "a": "What is UPI?", "b": "Can you explain what UPI is?"}
+{"id": 454, "split": "dev", "kind": "near-miss", "category": "Indian context", "change": "word", "a": "What is UPI?", "b": "What is NEFT?"}
+{"id": 455, "split": "test", "kind": "paraphrase", "category": "Indian context", "a": "What is the daily limit for UPI payments?", "b": "How much can I send per day with UPI?"}
+{"id": 456, "split": "test", "kind": "near-miss", "category": "Indian context", "change": "word", "a": "What is the daily limit for UPI payments?", "b": "What is the daily limit for IMPS payments?"}
+{"id": 457, "split": "dev", "kind": "paraphrase", "category": "Indian context", "a": "How do I reset my UPI PIN?", "b": "I forgot my UPI PIN, how do I reset it?"}
+{"id": 458, "split": "dev", "kind": "near-miss", "category": "Indian context", "change": "word", "a": "How do I reset my UPI PIN?", "b": "How do I reset my ATM PIN?"}
+{"id": 459, "split": "test", "kind": "paraphrase", "category": "Indian context", "a": "How do I book a tatkal ticket on IRCTC?", "b": "What are the steps to book tatkal tickets on IRCTC?"}
+{"id": 460, "split": "test", "kind": "near-miss", "category": "Indian context", "change": "word", "a": "How do I book a tatkal ticket on IRCTC?", "b": "How do I cancel a tatkal ticket on IRCTC?"}
+{"id": 461, "split": "dev", "kind": "paraphrase", "category": "Indian context", "a": "How do I get a driving licence in Telangana?", "b": "What is the process for a driving licence in Telangana?"}
+{"id": 462, "split": "dev", "kind": "near-miss", "category": "Indian context", "change": "word", "a": "How do I get a driving licence in Telangana?", "b": "How do I renew a driving licence in Telangana?"}
+{"id": 463, "split": "test", "kind": "paraphrase", "category": "Indian context", "a": "How do I apply for an Indian passport?", "b": "What is the process of applying for an Indian passport?"}
+{"id": 464, "split": "test", "kind": "near-miss", "category": "Indian context", "change": "word", "a": "How do I apply for an Indian passport?", "b": "How do I renew an Indian passport?"}
+{"id": 465, "split": "dev", "kind": "paraphrase", "category": "Indian context", "a": "What is the eligibility for the UPSC exam?", "b": "Who can apply for the UPSC exam?"}
+{"id": 466, "split": "dev", "kind": "near-miss", "category": "Indian context", "change": "word", "a": "What is the eligibility for the UPSC exam?", "b": "What is the syllabus for the UPSC exam?"}
+{"id": 467, "split": "test", "kind": "paraphrase", "category": "Indian context", "a": "How do I prepare for JEE?", "b": "What is the best way to prepare for JEE?"}
+{"id": 468, "split": "test", "kind": "near-miss", "category": "Indian context", "change": "word", "a": "How do I prepare for JEE?", "b": "How do I prepare for NEET?"}
+{"id": 469, "split": "dev", "kind": "paraphrase", "category": "Indian context", "a": "What is the cutoff for JEE Main?", "b": "Which score is the cutoff in JEE Main?"}
+{"id": 470, "split": "dev", "kind": "near-miss", "category": "Indian context", "change": "word", "a": "What is the cutoff for JEE Main?", "b": "What is the cutoff for JEE Advanced?"}
+{"id": 471, "split": "test", "kind": "paraphrase", "category": "Indian context", "a": "What are the best places to visit in Goa?", "b": "Which places should I visit in Goa?"}
+{"id": 472, "split": "test", "kind": "near-miss", "category": "Indian context", "change": "entity", "a": "What are the best places to visit in Goa?", "b": "What are the best places to visit in Kochi?"}
+{"id": 473, "split": "dev", "kind": "paraphrase", "category": "Indian context", "a": "What is the best time to visit Ladakh?", "b": "When should I visit Ladakh?"}
+{"id": 474, "split": "dev", "kind": "near-miss", "category": "Indian context", "change": "word", "a": "What is the best time to visit Ladakh?", "b": "What is the best time to visit Rajasthan?"}
+{"id": 475, "split": "test", "kind": "paraphrase", "category": "Indian context", "a": "What language is spoken in Tamil Nadu?", "b": "Which language do people speak in Tamil Nadu?"}
+{"id": 476, "split": "test", "kind": "near-miss", "category": "Indian context", "change": "entity", "a": "What language is spoken in Tamil Nadu?", "b": "What language is spoken in West Bengal?"}
+{"id": 477, "split": "dev", "kind": "paraphrase", "category": "Indian context", "a": "How do I open a PPF account?", "b": "What is the way to open a PPF account?"}
+{"id": 478, "split": "dev", "kind": "near-miss", "category": "Indian context", "change": "word", "a": "How do I open a PPF account?", "b": "How do I close a PPF account?"}
+{"id": 479, "split": "test", "kind": "paraphrase", "category": "Indian context", "a": "What is the interest rate of a PPF account?", "b": "How much interest does a PPF account pay?"}
+{"id": 480, "split": "test", "kind": "near-miss", "category": "Indian context", "change": "word", "a": "What is the interest rate of a PPF account?", "b": "What is the interest rate of an NPS account?"}
+{"id": 481, "split": "dev", "kind": "paraphrase", "category": "Indian context", "a": "How do I withdraw money from my EPF account?", "b": "What is the process for EPF withdrawal?"}
+{"id": 482, "split": "dev", "kind": "near-miss", "category": "Indian context", "change": "word", "a": "How do I withdraw money from my EPF account?", "b": "How do I transfer my EPF account?"}
+{"id": 483, "split": "test", "kind": "paraphrase", "category": "Indian context", "a": "Which river flows through Varanasi?", "b": "What is the river in Varanasi?"}
+{"id": 484, "split": "test", "kind": "near-miss", "category": "Indian context", "change": "entity", "a": "Which river flows through Varanasi?", "b": "Which river flows through Ahmedabad?"}
+{"id": 485, "split": "dev", "kind": "paraphrase", "category": "Indian context", "a": "Who wrote the Indian national anthem?", "b": "Who is the author of India's national anthem?"}
+{"id": 486, "split": "dev", "kind": "near-miss", "category": "Indian context", "change": "entity", "a": "Who wrote the Indian national anthem?", "b": "Who wrote the Indian national song?"}
+{"id": 487, "split": "test", "kind": "paraphrase", "category": "Indian context", "a": "When did India become independent?", "b": "In which year did India gain independence?"}
+{"id": 488, "split": "test", "kind": "near-miss", "category": "Indian context", "change": "entity", "a": "When did India become independent?", "b": "When did India become a republic?"}
+{"id": 489, "split": "dev", "kind": "paraphrase", "category": "Indian context", "a": "How do I register a private limited company in India?", "b": "What are the steps to register a private limited company in India?"}
+{"id": 490, "split": "dev", "kind": "near-miss", "category": "Indian context", "change": "word", "a": "How do I register a private limited company in India?", "b": "How do I register a sole proprietorship in India?"}
+{"id": 491, "split": "test", "kind": "paraphrase", "category": "Indian context", "a": "How do I complain about a wrong electricity bill in Hyderabad?", "b": "Where can I complain about a wrong electricity bill in Hyderabad?"}
+{"id": 492, "split": "test", "kind": "near-miss", "category": "Indian context", "change": "word", "a": "How do I complain about a wrong electricity bill in Hyderabad?", "b": "How do I pay my electricity bill in Hyderabad?"}
+{"id": 493, "split": "dev", "kind": "paraphrase", "category": "Indian context", "a": "How much is 1 acre in square feet?", "b": "How many square feet are in 1 acre?"}
+{"id": 494, "split": "dev", "kind": "near-miss", "category": "Indian context", "change": "unit", "a": "How much is 1 acre in square feet?", "b": "How much is 1 acre in square metres?"}
+{"id": 495, "split": "test", "kind": "paraphrase", "category": "Indian context", "a": "How much home loan can I get on a salary of 50000 rupees?", "b": "What home loan is possible with a salary of 50000 rupees?"}
+{"id": 496, "split": "test", "kind": "near-miss", "category": "Indian context", "change": "number", "a": "How much home loan can I get on a salary of 50000 rupees?", "b": "How much home loan can I get on a salary of 80000 rupees?"}
+{"id": 497, "split": "dev", "kind": "paraphrase", "category": "Indian context", "a": "What is the difference between CBSE and ICSE?", "b": "How do CBSE and ICSE differ?"}
+{"id": 498, "split": "dev", "kind": "near-miss", "category": "Indian context", "change": "word", "a": "What is the difference between CBSE and ICSE?", "b": "What is the difference between CBSE and the state board?"}
+{"id": 499, "split": "test", "kind": "paraphrase", "category": "Indian context", "a": "How do I say thank you in Telugu?", "b": "What is the Telugu word for thank you?"}
+{"id": 500, "split": "test", "kind": "near-miss", "category": "Indian context", "change": "word", "a": "How do I say thank you in Telugu?", "b": "How do I say thank you in Kannada?"}
+{"id": 501, "split": "dev", "kind": "unrelated", "category": "general knowledge", "a": "What is the capital of France?", "b": "Can you explain the law of cosines?"}
+{"id": 502, "split": "test", "kind": "unrelated", "category": "general knowledge", "a": "How far is the Moon from the Earth?", "b": "Where can I see the tracking of my order?"}
+{"id": 503, "split": "dev", "kind": "unrelated", "category": "general knowledge", "a": "Who painted the Mona Lisa?", "b": "What do I do to upgrade my plan?"}
+{"id": 504, "split": "test", "kind": "unrelated", "category": "general knowledge", "a": "Why is the sky blue?", "b": "What is the reason my card was declined?"}
+{"id": 505, "split": "dev", "kind": "unrelated", "category": "general knowledge", "a": "What is the boiling point of water in Celsius?", "b": "What are the steps to install the app on Android?"}
+{"id": 506, "split": "test", "kind": "unrelated", "category": "general knowledge", "a": "What are the first 10 elements of the periodic table?", "b": "Where do I enter a discount code?"}
+{"id": 507, "split": "dev", "kind": "unrelated", "category": "general knowledge", "a": "How do I remove a coffee stain from a shirt?", "b": "What is the way to block a user?"}
+{"id": 508, "split": "test", "kind": "unrelated", "category": "general knowledge", "a": "What is Stephen Hawking famous for?", "b": "Where can I report a bug?"}
+{"id": 509, "split": "dev", "kind": "unrelated", "category": "general knowledge", "a": "What is inflation in economics?", "b": "Is it possible to export all my projects?"}
+{"id": 510, "split": "test", "kind": "unrelated", "category": "coding", "a": "How do I read a text file in C++?", "b": "Good morning to you"}
+{"id": 511, "split": "dev", "kind": "unrelated", "category": "coding", "a": "How do I add a column to a table in SQL?", "b": "What helps to sleep better at night?"}
+{"id": 512, "split": "test", "kind": "unrelated", "category": "coding", "a": "How do I use map() on an array?", "b": "Which hobby would be good to start?"}
+{"id": 513, "split": "dev", "kind": "unrelated", "category": "coding", "a": "How do I sort a list in Python with a lambda?", "b": "Can you tell me the meaning of life?"}
+{"id": 514, "split": "test", "kind": "unrelated", "category": "coding", "a": "What is the time complexity of binary search?", "b": "Can you give me a leg workout?"}
+{"id": 515, "split": "dev", "kind": "unrelated", "category": "coding", "a": "How do I convert a string to an integer in Python?", "b": "Can we play a word game?"}
+{"id": 516, "split": "test", "kind": "unrelated", "category": "coding", "a": "How do I write a unit test in Java with JUnit?", "b": "Can you motivate me to go to the gym?"}
+{"id": 517, "split": "dev", "kind": "unrelated", "category": "coding", "a": "What is an abstract class in Java?", "b": "Are you a fan of music?"}
+{"id": 518, "split": "test", "kind": "unrelated", "category": "coding", "a": "What does the flag --force do in npm?", "b": "What is the best way to get from Bengaluru to Mysuru?"}
+{"id": 519, "split": "dev", "kind": "unrelated", "category": "math", "a": "Solve x + 5 = 12", "b": "How much tax do I pay on 12 lakh rupees of income?"}
+{"id": 520, "split": "test", "kind": "unrelated", "category": "math", "a": "What is the formula for the volume of a sphere?", "b": "On which date is Diwali in 2026?"}
+{"id": 521, "split": "dev", "kind": "unrelated", "category": "math", "a": "Convert 70 kilograms to pounds", "b": "Can you explain what UPI is?"}
+{"id": 522, "split": "test", "kind": "unrelated", "category": "math", "a": "What is the median of a data set?", "b": "What is the process of applying for an Indian passport?"}
+{"id": 523, "split": "dev", "kind": "unrelated", "category": "math", "a": "What is the Pythagorean theorem?", "b": "When should I visit Ladakh?"}
+{"id": 524, "split": "test", "kind": "unrelated", "category": "math", "a": "What is the slope of a line?", "b": "What is the river in Varanasi?"}
+{"id": 525, "split": "dev", "kind": "unrelated", "category": "math", "a": "What is the 10th Fibonacci number?", "b": "How many square feet are in 1 acre?"}
+{"id": 526, "split": "test", "kind": "unrelated", "category": "math", "a": "How many seconds are in a day?", "b": "Who is the author of Hamlet?"}
+{"id": 527, "split": "dev", "kind": "unrelated", "category": "customer support", "a": "Where is my order?", "b": "Which team won the 2018 FIFA World Cup?"}
+{"id": 528, "split": "test", "kind": "unrelated", "category": "customer support", "a": "How do I turn on notifications?", "b": "Which planet is the biggest in our solar system?"}
+{"id": 529, "split": "dev", "kind": "unrelated", "category": "customer support", "a": "How do I add a new user to my team?", "b": "Why do earthquakes happen?"}
+{"id": 530, "split": "test", "kind": "unrelated", "category": "customer support", "a": "The app shows error 1042, what should I do?", "b": "At what temperature does water boil?"}
+{"id": 531, "split": "dev", "kind": "unrelated", "category": "customer support", "a": "How do I export my data?", "b": "Can you summarise the story of The Matrix?"}
+{"id": 532, "split": "test", "kind": "unrelated", "category": "customer support", "a": "What is included in the free plan?", "b": "What is the daily calorie need of a 30-year-old man?"}
+{"id": 533, "split": "dev", "kind": "unrelated", "category": "customer support", "a": "Is my data encrypted?", "b": "Does Pluto count as a planet?"}
+{"id": 534, "split": "test", "kind": "unrelated", "category": "customer support", "a": "What is your refund policy?", "b": "Which animal is Scotland's national animal?"}
+{"id": 535, "split": "dev", "kind": "unrelated", "category": "chit-chat", "a": "What is your name?", "b": "What is the syntax for creating a class in Ruby?"}
+{"id": 536, "split": "test", "kind": "unrelated", "category": "chit-chat", "a": "I feel sad today", "b": "Explain the left join in SQL"}
+{"id": 537, "split": "dev", "kind": "unrelated", "category": "chit-chat", "a": "How do I make new friends?", "b": "Which features were added in Python 3.12?"}
+{"id": 538, "split": "test", "kind": "unrelated", "category": "chit-chat", "a": "How do I say no politely?", "b": "What is the way to test whether a string is empty in Python?"}
+{"id": 539, "split": "dev", "kind": "unrelated", "category": "chit-chat", "a": "How do I prepare for a job interview?", "b": "What is the CSS to center a div horizontally?"}
+{"id": 540, "split": "test", "kind": "unrelated", "category": "chit-chat", "a": "How can I gain weight?", "b": "What is the way to base64 encode a string in Python?"}
+{"id": 541, "split": "dev", "kind": "unrelated", "category": "chit-chat", "a": "How do I write a cover letter?", "b": "Can you explain dependency injection?"}
+{"id": 542, "split": "test", "kind": "unrelated", "category": "chit-chat", "a": "What is the best way to learn the guitar?", "b": "Get the largest value of a list in Python"}
+{"id": 543, "split": "dev", "kind": "unrelated", "category": "Indian context", "a": "How do I link Aadhaar with PAN?", "b": "What is the way to combine several git commits into one?"}
+{"id": 544, "split": "test", "kind": "unrelated", "category": "Indian context", "a": "What is the old tax regime in India?", "b": "How much is 2 to the 10th power?"}
+{"id": 545, "split": "dev", "kind": "unrelated", "category": "Indian context", "a": "How do I make biryani with onions?", "b": "How do I differentiate sin x?"}
+{"id": 546, "split": "test", "kind": "unrelated", "category": "Indian context", "a": "How many centuries did Sachin Tendulkar score?", "b": "What is a kilogram in ounces?"}
+{"id": 547, "split": "dev", "kind": "unrelated", "category": "Indian context", "a": "How do I get a driving licence in Telangana?", "b": "How do the mean and the median differ?"}
+{"id": 548, "split": "test", "kind": "unrelated", "category": "Indian context", "a": "What are the best places to visit in Goa?", "b": "Compute compound interest for 1000 at 5% over 3 years"}
+{"id": 549, "split": "dev", "kind": "unrelated", "category": "Indian context", "a": "How do I withdraw money from my EPF account?", "b": "Write 3/4 as a decimal number"}
+{"id": 550, "split": "test", "kind": "unrelated", "category": "Indian context", "a": "How do I complain about a wrong electricity bill in Hyderabad?", "b": "How do I calculate the perimeter of a rectangle?"}
+{"id": 551, "split": "test", "kind": "unrelated", "category": "general knowledge", "a": "Who wrote Hamlet?", "b": "I forgot my password, how can I reset it?"}
+{"id": 552, "split": "dev", "kind": "unrelated", "category": "general knowledge", "a": "Who won the FIFA World Cup in 2018?", "b": "What is the process for returning an item?"}
+{"id": 553, "split": "test", "kind": "unrelated", "category": "general knowledge", "a": "What is the largest planet in the solar system?", "b": "I want to delete my account, how do I do that?"}
+{"id": 554, "split": "dev", "kind": "unrelated", "category": "general knowledge", "a": "What causes earthquakes?", "b": "When will order 48213 be delivered?"}
+{"id": 555, "split": "test", "kind": "unrelated", "category": "general knowledge", "a": "What is the boiling point of water?", "b": "Where can I switch the app language?"}
+{"id": 556, "split": "dev", "kind": "unrelated", "category": "general knowledge", "a": "What is the plot of The Matrix?", "b": "What are the steps for upgrading from version 2 to 3?"}
+{"id": 557, "split": "test", "kind": "unrelated", "category": "general knowledge", "a": "How many calories should a 30 year old man eat per day?", "b": "Can I update the shipping address?"}
+{"id": 558, "split": "dev", "kind": "unrelated", "category": "general knowledge", "a": "Is Pluto a planet?", "b": "What is the way to link my account with Slack?"}
+{"id": 559, "split": "test", "kind": "unrelated", "category": "general knowledge", "a": "What is the national animal of Scotland?", "b": "How are you doing?"}
+{"id": 560, "split": "dev", "kind": "unrelated", "category": "coding", "a": "How do I create a class in Ruby?", "b": "What could I give my mother for her birthday?"}
+{"id": 561, "split": "test", "kind": "unrelated", "category": "coding", "a": "What does a left join do in SQL?", "b": "Tell me a fun fact about cats"}
+{"id": 562, "split": "dev", "kind": "unrelated", "category": "coding", "a": "What is new in Python 3.12?", "b": "Thanks for your help"}
+{"id": 563, "split": "test", "kind": "unrelated", "category": "coding", "a": "How do I check if a string is empty in Python?", "b": "Can you plan a trip to Rome for 3 days?"}
+{"id": 564, "split": "dev", "kind": "unrelated", "category": "coding", "a": "How do I center a div horizontally in CSS?", "b": "Which clothes should I wear to a wedding?"}
+{"id": 565, "split": "test", "kind": "unrelated", "category": "coding", "a": "How do I encode a string as base64 in Python?", "b": "Can you write a tagline for my coffee shop?"}
+{"id": 566, "split": "dev", "kind": "unrelated", "category": "coding", "a": "What is dependency injection?", "b": "Do you think I should get a cat?"}
+{"id": 567, "split": "test", "kind": "unrelated", "category": "coding", "a": "How do I find the maximum value in a Python list?", "b": "Which city is the capital of Karnataka?"}
+{"id": 568, "split": "dev", "kind": "unrelated", "category": "coding", "a": "How do I squash commits in git?", "b": "What trains run from Delhi to Mumbai?"}
+{"id": 569, "split": "test", "kind": "unrelated", "category": "math", "a": "What is 2 to the power of 10?", "b": "What is the number of zeros in 1 crore?"}
+{"id": 570, "split": "dev", "kind": "unrelated", "category": "math", "a": "What is the derivative of sin x?", "b": "On which date is Diwali this year?"}
+{"id": 571, "split": "test", "kind": "unrelated", "category": "math", "a": "How many ounces are in a kilogram?", "b": "How much can I send per day with UPI?"}
+{"id": 572, "split": "dev", "kind": "unrelated", "category": "math", "a": "What is the difference between mean and median?", "b": "Who can apply for the UPSC exam?"}
+{"id": 573, "split": "test", "kind": "unrelated", "category": "math", "a": "What is the compound interest on 1000 at 5% for 3 years?", "b": "Which language do people speak in Tamil Nadu?"}
+{"id": 574, "split": "dev", "kind": "unrelated", "category": "math", "a": "What is 3/4 as a decimal?", "b": "Who is the author of India's national anthem?"}
+{"id": 575, "split": "test", "kind": "unrelated", "category": "math", "a": "What is the perimeter of a rectangle?", "b": "What home loan is possible with a salary of 50000 rupees?"}
+{"id": 576, "split": "dev", "kind": "unrelated", "category": "math", "a": "What is the law of cosines?", "b": "What is the height of Mount Everest?"}
+{"id": 577, "split": "test", "kind": "unrelated", "category": "customer support", "a": "How do I track my order?", "b": "Which city hosted the 2012 Summer Olympics?"}
+{"id": 578, "split": "dev", "kind": "unrelated", "category": "customer support", "a": "How do I upgrade my plan?", "b": "Which river in Africa is the longest?"}
+{"id": 579, "split": "test", "kind": "unrelated", "category": "customer support", "a": "Why was my card declined?", "b": "Can you explain photosynthesis?"}
+{"id": 580, "split": "dev", "kind": "unrelated", "category": "customer support", "a": "How do I install the app on Android?", "b": "What mammals are able to lay eggs?"}
+{"id": 581, "split": "test", "kind": "unrelated", "category": "customer support", "a": "How do I use a discount code?", "b": "Who runs Microsoft as CEO?"}
+{"id": 582, "split": "dev", "kind": "unrelated", "category": "customer support", "a": "How do I block a user?", "b": "Which building is the tallest in the world?"}
+{"id": 583, "split": "test", "kind": "unrelated", "category": "customer support", "a": "How do I report a bug?", "b": "What makes an airplane fly?"}
+{"id": 584, "split": "dev", "kind": "unrelated", "category": "customer support", "a": "Can I export all my projects?", "b": "What is the way to reverse a list in Python?"}
+{"id": 585, "split": "test", "kind": "unrelated", "category": "chit-chat", "a": "Good morning", "b": "How can I revert my last git commit?"}
+{"id": 586, "split": "dev", "kind": "unrelated", "category": "chit-chat", "a": "How can I sleep better at night?", "b": "Explain the useEffect hook in React"}
+{"id": 587, "split": "test", "kind": "unrelated", "category": "chit-chat", "a": "What is a good hobby to start?", "b": "What are the steps to install Node.js 20?"}
+{"id": 588, "split": "dev", "kind": "unrelated", "category": "chit-chat", "a": "What is the meaning of life?", "b": "How do processes and threads differ?"}
+{"id": 589, "split": "test", "kind": "unrelated", "category": "chit-chat", "a": "Give me a workout for my legs", "b": "What is the way to deploy a container on AWS?"}
+{"id": 590, "split": "dev", "kind": "unrelated", "category": "chit-chat", "a": "Play a word game with me", "b": "Run a process in the background on Linux"}
+{"id": 591, "split": "test", "kind": "unrelated", "category": "chit-chat", "a": "Motivate me to go to the gym", "b": "What is the way to allow CORS in an Express app?"}
+{"id": 592, "split": "dev", "kind": "unrelated", "category": "chit-chat", "a": "Do you like music?", "b": "What is the way to delete duplicates in a Python list?"}
+{"id": 593, "split": "test", "kind": "unrelated", "category": "Indian context", "a": "How do I travel from Bengaluru to Mysuru?", "b": "How much is 15 percent of 200?"}
+{"id": 594, "split": "dev", "kind": "unrelated", "category": "Indian context", "a": "What is the tax on an income of 12 lakh rupees?", "b": "How much is the factorial of 7?"}
+{"id": 595, "split": "test", "kind": "unrelated", "category": "Indian context", "a": "When is Diwali in 2026?", "b": "Differentiate x squared"}
+{"id": 596, "split": "dev", "kind": "unrelated", "category": "Indian context", "a": "What is UPI?", "b": "What is 100 degrees Fahrenheit in Celsius?"}
+{"id": 597, "split": "test", "kind": "unrelated", "category": "Indian context", "a": "How do I apply for an Indian passport?", "b": "Explain the standard deviation"}
+{"id": 598, "split": "dev", "kind": "unrelated", "category": "Indian context", "a": "What is the best time to visit Ladakh?", "b": "How do I calculate compound interest?"}
+{"id": 599, "split": "test", "kind": "unrelated", "category": "Indian context", "a": "Which river flows through Varanasi?", "b": "What is the way to multiply matrices?"}
+{"id": 600, "split": "dev", "kind": "unrelated", "category": "Indian context", "a": "How much is 1 acre in square feet?", "b": "A shirt is 40 dollars after a 20% discount, what did it cost before?"}

@@ -138,6 +138,18 @@ importers:
         specifier: '4'
         version: 4.6.7
 
+  tests:
+    dependencies:
+      '@relay/gateway':
+        specifier: workspace:^
+        version: link:../apps/gateway
+      pino:
+        specifier: '10'
+        version: 10.4.0
+      zod:
+        specifier: '4'
+        version: 4.6.7
+
 packages:
 
   '@balena/dockerignore@1.0.2':

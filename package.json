@@ -22,6 +22,7 @@
     "db:migrate": "pnpm --filter \"@relay/gateway...\" run build && node --env-file-if-exists=.env apps/gateway/dist/db/cli.js migrate",
     "db:seed": "pnpm --filter \"@relay/gateway...\" run build && node --env-file-if-exists=.env apps/gateway/dist/db/cli.js seed",
     "db:reset": "pnpm --filter \"@relay/gateway...\" run build && node --env-file-if-exists=.env apps/gateway/dist/db/cli.js reset",
+    "eval:cache": "pnpm --filter \"@relay/gateway...\" run build && node tests/cache-eval/eval.ts",
     "test:int": "pnpm --filter @relay/mock-llm... run build && pnpm --filter @relay/gateway run test:int",
     "model:download": "pnpm --filter \"@relay/gateway...\" run build && node apps/gateway/dist/embeddings/download.js"
   },

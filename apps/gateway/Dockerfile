@@ -12,6 +12,10 @@ COPY apps/mock-llm apps/mock-llm
 COPY apps/gateway apps/gateway
 RUN pnpm --filter "@relay/gateway..." run build \
   && pnpm --filter @relay/gateway deploy --prod --ignore-scripts /app
+# The ONNX packages contain builds for all systems and for browsers. Only one is used here.
+RUN find /app/node_modules/.pnpm/onnxruntime-node@*/node_modules/onnxruntime-node/bin \
+    -mindepth 3 -maxdepth 3 -type d ! -path "*/linux/$(node -p process.arch)" -exec rm -r {} + \
+  && find /app/node_modules/.pnpm/onnxruntime-web@* -type f \( -name '*.wasm' -o -name '*.map' \) -delete
 # The model becomes part of the image, so a running container never downloads anything.
 RUN EMBED_MODEL_DIR=/models node /app/dist/embeddings/download.js
 

@@ -1,0 +1,14 @@
+{
+  "name": "@relay/tests",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@relay/gateway": "workspace:^",
+    "pino": "10",
+    "zod": "4"
+  }
+}

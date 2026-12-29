@@ -1,3 +1,5 @@
+import { haveOpposites, haveSameUnits, haveSwappedDirection } from './word-rules.js';
+
 /**
  * Embeddings place "capital of France" and "capital of Germany" close together. This guard
  * looks at the details that change an answer, and accepts a cached one only if both questions
@@ -10,6 +12,9 @@ export function sameCriticalTokens(a: string, b: string): boolean {
     sameSet(left.numbers, right.numbers) &&
     left.negated === right.negated &&
     left.excludes === right.excludes &&
+    haveSameUnits(left.words, right.words) &&
+    !haveOpposites(left.words, right.words) &&
+    !haveSwappedDirection(left.sequence, right.sequence) &&
     covers(right, left) &&
     covers(left, right)
   );
@@ -19,6 +24,8 @@ interface Analysis {
   /** Lowercase, for comparing whole phrases. */
   text: string;
   words: Set<string>;
+  /** The same words in their order. */
+  sequence: string[];
   numbers: Set<string>;
   negated: boolean;
   excludes: boolean;
@@ -38,6 +45,9 @@ const IDENTIFIER =
   /[\p{L}\p{N}_$]+(?:[._/][\p{L}\p{N}_$]+)+|\b\p{Ll}+\p{Lu}[\p{L}\p{N}]*|\b\w+\(\)/gu;
 /** Also keeps the signs in names such as C++ and C#. */
 const WORD = /[\p{L}\p{N}][\p{L}\p{M}\p{N}_'’-]*[+#]*/gu;
+/** An amount with a currency sign equals one with the name of the currency. */
+const CURRENCY_SIGN = /[₹$€](?=\s?\d)/g;
+const CURRENCIES: Record<string, string> = { '₹': 'rupees', $: 'dollars', '€': 'euros' };
 const OUTSIDE_LATIN = /[^\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/u;
 
 /** "One" is missing on purpose, because it is rarely meant as a number. */
@@ -57,19 +67,21 @@ function analyse(text: string): Analysis {
   const numbers = new Set(
     Array.from(text.matchAll(NUMBER), ([number]) => String(Number(number.replaceAll(',', '')))),
   );
-  const words = new Set<string>();
+  const sequence: string[] = [];
   const names = new Set<string>();
   for (const { 0: raw, index } of text.matchAll(WORD)) {
     const word = normalise(raw);
-    words.add(word);
+    sequence.push(word);
     const number = NUMBER_WORDS.get(word);
     if (number) numbers.add(number);
     if (OUTSIDE_LATIN.test(raw)) names.add(word);
     else if (/^\p{Lu}/u.test(raw) && word !== 'i' && !startsSentence(text, index)) names.add(word);
   }
+  const currencies = Array.from(text.matchAll(CURRENCY_SIGN), ([sign]) => CURRENCIES[sign] ?? sign);
   return {
     text: text.toLowerCase(),
-    words,
+    words: new Set([...sequence, ...currencies]),
+    sequence,
     numbers,
     negated: NEGATION.test(text),
     excludes: EXCLUSION.test(text),

@@ -13,7 +13,7 @@ describe('loadConfig', () => {
   it('applies defaults and converts numbers', () => {
     expect(loadConfig({ ...valid, PORT: '9000' })).toMatchObject({
       PORT: 9000,
-      SEMANTIC_THRESHOLD: 0.95,
+      SEMANTIC_THRESHOLD: 0.89,
       MAX_ATTEMPTS: 3,
     });
   });

@@ -17,6 +17,13 @@ describe('sameCriticalTokens', () => {
     ['No change here. Thanks', 'Thanks, there is no change here'],
     ['भारत की राजधानी क्या है?', 'भारत की राजधानी क्या है'],
     ['one more question', 'another question'],
+    ['Convert 10 km to miles', 'How many miles are 10 kilometres?'],
+    ['Is 5kg too heavy?', 'Is 5 kilograms too heavy?'],
+    ['What does $20 buy?', 'What can 20 dollars buy?'],
+    ['Get to Mysuru from Bengaluru', 'How to get from Bengaluru to Mysuru'],
+    ['Delete a file', 'Remove a file'],
+    ['Convert text to a number', 'Turn text into a number'],
+    ['Turn on the enabled feature', 'Turn on the feature'],
   ])('accepts %j and %j', (a, b) => {
     expect(sameCriticalTokens(a, b)).toBe(true);
     expect(sameCriticalTokens(b, a)).toBe(true);
@@ -43,6 +50,14 @@ describe('sameCriticalTokens', () => {
     ['another call', 'What does open() do?', 'What does close() do?'],
     ['another placeholder', 'Write to ⟦EMAIL_1⟧', 'Write to ⟦EMAIL_2⟧'],
     ['other Hindi words', 'भारत की राजधानी क्या है?', 'नेपाल की राजधानी क्या है?'],
+    ['the opposite direction', 'Fly from Delhi to Mumbai', 'Fly from Mumbai to Delhi'],
+    ['swapped types', 'Convert a string to an integer', 'Convert an integer to a string'],
+    ['a swapped comparison', 'Is gold heavier than lead?', 'Is lead heavier than gold?'],
+    ['the opposite action', 'How do I enable dark mode?', 'How do I disable dark mode?'],
+    ['the opposite end', 'Find the largest value', 'Find the smallest value'],
+    ['another unit', 'Is 5 km far?', 'Is 5 miles far?'],
+    ['a missing unit', 'How tall is it in feet?', 'How tall is it?'],
+    ['another currency', 'What does $20 buy?', 'What does €20 buy?'],
     ['an extra name', 'Trains to Pune', 'Trains to Pune from Mumbai'],
   ])('rejects %s', (_name, a, b) => {
     expect(sameCriticalTokens(a, b)).toBe(false);

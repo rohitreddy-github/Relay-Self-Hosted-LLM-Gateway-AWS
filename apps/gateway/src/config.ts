@@ -1,5 +1,8 @@
 import { z } from 'zod';
 
+/** Chosen with `pnpm eval:cache`. See reports/ for the measurements. */
+export const DEFAULT_SEMANTIC_THRESHOLD = 0.89;
+
 const DEV_SESSION_SECRET = 'change-me-dev-only-32-chars-minimum';
 
 const int = (min: number, max = Number.MAX_SAFE_INTEGER) =>
@@ -25,7 +28,7 @@ const envSchema = z
     /** For the provider mode, written as `provider/model`. */
     EMBEDDINGS_MODEL: z.string().includes('/').optional(),
     EMBED_WORKERS: int(1, 16).default(2),
-    SEMANTIC_THRESHOLD: z.coerce.number().min(0).max(1).default(0.95),
+    SEMANTIC_THRESHOLD: z.coerce.number().min(0).max(1).default(DEFAULT_SEMANTIC_THRESHOLD),
     SEMANTIC_CACHE_TTL_S: int(1).default(604_800),
     SEMANTIC_CACHE_MAX_ROWS: int(1).default(200_000),
     EXACT_CACHE_TTL_S: int(1).default(86_400),

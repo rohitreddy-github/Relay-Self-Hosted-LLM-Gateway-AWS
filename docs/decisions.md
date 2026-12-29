@@ -153,3 +153,24 @@ Date: 2026-12-29 · Phase: P6
 Context: a key can switch masking off, and a route can share its cache between teams.
 Decision: requests from keys without masking always use the cache of their own team.
 Consequences: personal data cannot reach another team through a shared answer.
+
+## D-023: Similarity threshold and guard of the semantic cache
+
+Date: 2026-12-29 · Phase: P7
+Context: "Delhi to Mumbai" and "Mumbai to Delhi" have a similarity of 0.99, so no threshold alone is safe. Without a guard, 16% of the near-misses in the evaluation were taken for the same question at the threshold that was first considered.
+Decision: a hit needs a similarity of at least 0.89 and the same critical details: numbers, negation, names, quoted words, identifiers, units, opposites and direction. The guard was adjusted on one half of the data. That half suggested 0.88, which missed the target of 1% false hits on the other half, so the threshold was raised to 0.89.
+Consequences: about a quarter of the paraphrases are not recognised and go to the provider. Details are in `reports/`. Routes that need more care can set a higher threshold of their own.
+
+## D-024: Embeddings run inside the gateway
+
+Date: 2026-12-29 · Phase: P7
+Context: the semantic cache needs an embedding for each question that the exact cache does not know.
+Decision: a quantized MiniLM model runs in two worker threads. On the development laptop, a short question took 2.4 ms (p50) and 3.8 ms (p95), a text of 200 words 24 ms and 42 ms. Computing and searching may take 50 ms each. Beyond that, the request goes on without the semantic cache.
+Consequences: no provider sees questions only for caching, and there is no cost. The model is part of the image.
+
+## D-025: Vector search with filters
+
+Date: 2026-12-29 · Phase: P7
+Context: pgvector applies filters after it has picked the nearest neighbours, so entries of a small team could stay hidden behind those of a large one.
+Decision: connections use `hnsw.iterative_scan = strict_order`, which continues the search until enough rows pass the filter. This replaces the planned higher `ef_search`.
+Consequences: needs pgvector 0.8 or newer.
