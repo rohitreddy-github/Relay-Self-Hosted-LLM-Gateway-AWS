@@ -10,8 +10,8 @@
 | P5    | PII masking                                 | Done    |
 | P6    | Exact cache                                 | Done    |
 | P7    | Semantic cache                              | Done    |
-| P8    | Routing, circuit breakers, failover         | Next    |
-| P9    | Admin API                                   | Planned |
+| P8    | Routing, circuit breakers, failover         | Done    |
+| P9    | Admin API                                   | Next    |
 | P10   | Dashboard                                   | Planned |
 | P11   | End-to-end and chaos tests                  | Planned |
 | P12   | Benchmarks and load                         | Planned |
