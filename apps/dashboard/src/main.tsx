@@ -3,6 +3,7 @@ import { QueryCache, QueryClient, QueryClientProvider, useQuery } from '@tanstac
 import { lazy, StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
+import { config } from 'zod';
 import { Shell } from './components/shell.js';
 import { ErrorNote } from './components/ui.js';
 import { Login } from './features/login.js';
@@ -73,6 +74,8 @@ function App() {
   );
 }
 
+// Compiled schemas need `eval`, which the content security policy forbids.
+config({ jitless: true });
 restoreTheme();
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

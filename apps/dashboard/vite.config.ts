@@ -5,6 +5,8 @@ import { defineConfig } from 'vite';
 const gateway = process.env.GATEWAY_URL ?? 'http://localhost:8080';
 
 export default defineConfig({
+  // The content security policy only allows fonts from files.
+  build: { assetsInlineLimit: 0 },
   plugins: [react(), tailwindcss()],
   server: {
     port: 5173,
