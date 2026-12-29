@@ -1,6 +1,6 @@
 import type { AdminUser } from '@relay/shared';
 import { QueryCache, QueryClient, QueryClientProvider, useQuery } from '@tanstack/react-query';
-import { StrictMode } from 'react';
+import { lazy, StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import { Shell } from './components/shell.js';
@@ -9,6 +9,8 @@ import { Login } from './features/login.js';
 import { api, ApiError } from './lib/api.js';
 import { restoreTheme } from './lib/theme.js';
 import './styles/index.css';
+
+const Overview = lazy(() => import('./features/overview.js'));
 
 const isSignedOut = (error: unknown) => error instanceof ApiError && error.status === 401;
 
@@ -48,6 +50,7 @@ function App() {
   return (
     <Routes>
       <Route element={<Shell user={me.data} />}>
+        <Route index element={<Overview />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
