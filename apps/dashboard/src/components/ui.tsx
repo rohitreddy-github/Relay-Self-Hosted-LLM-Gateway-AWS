@@ -316,7 +316,7 @@ export function Page({
 /** Scrolls sideways on narrow screens instead of squeezing the columns. */
 export function Table({ head, children }: { head: ReactNode[]; children: ReactNode }) {
   return (
-    <div className="overflow-x-auto">
+    <div className="relative overflow-x-auto">
       <table className="w-full border-collapse [&_td]:px-3 [&_td]:py-2 [&_td:first-child]:pl-4 [&_td:last-child]:pr-4 [&_th]:px-3 [&_th]:py-2 [&_th:first-child]:pl-4 [&_th:last-child]:pr-4">
         <thead>
           <tr className="border-b border-line whitespace-nowrap">
