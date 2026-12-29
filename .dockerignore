@@ -1,0 +1,12 @@
+**/node_modules
+**/dist
+**/coverage
+**/*.log
+.git
+.claude
+.local
+.env
+.env.*
+RELAY_SPEC.md
+docs
+reports

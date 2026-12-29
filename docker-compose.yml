@@ -30,7 +30,35 @@ services:
       timeout: 3s
       retries: 10
 
-  # mock-a and mock-b are added in P1, gateway in P3 and dashboard in P10.
+  # Fast and, by its made-up price, expensive.
+  mock-a:
+    build: &mock-build
+      context: .
+      dockerfile: apps/mock-llm/Dockerfile
+    image: relay-mock-llm
+    environment:
+      MOCK_NAME: mock-a
+      TTFT_MS: '150'
+      TOKENS_PER_S: '80'
+      ALLOW_HEADER_CONTROL: 'true'
+    ports:
+      - '127.0.0.1:4001:4000'
+    mem_limit: 128m
+
+  # Slower and cheaper, so routing strategies have a visible effect.
+  mock-b:
+    build: *mock-build
+    image: relay-mock-llm
+    environment:
+      MOCK_NAME: mock-b
+      TTFT_MS: '300'
+      TOKENS_PER_S: '40'
+      ALLOW_HEADER_CONTROL: 'true'
+    ports:
+      - '127.0.0.1:4002:4000'
+    mem_limit: 128m
+
+  # The gateway is added in P3 and the dashboard in P10.
 
 volumes:
   postgres-data:
