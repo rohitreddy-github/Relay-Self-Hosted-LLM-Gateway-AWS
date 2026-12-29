@@ -1,0 +1,45 @@
+/* One meaning per colour: green is healthy or saved, amber is a warning, red is a failure. */
+:root {
+  color-scheme: dark;
+  --bg: #0e0f11;
+  --panel: #15171a;
+  --raised: #1d2024;
+  --line: #ffffff14;
+  --control: #ffffff66;
+  --text: #e8e6e1;
+  --dim: #a09c94;
+  --good: #3ddc97;
+  --good-2: #1f9d68;
+  --warn: #f2b544;
+  --bad: #f2545b;
+  --on-good: #06281a;
+  /* Categories such as providers. The order is checked for colour blindness. */
+  --cat-1: #338ced;
+  --cat-2: #e24d8b;
+  --cat-3: #9887ef;
+  --cat-4: #d28e05;
+  --cat-5: #00a888;
+  --neutral: #6d737b;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f3f4f5;
+  --panel: #ffffff;
+  --raised: #eceef0;
+  --line: #0000001a;
+  --control: #00000080;
+  --text: #17191c;
+  --dim: #595e65;
+  --good: #087a4b;
+  --good-2: #4caf84;
+  --warn: #8f5d00;
+  --bad: #c0303a;
+  --on-good: #ffffff;
+  --cat-1: #257de0;
+  --cat-2: #ee7fac;
+  --cat-3: #6a4ce2;
+  --cat-4: #f2a600;
+  --cat-5: #00b894;
+  --neutral: #858b93;
+}

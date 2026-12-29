@@ -10,5 +10,9 @@
     "@relay/gateway": "workspace:^",
     "pino": "10",
     "zod": "4"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "1"
   }
 }

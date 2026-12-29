@@ -4,12 +4,12 @@ import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
   {
-    ignores: ['**/dist/**', '**/coverage/**', '**/node_modules/**', '**/cdk.out/**'],
+    ignores: ['**/dist/**', '**/coverage/**', '**/node_modules/**', '**/cdk.out/**', '.local/**'],
   },
   js.configs.recommended,
   {
     files: ['**/*.{ts,tsx}'],
-    ignores: ['**/vitest*.ts'],
+    ignores: ['**/vitest*.ts', '**/vite.config.ts'],
     extends: [tseslint.configs.recommendedTypeChecked],
     languageOptions: {
       parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname },
