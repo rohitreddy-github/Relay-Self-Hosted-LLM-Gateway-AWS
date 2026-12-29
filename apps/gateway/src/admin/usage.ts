@@ -3,6 +3,7 @@ import {
   summaryQuerySchema,
   timeseriesQuerySchema,
   type RequestPage,
+  type RequestView,
   type Timeseries,
   type UsageSummary,
 } from '@relay/shared';
@@ -11,7 +12,8 @@ import type { FastifyInstance } from 'fastify';
 import type { z } from 'zod';
 import { apiKeys, requests, teams } from '../db/schema.js';
 import { RelayError } from '../lib/errors.js';
-import { parseBody } from '../lib/validate.js';
+import { parseBody, parseId } from '../lib/validate.js';
+import { found } from './errors.js';
 import type { AdminDependencies } from './index.js';
 
 const DAY_MS = 86_400_000;
@@ -105,10 +107,9 @@ export function registerUsage(app: FastifyInstance, { db }: AdminDependencies): 
     };
   });
 
-  app.get('/requests', async (request): Promise<RequestPage> => {
-    const query = parseBody(requestQuerySchema, request.query);
-    const { apiKeyId: _apiKeyId, teamId: _teamId, ...columns } = getTableColumns(requests);
-    const rows = await db
+  const { apiKeyId: _apiKeyId, teamId: _teamId, ...columns } = getTableColumns(requests);
+  const selectRequests = () =>
+    db
       .select({
         ...columns,
         keyPrefix: apiKeys.prefix,
@@ -117,7 +118,18 @@ export function registerUsage(app: FastifyInstance, { db }: AdminDependencies): 
       })
       .from(requests)
       .leftJoin(apiKeys, eq(apiKeys.id, requests.apiKeyId))
-      .leftJoin(teams, eq(teams.id, requests.teamId))
+      .leftJoin(teams, eq(teams.id, requests.teamId));
+
+  /** Requests are saved in batches, so a new one shows up after about half a second. */
+  app.get('/requests/:id', async (request): Promise<RequestView> => {
+    const [row] = await selectRequests().where(eq(requests.id, parseId(request.params)));
+    const { createdAt, ...rest } = found(row);
+    return { ...rest, createdAt: createdAt.toISOString() };
+  });
+
+  app.get('/requests', async (request): Promise<RequestPage> => {
+    const query = parseBody(requestQuerySchema, request.query);
+    const rows = await selectRequests()
       .where(
         and(
           matching(query, toRange(query)),

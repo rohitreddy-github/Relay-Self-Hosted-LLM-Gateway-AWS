@@ -33,6 +33,8 @@ export function registerCache(
       db
         .select({
           id: entries.id,
+          namespace: entries.namespace,
+          teamName: teams.name,
           queryText: sql<string>`left(${entries.queryText}, ${MAX_QUERY_CHARS}::int)`,
           routeAlias: entries.routeAlias,
           hits: entries.hits,
@@ -40,6 +42,7 @@ export function registerCache(
           expiresAt: entries.expiresAt,
         })
         .from(entries)
+        .leftJoin(teams, eq(sql`${teams.id}::text`, entries.namespace))
         .where(live)
         .orderBy(desc(entries.hits), desc(entries.id))
         .limit(TOP_ENTRIES),

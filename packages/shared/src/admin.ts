@@ -321,6 +321,8 @@ export interface CacheStats {
   /** Most used questions, with personal data masked. */
   top: {
     id: string;
+    namespace: string;
+    teamName: string | null;
     queryText: string;
     routeAlias: string;
     hits: number;

@@ -193,6 +193,9 @@ describe('the request log', () => {
     expect(page.items).toMatchObject([
       { keyName: 'support-demo', keyPrefix: support.prefix, teamName: 'support', savedMicro: 70 },
     ]);
+    const [item] = page.items;
+    expect(await get(`/requests/${item?.id}`)).toEqual(item);
+    expect((await call(`/requests/${uuidv7()}`)).status).toBe(404);
     const count = async (filter: Record<string, string>) =>
       (await get<RequestPage>('/requests', { ...range, ...filter })).items.length;
     expect(await count({ provider: 'mock-a' })).toBe(2);
