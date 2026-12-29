@@ -7,8 +7,8 @@
 | P2    | Gateway skeleton, config, database          | Done    |
 | P3    | Providers and the basic proxy path          | Done    |
 | P4    | Limits and budgets                          | Done    |
-| P5    | PII masking                                 | Next    |
-| P6    | Exact cache                                 | Planned |
+| P5    | PII masking                                 | Done    |
+| P6    | Exact cache                                 | Next    |
 | P7    | Semantic cache                              | Planned |
 | P8    | Routing, circuit breakers, failover         | Planned |
 | P9    | Admin API                                   | Planned |
@@ -26,6 +26,10 @@ On 2026-12-29, on the development machine with Docker Compose:
 - Migrations and seed run against PostgreSQL 16 with pgvector and can be repeated safely.
 - The daily totals match the sum of the single requests.
 - Stopping the gateway in the middle of a stream lets the stream finish, saves its usage and exits with code 0.
+
+## Known issues
+
+- The gateway unit tests stalled twice on 2026-12-29 without printing which test was running. Ten or more later runs were clean, so the cause is unknown. No test timeout fired, which points to code that blocks the thread, possibly the in-process database. The suite now prints every test, so that the next stall can be located.
 
 ## Not verified yet
 

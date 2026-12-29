@@ -111,3 +111,24 @@ Date: 2026-12-29 · Phase: P4
 Context: integration tests need the gateway's internals to start several instances and change keys.
 Decision: files named `*.int.test.ts` in `apps/gateway/src` run with `pnpm test:int` against PostgreSQL and Redis containers.
 Consequences: `tests/` holds only suites that treat the system as a black box.
+
+## D-017: What counts as personal data
+
+Date: 2026-12-29 · Phase: P5
+Context: patterns alone produce many false findings, for example every long number looks like a card.
+Decision: cards, Aadhaar numbers and IBANs must pass their checksum. UPI ids must end in a known handle. The longest finding wins, then the more specific type.
+Consequences: names, addresses and other free text are not detected. A ten-digit number that starts with 6 to 9 is treated as a phone number even if it is an order number.
+
+## D-018: Placeholders typed by the client
+
+Date: 2026-12-29 · Phase: P5
+Context: a prompt can already contain text such as `⟦EMAIL_1⟧`.
+Decision: such names are skipped when Relay numbers its own placeholders.
+Consequences: an answer never shows a value where the client had written a placeholder.
+
+## D-019: Tool calls are masked and restored as well
+
+Date: 2026-12-29 · Phase: P5
+Context: tool call arguments and tool results contain the same kind of data as messages.
+Decision: they are masked like message text. Restored values are escaped, because arguments are JSON inside a string.
+Consequences: tools receive the real values. Tool definitions are not masked, because they are parameters and not messages.
