@@ -64,6 +64,7 @@ export async function startTestGateway(services: TestServices = {}): Promise<Tes
     registry,
     rateLimiter: new RateLimiter(redis, logger),
     budgets: new BudgetGuard(redis, logger),
+    piiSystemNote: true,
     onFinished: (record) => records.push(record),
   });
   const url = await listen(app);

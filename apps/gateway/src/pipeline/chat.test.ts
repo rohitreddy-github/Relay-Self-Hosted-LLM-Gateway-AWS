@@ -250,3 +250,73 @@ describe('request records', () => {
     expect(JSON.stringify(record)).not.toContain('What is Relay');
   });
 });
+
+describe('personal data', () => {
+  const values = {
+    email: 'priya@example.com',
+    phone: '+91 98765 43210',
+    card: '4111 1111 1111 1111',
+    aadhaar: '5016 6131 8603',
+    pan: 'ABCPE1234F',
+  };
+  const personal = {
+    messages: [
+      { role: 'system', content: `Support for ${values.email}` },
+      { role: 'user', content: Object.values(values).join(' | ') },
+    ],
+  };
+  const upstream = async () => JSON.stringify(await gateway.received('mock-a'));
+  const setMode = async (key: string, piiMode: 'off' | 'mask' | 'block') => {
+    await gateway.db
+      .update(apiKeys)
+      .set({ piiMode })
+      .where(eq(apiKeys.keyHash, hashApiKey(key)));
+    await announceKeyChange(gateway.redis);
+  };
+
+  it.each([false, true])(
+    'never reaches the provider but returns to the client (stream: %s)',
+    async (stream) => {
+      const response = await chat({ ...personal, stream });
+      const body = await response.text();
+      const text = stream
+        ? sseData(body)
+            .filter((item) => item !== '[DONE]')
+            .map((item) => chatChunkSchema.parse(JSON.parse(item)).choices[0]?.delta.content ?? '')
+            .join('')
+        : chatResponseSchema.parse(JSON.parse(body)).choices[0]?.message.content;
+      // The mock provider repeats every placeholder it receives.
+      expect(text?.startsWith(Object.values(values).join(' '))).toBe(true);
+      expect(text).not.toContain('⟦');
+
+      const received = await upstream();
+      for (const value of Object.values(values)) expect(received).not.toContain(value);
+      expect(received).toContain('⟦CARD_1⟧');
+      expect(received).toContain('Keep placeholders exactly as written');
+      expect(await lastRecord()).toMatchObject({ status: 'ok', piiMaskedCount: 5 });
+      expect(JSON.stringify(gateway.records)).not.toContain(values.email);
+    },
+  );
+
+  it('is refused in block mode and passed on in off mode', async () => {
+    const key = gateway.keys.support!;
+    await setMode(key, 'block');
+    const refused = await chat(personal, { key });
+    expect(refused.status).toBe(400);
+    const body = await refused.text();
+    expect(errorResponseSchema.parse(JSON.parse(body)).error.code).toBe('pii_detected');
+    expect(body).not.toContain(values.email);
+    expect((await gateway.stats('mock-a')).total).toBe(0);
+    expect(await lastRecord()).toMatchObject({ status: 'rejected', errorCode: 'pii_detected' });
+
+    await setMode(key, 'off');
+    await chat(personal, { key });
+    expect(await upstream()).toContain(values.email);
+    await setMode(key, 'mask');
+  });
+
+  it('gets no system note when nothing was masked', async () => {
+    await chat();
+    expect(await gateway.received('mock-a')).toMatchObject([{ messages }]);
+  });
+});

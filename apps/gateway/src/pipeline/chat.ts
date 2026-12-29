@@ -7,6 +7,8 @@ import type { ProviderRegistry } from '../providers/registry.js';
 import type { Authenticator, AuthContext } from './auth.js';
 import type { BudgetGuard, BudgetReservation } from './budgets.js';
 import { execute } from './execute.js';
+import { maskMessages } from './pii/mask.js';
+import { AnswerRestorer, encodeForJson, restoreText } from './pii/restore.js';
 import { mayUseRoute, parseChatRequest, selectRoute, toUnified } from './normalise.js';
 import {
   chatCompletion,
@@ -26,6 +28,8 @@ export interface ChatDependencies {
   registry: ProviderRegistry;
   rateLimiter: RateLimiter;
   budgets: BudgetGuard;
+  /** Tells the model to keep placeholders when personal data was masked. */
+  piiSystemNote: boolean;
   /** Receives one record for every authenticated request, after its response has ended. */
   onFinished: (record: RequestRecord) => void;
 }
@@ -88,8 +92,15 @@ export function registerPublicRoutes(app: FastifyInstance, deps: ChatDependencie
       budget = await budgets.reserve(auth, Math.max(0, ...costs));
       record.timings.limits = elapsed() - record.timings.auth!;
 
+      const piiStartedAt = elapsed();
+      const { messages, map: pii } = maskMessages(body.messages, auth.key.piiMode, {
+        addNote: deps.piiSystemNote,
+      });
+      record.piiMaskedCount = pii.size;
+      record.timings.pii = elapsed() - piiStartedAt;
+
       record.status = 'error';
-      const call = await execute(route, toUnified(body), clientGone.signal);
+      const call = await execute(route, { ...toUnified(body), messages }, clientGone.signal);
       upstreamWaitMs = call.waitedMs;
       const { target } = call;
       Object.assign(record, {
@@ -119,13 +130,20 @@ export function registerPublicRoutes(app: FastifyInstance, deps: ChatDependencie
         writer = new ChatStreamWriter(reply.raw, meta, headers);
       }
 
+      // Stays masked. Only what goes to the client is restored.
       let text = '';
       let finish: FinishReason = 'stop';
       let reported: { promptTokens: number; completionTokens: number } | undefined;
       const toolCalls = new ToolCallCollector();
+      const restorer = new AnswerRestorer(pii);
+      const sendHeldBack = async (stream: ChatStreamWriter) => {
+        const rest = restorer.flush();
+        if (rest.text) await stream.text(rest.text);
+        if (rest.toolCalls.length > 0) await stream.toolCalls(rest.toolCalls);
+      };
       const countUsage = () => {
         const { promptTokens, completionTokens } = reported ?? {
-          promptTokens: countPromptTokens(body.messages),
+          promptTokens: countPromptTokens(messages),
           completionTokens: countTokens(text + toolCalls.text()),
         };
         Object.assign(record, {
@@ -141,10 +159,11 @@ export function registerPublicRoutes(app: FastifyInstance, deps: ChatDependencie
         for await (const event of call.events) {
           if (event.type === 'delta') {
             text += event.text;
-            await writer?.text(event.text);
+            const visible = restorer.text(event.text);
+            if (visible) await writer?.text(visible);
           } else if (event.type === 'tool_call_delta') {
             toolCalls.add(event.raw);
-            await writer?.toolCalls(event.raw);
+            await writer?.toolCalls(restorer.toolCalls(event.raw));
           } else if (event.type === 'finish') {
             finish = event.reason;
           } else {
@@ -157,17 +176,31 @@ export function registerPublicRoutes(app: FastifyInstance, deps: ChatDependencie
         const interrupted = new RelayError('upstream_interrupted', { cause: error });
         if (!writer) throw interrupted;
         recordError(record, interrupted);
+        await sendHeldBack(writer);
         writer.fail(interrupted);
         return await reply;
       }
 
       const usage = countUsage();
       if (writer) {
+        await sendHeldBack(writer);
         await writer.finish(finish, body.stream_options?.include_usage ? usage : undefined);
       } else {
-        await reply
-          .headers(headers)
-          .send(chatCompletion(meta, { text, toolCalls: toolCalls.result(), finish, usage }));
+        const restoredCalls = toolCalls.result().map((toolCall) => ({
+          ...toolCall,
+          function: {
+            ...toolCall.function,
+            arguments: restoreText(toolCall.function.arguments, pii, encodeForJson),
+          },
+        }));
+        await reply.headers(headers).send(
+          chatCompletion(meta, {
+            text: restoreText(text, pii),
+            toolCalls: restoredCalls,
+            finish,
+            usage,
+          }),
+        );
       }
       record.status = 'ok';
       return await reply;

@@ -17,6 +17,10 @@ const envSchema = z
     REDIS_URL: z.url({ protocol: /^rediss?$/ }),
     SESSION_SECRET: z.string().min(32),
     DASHBOARD_ORIGIN: z.url().default('http://localhost:5173'),
+    PII_SYSTEM_NOTE: z
+      .enum(['true', 'false'])
+      .default('true')
+      .transform((value) => value === 'true'),
     EMBEDDINGS_MODE: z.enum(['local', 'provider']).default('local'),
     EMBED_WORKERS: int(1, 16).default(2),
     SEMANTIC_THRESHOLD: z.coerce.number().min(0).max(1).default(0.95),

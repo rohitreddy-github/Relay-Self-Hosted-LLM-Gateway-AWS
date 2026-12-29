@@ -14,3 +14,9 @@ export const usageDropped = new Counter({
   help: 'Usage records lost because the queue was full',
   registers: [metricsRegistry],
 });
+
+export const piiUnresolved = new Counter({
+  name: 'relay_pii_placeholders_unresolved_total',
+  help: 'Placeholders in answers that did not belong to the request',
+  registers: [metricsRegistry],
+});

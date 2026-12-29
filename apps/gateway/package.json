@@ -10,7 +10,7 @@
     "start": "node dist/index.js",
     "dev": "tsc -p tsconfig.build.json && node --env-file-if-exists=../../.env dist/index.js",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run --reporter=verbose",
     "test:int": "vitest run --config vitest.int.config.ts"
   },
   "dependencies": {

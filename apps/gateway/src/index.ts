@@ -43,6 +43,7 @@ registerPublicRoutes(app, {
   registry,
   rateLimiter: new RateLimiter(redis, logger),
   budgets: new BudgetGuard(redis, logger),
+  piiSystemNote: config.PII_SYSTEM_NOTE,
   onFinished: (record) => usage.add(record),
 });
 app.addHook('onClose', async () => {
