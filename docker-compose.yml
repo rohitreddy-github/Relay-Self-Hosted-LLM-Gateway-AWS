@@ -72,6 +72,7 @@ services:
       DATABASE_URL: postgres://relay:relay@postgres:5432/relay
       REDIS_URL: redis://redis:6379
       SESSION_SECRET: change-me-dev-only-32-chars-minimum
+      CIRCUIT_OPEN_MS: ${CIRCUIT_OPEN_MS:-15000}
       MOCK_A_URL: http://mock-a:4000/v1
       MOCK_B_URL: http://mock-b:4000/v1
     volumes:

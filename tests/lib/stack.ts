@@ -6,7 +6,7 @@ import type { CreatedKey, KeyInput, TeamView } from '@relay/shared';
 export const GATEWAY_URL = 'http://127.0.0.1:8080';
 export const DASHBOARD_URL = 'http://127.0.0.1:5173';
 export const ADMIN = { email: 'admin@relay.local', password: 'relay-dev-password' };
-const MOCK_URLS = { 'mock-a': 'http://127.0.0.1:4001', 'mock-b': 'http://127.0.0.1:4002' };
+export const MOCK_URLS = { 'mock-a': 'http://127.0.0.1:4001', 'mock-b': 'http://127.0.0.1:4002' };
 type MockName = keyof typeof MOCK_URLS;
 
 /** Runs `docker compose`, with extra settings for the containers it creates. */
@@ -63,7 +63,11 @@ export const resetMock = (name: MockName) => post(`${MOCK_URLS[name]}/__reset`, 
 
 /** A signed-in client of the admin API. */
 export class Admin {
-  private constructor(private readonly cookie: string) {}
+  readonly #cookie: string;
+
+  private constructor(cookie: string) {
+    this.#cookie = cookie;
+  }
 
   static async signIn(): Promise<Admin> {
     forgetSignIns();
@@ -81,7 +85,7 @@ export class Admin {
     const response = await fetch(`${GATEWAY_URL}/admin${path}`, {
       method,
       headers: {
-        cookie: this.cookie,
+        cookie: this.#cookie,
         'x-relay-admin': '1',
         ...(body !== undefined && { 'content-type': 'application/json' }),
       },
@@ -117,4 +121,4 @@ export class Admin {
 }
 
 export const describeMachine = () =>
-  `local, ${cpus()[0]?.model.trim() ?? 'unknown processor'}, ${process.platform}`;
+  `local, ${cpus()[0]?.model.trim() ?? 'unknown processor'}, ${process.platform === 'win32' ? 'Windows' : process.platform}`;
