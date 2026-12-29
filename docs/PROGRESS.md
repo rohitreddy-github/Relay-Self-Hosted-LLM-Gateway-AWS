@@ -9,8 +9,8 @@
 | P4    | Limits and budgets                          | Done    |
 | P5    | PII masking                                 | Done    |
 | P6    | Exact cache                                 | Done    |
-| P7    | Semantic cache                              | Next    |
-| P8    | Routing, circuit breakers, failover         | Planned |
+| P7    | Semantic cache                              | Done    |
+| P8    | Routing, circuit breakers, failover         | Next    |
 | P9    | Admin API                                   | Planned |
 | P10   | Dashboard                                   | Planned |
 | P11   | End-to-end and chaos tests                  | Planned |
@@ -26,6 +26,7 @@ On 2026-12-29, on the development machine with Docker Compose:
 - Migrations and seed run against PostgreSQL 16 with pgvector and can be repeated safely.
 - The daily totals match the sum of the single requests.
 - Stopping the gateway in the middle of a stream lets the stream finish, saves its usage and exits with code 0.
+- The gateway image contains the embedding model and answers paraphrases from the semantic cache. It is 450 MB in size, and the gateway used about 315 MB of memory after a few requests.
 
 ## Known issues
 
@@ -34,10 +35,6 @@ On 2026-12-29, on the development machine with Docker Compose:
 ## Not verified yet
 
 - Provider fixtures are written from the public API formats, not recorded. The real providers are first called in P14.
-
-## Still to build outside the phase list
-
-- `POST /v1/embeddings` is a goal without a step of its own. It is planned together with the embedding work in P7.
 
 ## Deviations
 
