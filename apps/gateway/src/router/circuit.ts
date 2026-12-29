@@ -1,4 +1,4 @@
-export type CircuitState = 'closed' | 'open' | 'half_open';
+import type { CircuitState } from '@relay/shared';
 
 export interface CircuitChange {
   provider: string;

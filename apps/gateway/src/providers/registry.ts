@@ -8,7 +8,7 @@ import { gemini } from './gemini.js';
 import { openAiCompatible } from './openai-compatible.js';
 import type { ProviderAdapter } from './types.js';
 
-type ProviderRow = typeof providers.$inferSelect;
+export type ProviderRow = typeof providers.$inferSelect;
 type ModelRow = typeof providerModels.$inferSelect;
 
 /** One model at one provider, ready to be called. */
@@ -91,6 +91,12 @@ export class ProviderRegistry {
     return this.#refreshing;
   }
 
+  /** Sees every change made before the call, even if an older refresh is still running. */
+  async reload(): Promise<void> {
+    await this.#refreshing?.catch(() => {});
+    await this.refresh();
+  }
+
   async #load(): Promise<void> {
     const { db } = this.options;
     const [modelRows, routeRows, targetRows] = await Promise.all([
@@ -161,17 +167,21 @@ export class ProviderRegistry {
     const existing = this.#connections.get(provider.id);
     if (existing?.signature === signature) return existing;
 
-    const agent = new Agent({
-      connections: maxConcurrency,
-      headersTimeout: timeoutMs,
-      bodyTimeout: timeoutMs,
-      connectTimeout: Math.min(timeoutMs, 5000),
-    });
+    const agent = createAgent(provider);
     return { signature, agent, adapter: createAdapter(provider, apiKey, agent) };
   }
 }
 
-function createAdapter(
+export function createAgent({ maxConcurrency, timeoutMs }: ProviderRow): Agent {
+  return new Agent({
+    connections: maxConcurrency,
+    headersTimeout: timeoutMs,
+    bodyTimeout: timeoutMs,
+    connectTimeout: Math.min(timeoutMs, 5000),
+  });
+}
+
+export function createAdapter(
   { kind, baseUrl }: ProviderRow,
   apiKey: string | undefined,
   dispatcher: Agent,

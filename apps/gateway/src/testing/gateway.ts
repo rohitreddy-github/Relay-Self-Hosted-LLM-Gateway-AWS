@@ -3,6 +3,7 @@ import type { FastifyInstance } from 'fastify';
 import type { Redis } from 'ioredis';
 import RedisMock from 'ioredis-mock';
 import { pino } from 'pino';
+import { registerAdminRoutes } from '../admin/index.js';
 import { buildApp } from '../app.js';
 import type { Db } from '../db/client.js';
 import { semanticCache as semanticCacheTable } from '../db/schema.js';
@@ -16,10 +17,13 @@ import { registerPublicRoutes } from '../pipeline/chat.js';
 import { RateLimiter } from '../pipeline/rate-limits.js';
 import type { RequestRecord } from '../pipeline/record.js';
 import { ProviderRegistry } from '../providers/registry.js';
+import { Events } from '../redis/events.js';
 import { Circuits } from '../router/circuits.js';
 import { Router } from '../router/execute.js';
 import { LatencyTracker } from '../router/latency.js';
 import { createTestDb } from './db.js';
+
+export const TEST_ADMIN = { email: 'admin@example.com', password: 'correct horse' };
 
 type MockName = 'mock-a' | 'mock-b';
 
@@ -62,7 +66,11 @@ export async function startTestGateway(services: TestServices = {}): Promise<Tes
     'mock-a': `${await listen(mocks['mock-a'])}/v1`,
     'mock-b': `${await listen(mocks['mock-b'])}/v1`,
   };
-  const keys = await seed(db, { adminEmail: 'a@b.c', adminPassword: 'dev', mockUrls });
+  const keys = await seed(db, {
+    adminEmail: TEST_ADMIN.email,
+    adminPassword: TEST_ADMIN.password,
+    mockUrls,
+  });
 
   const logger = pino({ level: 'silent' });
   const registry = new ProviderRegistry({ db, logger, getSecret: () => undefined });
@@ -85,6 +93,8 @@ export async function startTestGateway(services: TestServices = {}): Promise<Tes
     openMs: services.circuitOpenMs ?? 15_000,
     now: () => Date.now() + skippedMs,
   });
+  const latency = new LatencyTracker();
+  const events = new Events(redis, logger);
   const records: RequestRecord[] = [];
   const app = buildApp({ logger });
   registerPublicRoutes(app, {
@@ -92,7 +102,7 @@ export async function startTestGateway(services: TestServices = {}): Promise<Tes
     registry,
     router: new Router({
       circuits,
-      latency: new LatencyTracker(),
+      latency,
       maxAttempts: 3,
       budgetMs: 20_000,
     }),
@@ -105,6 +115,19 @@ export async function startTestGateway(services: TestServices = {}): Promise<Tes
     cacheMaxTemperature: 0.3,
     onFinished: (record) => records.push(record),
   });
+  registerAdminRoutes(app, {
+    db,
+    redis,
+    events,
+    logger,
+    registry,
+    circuits,
+    latency,
+    getSecret: (ref) => (ref === 'PRESENT_API_KEY' ? 'dummy' : undefined),
+    sessionSecret: 'test-only-secret-test-only-secret',
+    secureCookie: false,
+  });
+  await events.start();
   const url = await listen(app);
 
   const control = async (mock: MockName, payload: object) => {
@@ -142,6 +165,7 @@ export async function startTestGateway(services: TestServices = {}): Promise<Tes
       await registry.close();
       await Promise.all(Object.values(mocks).map((mock) => mock.close()));
       authenticator.close();
+      events.close();
       redis.disconnect();
       await closeDb();
     },

@@ -1,4 +1,5 @@
 import { pino } from 'pino';
+import { registerAdminRoutes } from './admin/index.js';
 import { buildApp } from './app.js';
 import { loadConfig, providerSecret, type Config } from './config.js';
 import { connectDb } from './db/client.js';
@@ -15,6 +16,7 @@ import { RateLimiter } from './pipeline/rate-limits.js';
 import { UsageWriter } from './pipeline/usage.js';
 import { ProviderRegistry } from './providers/registry.js';
 import { connectRedis } from './redis/client.js';
+import { CONFIG_CHANNEL, Events } from './redis/events.js';
 import { Circuits } from './router/circuits.js';
 import { Router } from './router/execute.js';
 import { LatencyTracker } from './router/latency.js';
@@ -34,10 +36,11 @@ const config = readConfig();
 const logger = pino({ level: config.LOG_LEVEL });
 const database = connectDb(config.DATABASE_URL);
 const redis = connectRedis(config.REDIS_URL, logger);
+const getSecret = (ref: string) => providerSecret(process.env, ref);
 const registry = new ProviderRegistry({
   db: database.db,
   logger,
-  getSecret: (ref) => providerSecret(process.env, ref),
+  getSecret,
 });
 const localEmbedder =
   config.EMBEDDINGS_MODE === 'local'
@@ -53,6 +56,7 @@ const semanticCache = new SemanticCache({
 });
 const app = buildApp({
   logger,
+  trustProxy: config.TRUST_PROXY,
   readyChecks: {
     database: database.ping,
     redis: () => redis.ping(),
@@ -61,8 +65,15 @@ const app = buildApp({
 });
 const authenticator = new Authenticator(database.db, logger);
 const latency = new LatencyTracker();
+const events = new Events(redis, logger);
+const circuits = new Circuits({
+  db: database.db,
+  redis,
+  logger,
+  openMs: config.CIRCUIT_OPEN_MS,
+});
 const router = new Router({
-  circuits: new Circuits({ db: database.db, redis, logger, openMs: config.CIRCUIT_OPEN_MS }),
+  circuits,
   latency,
   maxAttempts: config.MAX_ATTEMPTS,
   budgetMs: config.TOTAL_RETRY_BUDGET_MS,
@@ -82,8 +93,24 @@ registerPublicRoutes(app, {
   cacheMaxTemperature: config.CACHE_MAX_TEMPERATURE,
   onFinished: (record) => usage.add(record),
 });
+registerAdminRoutes(app, {
+  db: database.db,
+  redis,
+  events,
+  logger,
+  registry,
+  circuits,
+  latency,
+  getSecret,
+  sessionSecret: config.SESSION_SECRET,
+  secureCookie: config.NODE_ENV === 'production' && config.COOKIE_SECURE,
+});
+events.on(CONFIG_CHANNEL, () => {
+  registry.reload().catch((err: unknown) => logger.warn({ err }, 'provider refresh failed'));
+});
 app.addHook('onClose', async () => {
   authenticator.close();
+  events.close();
   semanticCache.close();
   latency.close();
   await localEmbedder?.close();
@@ -110,6 +137,7 @@ for (const signal of ['SIGINT', 'SIGTERM'] as const) {
 }
 
 void authenticator.start(redis);
+void events.start();
 semanticCache.start();
 latency.start(redis, logger);
 await Promise.all([registry.start(), localEmbedder?.start()]);
