@@ -24,6 +24,7 @@
     "db:reset": "pnpm --filter \"@relay/gateway...\" run build && node --env-file-if-exists=.env apps/gateway/dist/db/cli.js reset",
     "eval:cache": "pnpm --filter \"@relay/gateway...\" run build && node tests/cache-eval/eval.ts",
     "test:int": "pnpm --filter @relay/mock-llm... run build && pnpm --filter @relay/gateway run test:int",
+    "test:e2e": "docker compose build && pnpm --filter @relay/tests exec playwright test",
     "model:download": "pnpm --filter \"@relay/gateway...\" run build && node apps/gateway/dist/embeddings/download.js"
   },
   "lint-staged": {

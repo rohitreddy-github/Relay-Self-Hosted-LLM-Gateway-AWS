@@ -8,6 +8,7 @@
   },
   "dependencies": {
     "@relay/gateway": "workspace:^",
+    "@relay/shared": "workspace:^",
     "pino": "10",
     "zod": "4"
   },

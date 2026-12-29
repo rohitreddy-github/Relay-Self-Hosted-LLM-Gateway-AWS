@@ -199,6 +199,9 @@ importers:
       '@relay/gateway':
         specifier: workspace:^
         version: link:../apps/gateway
+      '@relay/shared':
+        specifier: workspace:^
+        version: link:../packages/shared
       pino:
         specifier: '10'
         version: 10.4.0
