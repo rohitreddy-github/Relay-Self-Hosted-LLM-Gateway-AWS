@@ -1,8 +1,11 @@
 import { pino } from 'pino';
 import { buildApp } from './app.js';
-import { loadConfig, type Config } from './config.js';
+import { loadConfig, providerSecret, type Config } from './config.js';
 import { connectDb } from './db/client.js';
 import { closeGracefully } from './lib/shutdown.js';
+import { createAuthenticator } from './pipeline/auth.js';
+import { registerPublicRoutes } from './pipeline/chat.js';
+import { ProviderRegistry } from './providers/registry.js';
 import { connectRedis } from './redis/client.js';
 
 const SHUTDOWN_TIMEOUT_MS = 20_000;
@@ -20,11 +23,22 @@ const config = readConfig();
 const logger = pino({ level: config.LOG_LEVEL });
 const database = connectDb(config.DATABASE_URL);
 const redis = connectRedis(config.REDIS_URL, logger);
+const registry = new ProviderRegistry({
+  db: database.db,
+  logger,
+  getSecret: (ref) => providerSecret(process.env, ref),
+});
 const app = buildApp({
   logger,
   readyChecks: { database: database.ping, redis: () => redis.ping() },
 });
+registerPublicRoutes(app, {
+  authenticate: createAuthenticator(database.db),
+  registry,
+  onFinished: () => {},
+});
 app.addHook('onClose', async () => {
+  await registry.close();
   redis.disconnect();
   await database.close();
 });
@@ -45,4 +59,5 @@ for (const signal of ['SIGINT', 'SIGTERM'] as const) {
   });
 }
 
+await registry.start();
 await app.listen({ port: config.PORT, host: '0.0.0.0' });

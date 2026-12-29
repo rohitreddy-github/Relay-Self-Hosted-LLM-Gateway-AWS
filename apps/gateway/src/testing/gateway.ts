@@ -1,0 +1,81 @@
+import { buildMockServer, type MockStats } from '@relay/mock-llm/server';
+import type { FastifyInstance } from 'fastify';
+import { pino } from 'pino';
+import { buildApp } from '../app.js';
+import type { Db } from '../db/client.js';
+import { seed } from '../db/seed.js';
+import { createAuthenticator } from '../pipeline/auth.js';
+import { registerPublicRoutes } from '../pipeline/chat.js';
+import type { RequestRecord } from '../pipeline/record.js';
+import { ProviderRegistry } from '../providers/registry.js';
+import { createTestDb } from './db.js';
+
+type MockName = 'mock-a' | 'mock-b';
+
+export interface TestGateway {
+  url: string;
+  db: Db;
+  keys: Record<string, string>;
+  registry: ProviderRegistry;
+  records: RequestRecord[];
+  /** Changes a mock provider's behaviour until `reset` is called. */
+  control: (mock: MockName, scenario: object) => Promise<void>;
+  stats: (mock: MockName) => Promise<MockStats>;
+  received: (mock: MockName) => Promise<unknown[]>;
+  reset: () => Promise<void>;
+  close: () => Promise<void>;
+}
+
+/** A gateway on a real port with an in-process database and two mock providers. */
+export async function startTestGateway(): Promise<TestGateway> {
+  const { db, close: closeDb } = await createTestDb();
+  const scenario = { ttft_ms: 5, tokens_per_s: 2000 };
+  const mocks: Record<MockName, FastifyInstance> = {
+    'mock-a': buildMockServer({ name: 'mock-a', scenario }),
+    'mock-b': buildMockServer({ name: 'mock-b', scenario }),
+  };
+  const listen = (app: FastifyInstance) => app.listen({ port: 0, host: '127.0.0.1' });
+  const mockUrls = {
+    'mock-a': `${await listen(mocks['mock-a'])}/v1`,
+    'mock-b': `${await listen(mocks['mock-b'])}/v1`,
+  };
+  const keys = await seed(db, { adminEmail: 'a@b.c', adminPassword: 'dev', mockUrls });
+
+  const logger = pino({ level: 'silent' });
+  const registry = new ProviderRegistry({ db, logger, getSecret: () => undefined });
+  await registry.start();
+  const records: RequestRecord[] = [];
+  const app = buildApp({ logger });
+  registerPublicRoutes(app, {
+    authenticate: createAuthenticator(db),
+    registry,
+    onFinished: (record) => records.push(record),
+  });
+  const url = await listen(app);
+
+  const control = async (mock: MockName, payload: object) => {
+    const response = await mocks[mock].inject({ method: 'POST', url: '/__control', payload });
+    if (response.statusCode !== 200) throw new Error(response.body);
+  };
+  return {
+    url,
+    db,
+    keys,
+    registry,
+    records,
+    control,
+    stats: async (mock) => (await mocks[mock].inject('/__stats')).json<MockStats>(),
+    received: async (mock) => (await mocks[mock].inject('/__requests')).json<unknown[]>(),
+    reset: async () => {
+      for (const mock of Object.values(mocks))
+        await mock.inject({ method: 'POST', url: '/__reset' });
+      records.length = 0;
+    },
+    close: async () => {
+      await app.close();
+      await registry.close();
+      await Promise.all(Object.values(mocks).map((mock) => mock.close()));
+      await closeDb();
+    },
+  };
+}

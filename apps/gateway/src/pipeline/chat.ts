@@ -1,0 +1,175 @@
+import type { FinishReason } from '@relay/shared';
+import type { FastifyInstance } from 'fastify';
+import { RelayError, toRelayError } from '../lib/errors.js';
+import { countPromptTokens, countTokens } from '../lib/tokens.js';
+import type { ProviderRegistry } from '../providers/registry.js';
+import type { Authenticate, AuthContext } from './auth.js';
+import { execute } from './execute.js';
+import { mayUseRoute, parseChatRequest, selectRoute, toUnified } from './normalise.js';
+import {
+  chatCompletion,
+  ChatStreamWriter,
+  ToolCallCollector,
+  toUsage,
+  type ResponseMeta,
+} from './respond.js';
+import type { RequestRecord } from './record.js';
+
+export interface ChatDependencies {
+  authenticate: Authenticate;
+  registry: ProviderRegistry;
+  /** Receives one record for every authenticated request, after its response has ended. */
+  onFinished: (record: RequestRecord) => void;
+}
+
+export function registerPublicRoutes(app: FastifyInstance, deps: ChatDependencies): void {
+  const { authenticate, registry, onFinished } = deps;
+
+  app.get('/v1/models', async (request) => {
+    const auth = await authenticate(request.headers.authorization);
+    return {
+      object: 'list',
+      data: registry
+        .listRoutes()
+        .filter((route) => mayUseRoute(auth, route))
+        .map((route) => ({ id: route.alias, object: 'model', created: 0, owned_by: 'relay' })),
+    };
+  });
+
+  app.post('/v1/chat/completions', async (request, reply) => {
+    const startedAt = performance.now() - reply.elapsedTime;
+    const elapsed = () => performance.now() - startedAt;
+    const auth: AuthContext = await authenticate(request.headers.authorization);
+
+    const record: RequestRecord = {
+      id: request.id,
+      apiKeyId: auth.key.id,
+      teamId: auth.team.id,
+      routeAlias: '',
+      status: 'rejected',
+      httpStatus: 200,
+      stream: false,
+      latencyMs: 0,
+      overheadMs: 0,
+      timings: { auth: elapsed() },
+      createdAt: new Date(),
+    };
+    let upstreamWaitMs = () => 0;
+
+    // Stops the provider call when the client goes away before the answer is complete.
+    const clientGone = new AbortController();
+    reply.raw.once('close', () => {
+      if (!reply.raw.writableFinished) clientGone.abort(new RelayError('client_closed'));
+    });
+
+    try {
+      const body = parseChatRequest(request.body);
+      record.stream = body.stream ?? false;
+      const route = selectRoute(registry, auth, body.model);
+      record.routeAlias = route.alias;
+
+      record.status = 'error';
+      const call = await execute(route, toUnified(body), clientGone.signal);
+      upstreamWaitMs = call.waitedMs;
+      const { target } = call;
+      Object.assign(record, {
+        providerName: target.provider,
+        upstreamModel: target.upstreamModel,
+        attempts: call.attempts,
+        ttftMs: elapsed(),
+      });
+
+      const headers = {
+        'x-relay-request-id': request.id,
+        'x-relay-provider': target.provider,
+        'x-relay-upstream-model': target.upstreamModel,
+        'x-relay-cache': 'none',
+        'x-relay-attempts': String(call.attempts),
+      };
+      const meta: ResponseMeta = {
+        requestId: request.id,
+        model: body.model,
+        created: Math.floor(Date.now() / 1000),
+      };
+
+      let writer: ChatStreamWriter | undefined;
+      if (record.stream) {
+        reply.hijack();
+        writer = new ChatStreamWriter(reply.raw, meta, headers);
+      }
+
+      let text = '';
+      let finish: FinishReason = 'stop';
+      let reported: { promptTokens: number; completionTokens: number } | undefined;
+      const toolCalls = new ToolCallCollector();
+      const countUsage = () => {
+        const { promptTokens, completionTokens } = reported ?? {
+          promptTokens: countPromptTokens(body.messages),
+          completionTokens: countTokens(text + toolCalls.text()),
+        };
+        Object.assign(record, { promptTokens, completionTokens, tokensEstimated: !reported });
+        record.price = target;
+        return toUsage(promptTokens, completionTokens);
+      };
+
+      try {
+        for await (const event of call.events) {
+          if (event.type === 'delta') {
+            text += event.text;
+            await writer?.text(event.text);
+          } else if (event.type === 'tool_call_delta') {
+            toolCalls.add(event.raw);
+            await writer?.toolCalls(event.raw);
+          } else if (event.type === 'finish') {
+            finish = event.reason;
+          } else {
+            reported = event;
+          }
+        }
+      } catch (error) {
+        countUsage();
+        if (clientGone.signal.aborted) throw clientGone.signal.reason;
+        const interrupted = new RelayError('upstream_interrupted', { cause: error });
+        if (!writer) throw interrupted;
+        recordError(record, interrupted);
+        writer.fail(interrupted);
+        return await reply;
+      }
+
+      const usage = countUsage();
+      if (writer) {
+        await writer.finish(finish, body.stream_options?.include_usage ? usage : undefined);
+      } else {
+        await reply
+          .headers(headers)
+          .send(chatCompletion(meta, { text, toolCalls: toolCalls.result(), finish, usage }));
+      }
+      record.status = 'ok';
+      return await reply;
+    } catch (error) {
+      const relayError = toRelayError(error);
+      recordError(record, relayError);
+      // Nobody is left to read an error message.
+      if (relayError.code === 'client_closed') {
+        if (!reply.sent) reply.hijack();
+        return await reply;
+      }
+      if (reply.raw.headersSent) {
+        request.log.error({ err: error }, 'stream failed');
+        reply.raw.destroy();
+        return await reply;
+      }
+      throw error;
+    } finally {
+      record.latencyMs = elapsed();
+      record.upstreamMs = upstreamWaitMs();
+      record.overheadMs = record.latencyMs - record.upstreamMs;
+      onFinished(record);
+    }
+  });
+}
+
+function recordError(record: RequestRecord, error: RelayError): void {
+  record.errorCode = error.code;
+  record.httpStatus = error.status;
+}
