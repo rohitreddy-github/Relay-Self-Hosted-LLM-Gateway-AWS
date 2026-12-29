@@ -244,3 +244,10 @@ Date: 2026-12-29 · Phase: P10
 Context: the caches look at the whole conversation, so a repeated question inside a longer chat is a new request.
 Decision: the playground sends each question without the earlier ones.
 Consequences: asking twice, or in other words, shows the caches at work. The playground cannot hold a conversation.
+
+## D-036: The chaos run uses a shorter circuit pause
+
+Date: 2026-12-29 · Phase: P11
+Context: a circuit stays open for 15 seconds at first, and twice as long after every failed trial. In a run of 3 minutes, the provider would be back long before the next trial.
+Decision: the run sets `CIRCUIT_OPEN_MS=5000`. The report says so. The default stays at 15 seconds.
+Consequences: the run shows failure and recovery. With the default, recovery from a long outage takes up to 2 minutes.
