@@ -8,14 +8,14 @@ const scripts = new URL('../testing/scripts/', import.meta.url);
 describe('loadScript', () => {
   it('runs a Lua script with keys and arguments', async () => {
     const redis = new RedisMock();
-    const add = loadScript(redis, 'add', 1, scripts);
+    const add = loadScript(redis, 'add', scripts);
     expect(await add(['counter'], [5])).toEqual([0, 5]);
     expect(await add(['counter'], [2])).toEqual([5, 7]);
   });
 
   it('fails at startup when the script is missing', () => {
     const redis = new RedisMock();
-    expect(() => loadScript(redis, 'nope', 1, scripts)).toThrow(/nope\.lua/);
+    expect(() => loadScript(redis, 'nope', scripts)).toThrow(/nope\.lua/);
   });
 });
 

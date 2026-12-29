@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { Redis } from 'ioredis';
 import type { FastifyBaseLogger } from 'fastify';
@@ -21,20 +22,23 @@ export function connectRedis(url: string, logger: FastifyBaseLogger): Redis {
 export type RedisScript = (keys: string[], args: (string | number)[]) => Promise<unknown>;
 
 /**
- * Loads `scripts/<name>.lua`. Redis runs a script as one atomic step. ioredis sends only the
- * script's hash, and the source again if the server has forgotten it.
+ * Loads `scripts/<name>.lua`. Redis runs a script as one atomic step. Usually only the hash is
+ * sent, and the source again when the server does not know it, for example after a restart.
  */
 export function loadScript(
   redis: Redis,
   name: string,
-  numberOfKeys: number,
   folder: URL = new URL('./scripts/', import.meta.url),
 ): RedisScript {
   const lua = readFileSync(new URL(`${name}.lua`, folder), 'utf8');
-  redis.defineCommand(name, { lua, numberOfKeys });
-  const command = (redis as unknown as Record<string, (...args: unknown[]) => Promise<unknown>>)[
-    name
-  ];
-  if (!command) throw new Error(`Redis script ${name} was not registered`);
-  return (keys, args) => command.call(redis, ...keys, ...args.map(String));
+  const sha = createHash('sha1').update(lua).digest('hex');
+  return async (keys, args) => {
+    const params = [...keys, ...args.map(String)];
+    try {
+      return await redis.evalsha(sha, keys.length, ...params);
+    } catch (error) {
+      if (!(error instanceof Error && error.message.includes('NOSCRIPT'))) throw error;
+      return redis.eval(lua, keys.length, ...params);
+    }
+  };
 }

@@ -21,7 +21,8 @@
     "prepare": "simple-git-hooks",
     "db:migrate": "pnpm --filter \"@relay/gateway...\" run build && node --env-file-if-exists=.env apps/gateway/dist/db/cli.js migrate",
     "db:seed": "pnpm --filter \"@relay/gateway...\" run build && node --env-file-if-exists=.env apps/gateway/dist/db/cli.js seed",
-    "db:reset": "pnpm --filter \"@relay/gateway...\" run build && node --env-file-if-exists=.env apps/gateway/dist/db/cli.js reset"
+    "db:reset": "pnpm --filter \"@relay/gateway...\" run build && node --env-file-if-exists=.env apps/gateway/dist/db/cli.js reset",
+    "test:int": "pnpm --filter @relay/mock-llm... run build && pnpm --filter @relay/gateway run test:int"
   },
   "lint-staged": {
     "*.{ts,tsx,js,mjs}": [

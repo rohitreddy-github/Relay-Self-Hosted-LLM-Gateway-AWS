@@ -14,17 +14,22 @@ import {
   toUsage,
   type ResponseMeta,
 } from './respond.js';
+import type { RateLimiter, RateLimitReservation } from './rate-limits.js';
 import type { RequestRecord } from './record.js';
+
+/** Assumed answer length when the client sets no limit. Corrected after the call. */
+const DEFAULT_COMPLETION_ESTIMATE = 512;
 
 export interface ChatDependencies {
   authenticate: Authenticate;
   registry: ProviderRegistry;
+  rateLimiter: RateLimiter;
   /** Receives one record for every authenticated request, after its response has ended. */
   onFinished: (record: RequestRecord) => void;
 }
 
 export function registerPublicRoutes(app: FastifyInstance, deps: ChatDependencies): void {
-  const { authenticate, registry, onFinished } = deps;
+  const { authenticate, registry, rateLimiter, onFinished } = deps;
 
   app.get('/v1/models', async (request) => {
     const auth = await authenticate(request.headers.authorization);
@@ -56,6 +61,7 @@ export function registerPublicRoutes(app: FastifyInstance, deps: ChatDependencie
       createdAt: new Date(),
     };
     let upstreamWaitMs = () => 0;
+    let rateLimit: RateLimitReservation | undefined;
 
     // Stops the provider call when the client goes away before the answer is complete.
     const clientGone = new AbortController();
@@ -69,6 +75,13 @@ export function registerPublicRoutes(app: FastifyInstance, deps: ChatDependencie
       const route = selectRoute(registry, auth, body.model);
       record.routeAlias = route.alias;
 
+      const estimatedTokens =
+        countPromptTokens(body.messages) +
+        (body.max_completion_tokens ?? body.max_tokens ?? DEFAULT_COMPLETION_ESTIMATE);
+      rateLimit = await rateLimiter.reserve(auth, estimatedTokens);
+      reply.headers(rateLimit.headers);
+      record.timings.limits = elapsed() - record.timings.auth!;
+
       record.status = 'error';
       const call = await execute(route, toUnified(body), clientGone.signal);
       upstreamWaitMs = call.waitedMs;
@@ -81,6 +94,7 @@ export function registerPublicRoutes(app: FastifyInstance, deps: ChatDependencie
       });
 
       const headers = {
+        ...rateLimit.headers,
         'x-relay-request-id': request.id,
         'x-relay-provider': target.provider,
         'x-relay-upstream-model': target.upstreamModel,
@@ -169,6 +183,7 @@ export function registerPublicRoutes(app: FastifyInstance, deps: ChatDependencie
       record.latencyMs = elapsed();
       record.upstreamMs = upstreamWaitMs();
       record.overheadMs = record.latencyMs - record.upstreamMs;
+      void rateLimit?.settle((record.promptTokens ?? 0) + (record.completionTokens ?? 0));
       onFinished(record);
     }
   });

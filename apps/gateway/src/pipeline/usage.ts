@@ -1,5 +1,6 @@
 import { sql } from 'drizzle-orm';
 import type { FastifyBaseLogger } from 'fastify';
+import { usageDropped } from '../lib/metrics.js';
 import type { Db } from '../db/client.js';
 import { requests, usageDaily } from '../db/schema.js';
 import type { RequestRecord } from './record.js';
@@ -44,6 +45,7 @@ export class UsageWriter {
     if (this.#queue.length > this.maxQueued) {
       this.#queue.shift();
       this.#dropped += 1;
+      usageDropped.inc();
       // One line per thousand, because this happens while the system is already in trouble.
       if (this.#dropped % 1000 === 1) {
         this.logger.warn({ dropped: this.#dropped }, 'usage queue is full, dropping old records');

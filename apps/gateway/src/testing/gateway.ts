@@ -1,11 +1,14 @@
 import { buildMockServer, type MockStats } from '@relay/mock-llm/server';
 import type { FastifyInstance } from 'fastify';
+import type { Redis } from 'ioredis';
+import RedisMock from 'ioredis-mock';
 import { pino } from 'pino';
 import { buildApp } from '../app.js';
 import type { Db } from '../db/client.js';
 import { seed } from '../db/seed.js';
 import { createAuthenticator } from '../pipeline/auth.js';
 import { registerPublicRoutes } from '../pipeline/chat.js';
+import { RateLimiter } from '../pipeline/rate-limits.js';
 import type { RequestRecord } from '../pipeline/record.js';
 import { ProviderRegistry } from '../providers/registry.js';
 import { createTestDb } from './db.js';
@@ -26,9 +29,15 @@ export interface TestGateway {
   close: () => Promise<void>;
 }
 
+export interface TestServices {
+  createDb?: () => Promise<{ db: Db; close: () => Promise<void> }>;
+  createRedis?: () => Redis;
+}
+
 /** A gateway on a real port with an in-process database and two mock providers. */
-export async function startTestGateway(): Promise<TestGateway> {
-  const { db, close: closeDb } = await createTestDb();
+export async function startTestGateway(services: TestServices = {}): Promise<TestGateway> {
+  const { db, close: closeDb } = await (services.createDb ?? createTestDb)();
+  const redis = services.createRedis?.() ?? new RedisMock();
   const scenario = { ttft_ms: 5, tokens_per_s: 2000 };
   const mocks: Record<MockName, FastifyInstance> = {
     'mock-a': buildMockServer({ name: 'mock-a', scenario }),
@@ -49,6 +58,7 @@ export async function startTestGateway(): Promise<TestGateway> {
   registerPublicRoutes(app, {
     authenticate: createAuthenticator(db),
     registry,
+    rateLimiter: new RateLimiter(redis, logger),
     onFinished: (record) => records.push(record),
   });
   const url = await listen(app);
@@ -75,6 +85,7 @@ export async function startTestGateway(): Promise<TestGateway> {
       await app.close();
       await registry.close();
       await Promise.all(Object.values(mocks).map((mock) => mock.close()));
+      redis.disconnect();
       await closeDb();
     },
   };

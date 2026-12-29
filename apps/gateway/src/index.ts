@@ -5,6 +5,7 @@ import { connectDb } from './db/client.js';
 import { closeGracefully } from './lib/shutdown.js';
 import { createAuthenticator } from './pipeline/auth.js';
 import { registerPublicRoutes } from './pipeline/chat.js';
+import { RateLimiter } from './pipeline/rate-limits.js';
 import { UsageWriter } from './pipeline/usage.js';
 import { ProviderRegistry } from './providers/registry.js';
 import { connectRedis } from './redis/client.js';
@@ -38,6 +39,7 @@ usage.start();
 registerPublicRoutes(app, {
   authenticate: createAuthenticator(database.db),
   registry,
+  rateLimiter: new RateLimiter(redis, logger),
   onFinished: (record) => usage.add(record),
 });
 app.addHook('onClose', async () => {
