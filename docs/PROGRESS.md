@@ -12,8 +12,8 @@
 | P7    | Semantic cache                              | Done    |
 | P8    | Routing, circuit breakers, failover         | Done    |
 | P9    | Admin API                                   | Done    |
-| P10   | Dashboard                                   | Next    |
-| P11   | End-to-end and chaos tests                  | Planned |
+| P10   | Dashboard                                   | Done    |
+| P11   | End-to-end and chaos tests                  | Next    |
 | P12   | Benchmarks and load                         | Planned |
 | P13   | Docs, examples, CI, AWS code (not deployed) | Planned |
 | P14   | Deploy and real providers                   | Planned |
@@ -27,6 +27,7 @@ On 2026-12-29, on the development machine with Docker Compose:
 - The daily totals match the sum of the single requests.
 - Stopping the gateway in the middle of a stream lets the stream finish, saves its usage and exits with code 0.
 - The gateway image contains the embedding model and answers paraphrases from the semantic cache. It is 450 MB in size, and the gateway used about 315 MB of memory after a few requests.
+- The dashboard works from its container: sign in, create a key, ask in the playground, see the timing and revoke the key. An automated accessibility check (axe) found nothing on any page, in both themes. No page scrolls sideways at a width of 390 pixels.
 
 ## Known issues
 

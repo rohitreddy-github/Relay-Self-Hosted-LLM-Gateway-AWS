@@ -223,3 +223,24 @@ Date: 2026-12-29 · Phase: P9
 Context: percentiles and minute-by-minute charts cannot be calculated from daily totals.
 Decision: the usage endpoints read `requests`. The daily totals are used for budgets and spending.
 Consequences: exact numbers for any filter. For millions of rows, long ranges will become slow and need a table with totals per hour.
+
+## D-033: The dashboard uses React 19
+
+Date: 2026-12-29 · Phase: P10
+Context: the plan named React 18, which only gets security fixes now. All chosen libraries support React 19.
+Decision: use React 19.
+Consequences: fewer helpers such as `forwardRef`, and no upgrade right after the first release.
+
+## D-034: The dashboard and the gateway share one origin
+
+Date: 2026-12-29 · Phase: P10
+Context: the plan had a `DASHBOARD_ORIGIN` setting that allows cross-origin requests from the dashboard. The session cookie is `SameSite=Strict`, and CloudFront will serve both parts under one address.
+Decision: Vite in development, nginx in Docker and CloudFront on AWS forward `/admin` and `/v1`. The gateway sends no CORS headers, and the setting is removed.
+Consequences: browsers refuse requests from all other websites. A dashboard on another domain would need CORS support first.
+
+## D-035: Playground questions stand alone
+
+Date: 2026-12-29 · Phase: P10
+Context: the caches look at the whole conversation, so a repeated question inside a longer chat is a new request.
+Decision: the playground sends each question without the earlier ones.
+Consequences: asking twice, or in other words, shows the caches at work. The playground cannot hold a conversation.
