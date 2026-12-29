@@ -11,8 +11,8 @@
 | P6    | Exact cache                                 | Done    |
 | P7    | Semantic cache                              | Done    |
 | P8    | Routing, circuit breakers, failover         | Done    |
-| P9    | Admin API                                   | Next    |
-| P10   | Dashboard                                   | Planned |
+| P9    | Admin API                                   | Done    |
+| P10   | Dashboard                                   | Next    |
 | P11   | End-to-end and chaos tests                  | Planned |
 | P12   | Benchmarks and load                         | Planned |
 | P13   | Docs, examples, CI, AWS code (not deployed) | Planned |
