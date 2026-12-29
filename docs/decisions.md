@@ -83,3 +83,31 @@ Date: 2026-12-29 · Phase: P3
 Context: a batch can be saved while its confirmation gets lost, and it is then sent again.
 Decision: a batch inserts requests and daily totals in one transaction, and only rows that were new count towards the totals.
 Consequences: retries are safe. Records can still be lost if the database stays down for more than 10,000 requests or the process is killed.
+
+## D-013: Limits when Redis is unavailable
+
+Date: 2026-12-29 · Phase: P4
+Context: rate limits and budgets are counted in Redis, which can be down.
+Decision: rate limits fail open, with a warning and a metric. Keys with a budget, their own or their team's, are refused with 503.
+Consequences: a Redis outage does not stop traffic, but it cannot cause unlimited spending either.
+
+## D-014: Budgets reserve the estimated cost before the call
+
+Date: 2026-12-29 · Phase: P4
+Context: checking the spent amount first and adding the cost afterwards lets parallel requests exceed a budget together.
+Decision: one script checks and reserves the estimate for the most expensive target. The real cost replaces it after the call.
+Consequences: a budget cannot be exceeded by parallel requests, apart from answers that cost more than their estimate. A request can be refused although its real cost would have fitted. Counters live only in Redis, so they start at zero when Redis loses its data.
+
+## D-015: Requests are validated before they are limited
+
+Date: 2026-12-29 · Phase: P4
+Context: the token limit needs the prompt length and `max_tokens`, which are only known after parsing.
+Decision: parsing and route selection run before the limits, and both buckets are checked in one step.
+Consequences: invalid requests do not use up a limit. A refused request takes nothing from either bucket.
+
+## D-016: Integration tests live next to the code
+
+Date: 2026-12-29 · Phase: P4
+Context: integration tests need the gateway's internals to start several instances and change keys.
+Decision: files named `*.int.test.ts` in `apps/gateway/src` run with `pnpm test:int` against PostgreSQL and Redis containers.
+Consequences: `tests/` holds only suites that treat the system as a black box.

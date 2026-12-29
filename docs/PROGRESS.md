@@ -6,8 +6,8 @@
 | P1    | Shared package and mock provider            | Done    |
 | P2    | Gateway skeleton, config, database          | Done    |
 | P3    | Providers and the basic proxy path          | Done    |
-| P4    | Limits and budgets                          | Next    |
-| P5    | PII masking                                 | Planned |
+| P4    | Limits and budgets                          | Done    |
+| P5    | PII masking                                 | Next    |
 | P6    | Exact cache                                 | Planned |
 | P7    | Semantic cache                              | Planned |
 | P8    | Routing, circuit breakers, failover         | Planned |
